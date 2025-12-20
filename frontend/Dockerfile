@@ -27,7 +27,7 @@ COPY package*.json ./
 RUN npm ci
 
 COPY . .
-RUN ls -la src/shared/lib/ && npx vite build
+RUN npx vite build
 
 # Production stage
 FROM nginx:alpine as production

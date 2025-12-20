@@ -14,8 +14,12 @@ async_session_maker = sessionmaker(
 async def init_db():
     # Импортируем все модели для регистрации в Base.metadata
     from api.models import User, Resume, Vacancy, Application, Test
-    async with engine.begin() as conn:
-        await conn.run_sync(Base.metadata.create_all)
+    try:
+        async with engine.begin() as conn:
+            await conn.run_sync(Base.metadata.create_all)
+    except Exception as e:
+        # Tables might already exist, log and continue
+        print(f"Database init warning (tables may already exist): {e}")
 
 async def get_async_session() -> AsyncGenerator[AsyncSession, None]:
     async with async_session_maker() as session:
