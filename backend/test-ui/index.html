@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HR Backend API Tester</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚀 HR Backend API Tester</h1>
+            <p>Модульный интерфейс для тестирования API</p>
+        </div>
+        
+        <div class="config">
+            <label>API Base URL:</label>
+            <input type="text" id="apiBaseUrl" placeholder="http://localhost:8000" value="http://localhost:8000">
+            <label>Auth Token:</label>
+            <input type="text" id="authToken" placeholder="Bearer token">
+            <button onclick="saveConfig()">Сохранить</button>
+        </div>
+        
+        <div class="main-content">
+            <div class="sidebar">
+                <h2>Сценарии тестирования</h2>
+                <div id="scenariosList"></div>
+                <button id="runScenarioBtn" class="btn-run-scenario" onclick="runSelectedScenario()" disabled>
+                    Запустить сценарий
+                </button>
+                <button onclick="stopScenario()" class="btn-stop" id="stopBtn" disabled>Остановить</button>
+                <div class="scenario-stats" id="scenarioStats" style="display: none;">
+                    <div>Всего: <span id="statTotal">0</span></div>
+                    <div>Выполнено: <span id="statCompleted">0</span></div>
+                    <div>Успешно: <span id="statSuccess">0</span></div>
+                    <div>Ошибок: <span id="statFailed">0</span></div>
+                </div>
+            </div>
+            
+            <div class="content-area">
+                <div class="scenario-log" id="scenarioLog"></div>
+            </div>
+        </div>
+    </div>
+    
+    <script type="module" src="js/main.js?v=2"></script>
+</body>
+</html>
+
