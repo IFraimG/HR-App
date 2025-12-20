@@ -1,7 +1,9 @@
 /// <reference types="vitest" />
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
-import path from 'path';
+import { resolve } from 'path';
+
+const root = import.meta.dirname;
 
 // https://vitejs.dev/config/
 export default defineConfig({
@@ -9,12 +11,12 @@ export default defineConfig({
   resolve: {
     extensions: ['.mjs', '.js', '.mts', '.ts', '.jsx', '.tsx', '.json'],
     alias: {
-      '@app': path.resolve(__dirname, 'src/app'),
-      '@entities': path.resolve(__dirname, 'src/entities'),
-      '@features': path.resolve(__dirname, 'src/features'),
-      '@widgets': path.resolve(__dirname, 'src/widgets'),
-      '@pages': path.resolve(__dirname, 'src/pages'),
-      '@shared': path.resolve(__dirname, 'src/shared'),
+      '@app': resolve(root, 'src/app'),
+      '@entities': resolve(root, 'src/entities'),
+      '@features': resolve(root, 'src/features'),
+      '@widgets': resolve(root, 'src/widgets'),
+      '@pages': resolve(root, 'src/pages'),
+      '@shared': resolve(root, 'src/shared'),
     },
   },
   server: {
@@ -22,7 +24,7 @@ export default defineConfig({
       '/api': {
         target: process.env.VITE_API_URL || 'http://localhost:8000',
         changeOrigin: true,
-        rewrite: (path) => path.replace(/^\/api/, ''),
+        rewrite: (p) => p.replace(/^\/api/, ''),
       },
     },
   },
