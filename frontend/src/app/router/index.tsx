@@ -14,7 +14,7 @@ import { CandidateFavoriteVacanciesPage } from '@pages/candidate/CandidateFavori
 import { ManagerVacancyDetailsPage } from '@pages/manager/ManagerVacancyDetailsPage';
 import { ManagerVacancyCandidatesPage } from '@pages/manager/ManagerVacancyCandidatesPage';
 import { ManagerVacanciesPage } from '@pages/manager/ManagerVacanciesPage';
-import { CreateVacancyPage } from '@pages/manager/CreateVacancyPage';
+import { CreateVacancyPage } from '@pages/manager/create-vacancy/CreateVacancyPage';
 import { ManagerSettingsPage } from '@pages/manager/ManagerSettingsPage';
 import { ManagerCandidateResumePage } from '@pages/manager/ManagerCandidateResumePage';
 import { GuestTestPage } from '@pages/guest/GuestTestPage';
