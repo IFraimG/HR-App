@@ -56,11 +56,15 @@ export const ManagerVacanciesPage = () => {
   };
 
   const handleCopyTestLink = async (vacancy: ManagerVacancy) => {
+    // Генерируем гостевую ссылку
+    const guestTestLink = `${window.location.origin}/guest-test/${vacancy.id}`;
+    
     if (!navigator?.clipboard) {
-      alert(vacancy.testLink);
+      alert(`Ссылка на тест:\n${guestTestLink}`);
       return;
     }
-    await navigator.clipboard.writeText(vacancy.testLink);
+    
+    await navigator.clipboard.writeText(guestTestLink);
     showToast('Ссылка на тест скопирована в буфер обмена', 'success');
   };
 

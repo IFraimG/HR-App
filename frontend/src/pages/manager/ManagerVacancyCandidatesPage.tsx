@@ -869,13 +869,18 @@ export const ManagerVacancyCandidatesPage = () => {
   };
 
   const handleCopyTestLink = async () => {
-    if (!vacancy?.testLink) return;
+    if (!vacancyId) return;
+    
+    // Генерируем гостевую ссылку
+    const guestTestLink = `${window.location.origin}/guest-test/${vacancyId}`;
+    
     if (!navigator?.clipboard) {
-      alert(vacancy.testLink);
+      alert(`Ссылка на тест:\n${guestTestLink}`);
       return;
     }
+    
     try {
-      await navigator.clipboard.writeText(vacancy.testLink);
+      await navigator.clipboard.writeText(guestTestLink);
       showToast('Ссылка на тест скопирована в буфер обмена', 'success');
     } catch (error) {
       showToast('Не удалось скопировать ссылку', 'error');

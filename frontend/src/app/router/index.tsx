@@ -11,13 +11,13 @@ import { ResumeEditPage } from '@pages/candidate/ResumeEditPage';
 import { MyApplicationsPage } from '@pages/candidate/MyApplicationsPage';
 import { CandidateSettingsPage } from '@pages/candidate/CandidateSettingsPage';
 import { CandidateFavoriteVacanciesPage } from '@pages/candidate/CandidateFavoriteVacanciesPage';
-import { AllCandidatesPage } from '@pages/manager/AllCandidatesPage';
 import { ManagerVacancyDetailsPage } from '@pages/manager/ManagerVacancyDetailsPage';
 import { ManagerVacancyCandidatesPage } from '@pages/manager/ManagerVacancyCandidatesPage';
 import { ManagerVacanciesPage } from '@pages/manager/ManagerVacanciesPage';
 import { CreateVacancyPage } from '@pages/manager/CreateVacancyPage';
 import { ManagerSettingsPage } from '@pages/manager/ManagerSettingsPage';
 import { ManagerCandidateResumePage } from '@pages/manager/ManagerCandidateResumePage';
+import { GuestTestPage } from '@pages/guest/GuestTestPage';
 import { CandidateLayout } from '@widgets/layouts/CandidateLayout';
 import { ManagerLayout } from '@widgets/layouts/ManagerLayout';
 import { AuthLayout } from '@widgets/layouts/AuthLayout';
@@ -49,7 +49,7 @@ const ProtectedRoute = ({
       return <Navigate to="/candidate/vacancies" replace />;
     }
     if (user.role === 'hr_manager') {
-      return <Navigate to="/manager/candidates" replace />;
+      return <Navigate to="/manager/vacancies" replace />;
     }
     return <Navigate to="/login" replace />;
   }
@@ -77,6 +77,11 @@ const router = createBrowserRouter([
   {
     path: '/',
     element: <Navigate to="/candidate/vacancies" replace />,
+  },
+  // Guest test flow (no authentication required)
+  {
+    path: '/guest-test/:vacancyId',
+    element: <GuestTestPage />,
   },
   // Candidate routes
   {
@@ -138,14 +143,6 @@ const router = createBrowserRouter([
       </ProtectedRoute>
     ),
     children: [
-      {
-        path: 'candidates',
-        element: <AllCandidatesPage />,
-      },
-      {
-        path: 'candidates/:candidateId/resume/:resumeId',
-        element: <ManagerCandidateResumePage />,
-      },
       {
         path: 'vacancies/:id/candidates',
         element: <ManagerVacancyCandidatesPage />,

@@ -14,7 +14,7 @@ export const RegisterPage = () => {
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [phone, setPhone] = useState('');
-  const [role, setRole] = useState<'candidate' | 'hr_manager'>('candidate');
+  const role = 'hr_manager'; // Регистрация только для работодателей
   const [acceptTerms, setAcceptTerms] = useState(false);
   const [error, setError] = useState('');
   const { register, isLoading } = useAuth();
@@ -74,16 +74,12 @@ export const RegisterPage = () => {
         },
         {
           onSuccess: () => {
-            // Если есть returnUrl, перенаправляем туда, иначе в зависимости от роли пользователя
+            // Если есть returnUrl, перенаправляем туда, иначе на страницу вакансий
             if (returnUrl) {
               const decodedReturnUrl = decodeURIComponent(returnUrl);
               navigate(decodedReturnUrl, { replace: true });
             } else {
-              if (role === 'hr_manager') {
-                navigate('/manager/vacancies', { replace: true });
-              } else {
-                navigate('/', { replace: true });
-              }
+              navigate('/manager/vacancies', { replace: true });
             }
           },
           onError: (err: Error) => {
@@ -192,14 +188,9 @@ export const RegisterPage = () => {
                 <label className="block text-sm font-medium text-gray-700 mb-2">
                   Роль
                 </label>
-                <select
-                  value={role}
-                  onChange={(e) => setRole(e.target.value as 'candidate' | 'hr_manager')}
-                  className="w-full h-12 rounded-lg border-2 border-color-2 bg-white px-4 py-2 text-sm focus:border-color-1 focus:outline-none focus:ring-2 focus:ring-color-1/20"
-                >
-                  <option value="candidate">Ищу работу</option>
-                  <option value="hr_manager">Предлагаю работу</option>
-                </select>
+                <div className="w-full h-12 rounded-lg border-2 border-color-2 bg-gray-50 px-4 py-2 flex items-center text-sm text-gray-700">
+                  Предлагаю работу
+                </div>
               </div>
               <Checkbox
                 label={
