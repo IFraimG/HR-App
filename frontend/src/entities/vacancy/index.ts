@@ -1,35 +1,60 @@
 export type {
-  Vacancy,
-  VacancyFilters,
-  Organization,
   Location,
   ManagerVacancy,
-  ManagerVacancyStatus,
-  VacancyCompensationMode,
-  VacancyCurrency,
-  VacancySalaryRange,
-  VacancyExperienceLevel,
-  VacancySkill,
-  VacancyEmploymentType,
-  VacancyLanguageProficiency,
   VacancyLanguageOption,
-  VacancyLanguageRequirement,
-  VacancyCoverLetterRange,
-  VacancyQuestionType,
-  VacancyTestQuestion,
-  VacancyMainInfoPayload,
-  VacancyContactsPayload,
-  VacancyAdditionalPayload,
-  VacancySelectionPayload,
-  CreateVacancyPayload,
+  ManagerVacancyStatus,
   VacancyManagerOption,
   RankedCandidate,
   VacancySummary,
-} from './types';
-export { useVacancy, vacancyKeys } from './model/useVacancy';
-export { useVacancies, useFavoriteVacancies, useToggleFavorite } from './model/useVacancies';
-export { useRecommendedVacancies } from './model/useRecommendedVacancies';
-export { useSimilarVacancies } from './model/useSimilarVacancies';
+} from './model/types';
+
+export type {
+  Organization,
+} from './model/Organization'
+
+export type {
+  Vacancy,
+  VacancyFilters
+} from './model/Vacancy'
+
+export type {
+  CreateVacancyPayload,
+} from './model/CreateVacancyPayload'
+
+export type {
+  VacancyEmploymentType,
+  VacancyLanguageProficiency,
+  VacancyLanguageRequirement,
+  VacancyAdditionalPayload,
+} from './model/VacancyAdditionalPayload'
+
+export type {
+  VacancyContactsPayload,
+} from './model/VacancyContactsPayload'
+
+export type {
+  VacancyExperienceLevel,
+  VacancySkill,
+  VacancyMainInfoPayload,
+} from './model/VacancyMainInfoPayload'
+
+export type {
+  VacancyCompensationMode,
+  VacancyCurrency,
+  VacancySalaryRange,
+} from './model/VacancySalaryRange'
+
+export type {
+  VacancyCoverLetterRange,
+  VacancyQuestionType,
+  VacancyTestQuestion,
+  VacancySelectionPayload,
+} from './model/VacancySelectionPayload'
+
+export { useVacancy, vacancyKeys } from './api/useVacancy';
+export { useVacancies, useFavoriteVacancies, useToggleFavorite } from './api/useVacancies';
+export { useRecommendedVacancies } from './api/useRecommendedVacancies';
+export { useSimilarVacancies } from './api/useSimilarVacancies'
 export {
   useManagerVacancies,
   useArchiveManagerVacancy,
@@ -44,12 +69,11 @@ export {
   useArchiveCandidate,
   useCloseManagerVacancy,
   managerVacancyKeys,
-} from './model/useManagerVacancies';
+} from './api/useManagerVacancies';
 export {
   useVacancyManagers,
   useVacancySkills,
   useVacancyLanguages,
   useCreateVacancy,
   vacancyCreationKeys,
-} from './model/useVacancyCreation';
-
+} from './api/useVacancyCreation';

@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
-import { fetchVacancyDetails } from '../api/vacanciesApi';
-import type { Vacancy } from '../types';
+import { fetchVacancyDetails } from './vacanciesApi';
+import { Vacancy } from '../index';
 
 export const vacancyKeys = {
   all: ['vacancies'] as const,

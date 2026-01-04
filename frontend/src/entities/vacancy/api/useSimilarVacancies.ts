@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { vacancyKeys } from './useVacancy';
 import { fetchVacancies } from '../api/vacanciesApi';
-import type { Vacancy } from '../types';
+import { Vacancy } from '../index';
 
 export const useSimilarVacancies = (vacancyId: string) => {
   // TODO: Implement real API endpoint for similar vacancies

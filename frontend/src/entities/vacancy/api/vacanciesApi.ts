@@ -1,5 +1,5 @@
 import { apiClient } from '@shared/config/api';
-import type { Vacancy, ManagerVacancy, ManagerVacancyStatus } from '../types';
+import { Vacancy, ManagerVacancy, ManagerVacancyStatus } from '../index';
 
 // Типы для ответа от backend
 interface BackendVacancyResponse {
@@ -251,7 +251,7 @@ import type {
   VacancyLanguageRequirement,
   VacancyTestQuestion,
   VacancySkill,
-} from '../types';
+} from '../index';
 
 // Маппинг опыта работы
 const mapExperienceLevel = (

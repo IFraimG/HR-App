@@ -1,11 +1,11 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { createVacancy } from '../api/vacanciesApi';
-import type {
+import { createVacancy } from './vacanciesApi';
+import {
   CreateVacancyPayload,
   VacancyLanguageOption,
   VacancyManagerOption,
   VacancySkill,
-} from '../types';
+} from '../index';
 import { managerVacancyKeys } from './useManagerVacancies';
 
 // TODO: Implement real API endpoints for these functions:

@@ -206,14 +206,14 @@ const archiveCandidate = async (vacancyId: string, applicationId: string): Promi
 const closeManagerVacancy = async (vacancyId: string): Promise<any> => {
   throw new Error('closeManagerVacancy not implemented');
 };
-import { fetchManagerVacancies, fetchManagerVacancyForm, updateManagerVacancy, archiveManagerVacancy, restoreManagerVacancy } from '../api/vacanciesApi';
+import { fetchManagerVacancies, fetchManagerVacancyForm, updateManagerVacancy, archiveManagerVacancy, restoreManagerVacancy } from './vacanciesApi';
 import type {
   CreateVacancyPayload,
   ManagerVacancy,
   ManagerVacancyStatus,
   RankedCandidate,
   VacancySummary,
-} from '../types';
+} from '../model/types';
 
 export const managerVacancyKeys = {
   all: ['manager-vacancies'] as const,

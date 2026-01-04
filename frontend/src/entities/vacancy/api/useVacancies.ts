@@ -1,8 +1,8 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { vacancyKeys } from './useVacancy';
-import { fetchVacancies } from '../api/vacanciesApi';
+import { fetchVacancies } from './vacanciesApi';
 // Note: fetchFavoriteVacancies removed - favorites functionality needs to be implemented via real API
-import type { Vacancy } from '../types';
+import { Vacancy } from '../index';
 
 export const useVacancies = () => {
   return useQuery<Vacancy[]>({

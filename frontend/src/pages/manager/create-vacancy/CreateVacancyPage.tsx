@@ -85,7 +85,7 @@ export const CreateVacancyPage = () => {
     if (!managersQuery.data?.length) {
       return;
     }
-    setFormData(loadFormDataToStore());
+    setFormData(loadFormDataToStore(managersQuery));
   }, [managersQuery.data]);
 
   useEffect(() => {
