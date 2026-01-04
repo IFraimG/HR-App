@@ -1,3 +1,4 @@
+import { archiveManagerVacancy, CreateVacancyPayload, fetchManagerVacancies, fetchManagerVacancyForm, ManagerVacancy, ManagerVacancyStatus, RankedCandidate, restoreManagerVacancy, updateManagerVacancy, VacancySummary } from '@entities/vacancy';
 import { useMutation, useQuery, useQueryClient, keepPreviousData } from '@tanstack/react-query';
 import { apiClient } from '@shared/config/api';
 // TODO: Implement real API endpoints for these functions:
@@ -206,14 +207,7 @@ const archiveCandidate = async (vacancyId: string, applicationId: string): Promi
 const closeManagerVacancy = async (vacancyId: string): Promise<any> => {
   throw new Error('closeManagerVacancy not implemented');
 };
-import { fetchManagerVacancies, fetchManagerVacancyForm, updateManagerVacancy, archiveManagerVacancy, restoreManagerVacancy } from './vacanciesApi';
-import type {
-  CreateVacancyPayload,
-  ManagerVacancy,
-  ManagerVacancyStatus,
-  RankedCandidate,
-  VacancySummary,
-} from '../model/types';
+
 
 export const managerVacancyKeys = {
   all: ['manager-vacancies'] as const,

@@ -1,6 +1,6 @@
 import { apiClient } from '@shared/config/api';
 import type { Application, ApplicationStatus } from '../types';
-import { fetchVacancyDetails } from '@entities/vacancy/api/vacanciesApi';
+import { fetchVacancyDetails } from '@entities/vacancy';
 
 // Backend application response structure
 interface BackendApplicationResponse {

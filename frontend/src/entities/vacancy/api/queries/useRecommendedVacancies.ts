@@ -1,8 +1,5 @@
-import { Vacancy } from '../index';
 import { useQuery } from '@tanstack/react-query';
-import { vacancyKeys } from './useVacancy';
-import { fetchVacancies } from '../api/vacanciesApi';
-
+import { Vacancy, vacancyKeys, fetchVacancies } from '@entities/vacancy'
 
 export const useRecommendedVacancies = () => {
   // TODO: Implement real API endpoint for recommended vacancies

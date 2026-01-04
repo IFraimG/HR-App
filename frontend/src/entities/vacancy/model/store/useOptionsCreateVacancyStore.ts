@@ -6,7 +6,7 @@ import { VacancyCoverLetterRange,
     VacancyExperienceLevel, 
     VacancyLanguageProficiency,
     VacancyLanguageRequirement, 
-    VacancyQuestionType } from '@entities/vacancy/index';
+    VacancyQuestionType } from '@entities/vacancy';
 import { CreateVacancyStore } from './useCreateVacancyStore';
 
 export type SectionKey = 'mainInfo' | 'contacts' | 'additional' | 'selection';

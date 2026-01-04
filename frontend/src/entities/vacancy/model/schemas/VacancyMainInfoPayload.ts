@@ -1,4 +1,4 @@
-import { VacancySalaryRange } from "./VacancySalaryRange";
+import { VacancySalaryRange } from"@entities/vacancy"
 
 export type VacancyExperienceLevel =
   | 'no_experience'
