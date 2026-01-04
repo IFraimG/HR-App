@@ -12,9 +12,9 @@ import { Button } from '@shared/ui/Button';
 import { cn } from '@shared/lib/utils';
 import { useCreateTest } from '@entities/test';
 import { useManagerProfileSettings } from '@features/settings';
-import { SectionErrors, SectionKey, useCreateVacancyStore } from '@entities/vacancy/model/store/useCreateVacancyStore';
+import { useCreateVacancyStore } from '@entities/vacancy/model/store/useCreateVacancyStore';
 import { RenderSectionContent } from './ui/RenderSectionContent';
-
+import { SectionKey } from '@entities/vacancy/model/store/useOptionsCreateVacancyStore';
 
 export const CreateVacancyPage = () => {
   const SECTION_CONFIG = useCreateVacancyStore((state) => state.SECTION_CONFIG)
@@ -32,10 +32,13 @@ export const CreateVacancyPage = () => {
     selection: false,
   });
   const errors = useCreateVacancyStore((state) => state.errors)
-  const updateErrors = useCreateVacancyStore((state) => state.updateErrors)
   const formData = useCreateVacancyStore((state) => state.formData)
   const setFormData = useCreateVacancyStore((state) => state.setFormData)
-
+  const validateMainInfoInStore = useCreateVacancyStore((state) => state.validateMainInfo)
+  const validateContactsInStore = useCreateVacancyStore((state) => state.validateContacts)
+  const validateAdditionalInStore = useCreateVacancyStore((state) => state.validateAdditional)
+  const validateSelectionInStore = useCreateVacancyStore((state) => state.validateSelection)
+  
   const managersQuery = useVacancyManagers();
   const createVacancyMutation = useCreateVacancy();
   const vacancyFormQuery = useManagerVacancyForm(vacancyId);
@@ -106,116 +109,10 @@ export const CreateVacancyPage = () => {
   }, [profileSettings, isEditMode]);
 
   
-  const updateSectionErrors = (section: SectionKey, sectionErrors: SectionErrors) => {
-    updateErrors(errors, section, sectionErrors)
-  };
-
-  const validateMainInfo = () => {
-    const sectionErrors: SectionErrors = {};
-    const { title, city, salary, address, hideAddress, description, skills } = formData.mainInfo;
-
-    if (!title.trim()) {
-      sectionErrors['mainInfo.title'] = 'Введите название вакансии';
-    }
-
-    if (!city) {
-      sectionErrors['mainInfo.city'] = 'Укажите город';
-    }
-
-    if (salary.from && salary.to && salary.from > salary.to) {
-      sectionErrors['mainInfo.salary'] = 'Проверьте диапазон дохода';
-    }
-
-    if (!hideAddress && !address?.trim()) {
-      sectionErrors['mainInfo.address'] = 'Добавьте адрес или включите опцию скрытия';
-    }
-
-    if (!description || !description.replace(/<[^>]+>/g, '').trim()) {
-      sectionErrors['mainInfo.description'] = 'Расскажите о вакансии';
-    }
-
-    if (!skills.length) {
-      sectionErrors['mainInfo.skills'] = 'Добавьте ключевые навыки';
-    }
-
-    updateSectionErrors('mainInfo', sectionErrors);
-    return Object.keys(sectionErrors).length === 0;
-  };
-
-  const validateContacts = () => {
-    const sectionErrors: SectionErrors = {};
-    const { managerName, email, phone } = formData.contacts;
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-    if (!managerName || !managerName.trim()) {
-      sectionErrors['contacts.managerId'] = 'Введите имя менеджера';
-    }
-
-    if (!email.trim() || !emailRegex.test(email)) {
-      sectionErrors['contacts.email'] = 'Введите корректный email';
-    }
-
-    if (!phone.trim()) {
-      sectionErrors['contacts.phone'] = 'Укажите телефон';
-    }
-
-    updateSectionErrors('contacts', sectionErrors);
-    return Object.keys(sectionErrors).length === 0;
-  };
-
-  const validateAdditional = () => {
-    const sectionErrors: SectionErrors = {};
-
-    formData.additional.languages.forEach((language) => {
-      if (!language.languageId) {
-        sectionErrors[`additional.languages.${language.id}`] = 'Выберите язык';
-      }
-    });
-
-    updateSectionErrors('additional', sectionErrors);
-    return Object.keys(sectionErrors).length === 0;
-  };
-
-  const validateSelection = () => {
-    const sectionErrors: SectionErrors = {};
-
-    if (!formData.selection.questions.length) {
-      sectionErrors['selection.questions'] = 'Добавьте минимум один вопрос';
-    }
-
-    formData.selection.questions.forEach((question) => {
-      if (!question.title.trim()) {
-        sectionErrors[`selection.question.${question.id}.title`] = 'Заполните вопрос';
-      }
-
-      if (question.score < 0) {
-        sectionErrors[`selection.question.${question.id}.score`] = 'Баллы не могут быть отрицательными';
-      }
-
-      if (question.type === 'text' && !question.maxLength) {
-        sectionErrors[`selection.question.${question.id}.maxLength`] = 'Укажите ограничение символов';
-      }
-
-      if (
-        question.type === 'single_choice' &&
-        (!question.options || question.options.filter((option) => option.trim()).length < 2)
-      ) {
-        sectionErrors[`selection.question.${question.id}.options`] =
-          'Добавьте минимум два варианта ответа';
-      }
-
-      if (
-        (question.type === 'single_choice' || question.type === 'boolean') &&
-        (!question.correctAnswers || !question.correctAnswers.length)
-      ) {
-        sectionErrors[`selection.question.${question.id}.correctAnswers`] =
-          'Выберите правильные ответы';
-      }
-    });
-
-    updateSectionErrors('selection', sectionErrors);
-    return Object.keys(sectionErrors).length === 0;
-  };
+  const validateMainInfo = () => validateMainInfoInStore(formData, errors)
+  const validateContacts = () => validateContactsInStore(formData, errors)
+  const validateAdditional = () => validateAdditionalInStore(formData, errors)
+  const validateSelection = () => validateSelectionInStore(formData, errors)
 
   const handleContinue = (sectionKey: SectionKey) => {
     const validators: Record<SectionKey, () => boolean> = {
