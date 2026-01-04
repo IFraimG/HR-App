@@ -8,4 +8,8 @@ export { fetchManagerVacancyForm } from './fetchManagerVacancyForm'
 export { fetchVacancies } from './fetchVacancies'
 export { restoreManagerVacancy } from './restoreManagerVacancy'
 export { updateManagerVacancy } from './updateManagerVacancy'
+export { fetchRankedCandidates } from './fetchRankedCandidates'
+export { archiveCandidate } from './archiveCandidate'
+export { inviteCandidate } from './inviteCandidate'
+export { rejectCandidate } from './rejectCandidate'
 
