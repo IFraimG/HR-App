@@ -11,7 +11,6 @@ export * from './model/schemas';
 export * from './api/queries'
 export * from './model/mapper'
 export * from './model/transform'
-export * from './model/dto'
 export * from './api/requests'
 
 

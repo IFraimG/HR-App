@@ -1,5 +1,5 @@
 import { HTMLAttributes, forwardRef } from 'react';
-import { cn } from '@shared/lib/utils';
+import { cn } from '@shared/lib';
 
 export interface AvatarProps extends HTMLAttributes<HTMLDivElement> {
   src?: string;

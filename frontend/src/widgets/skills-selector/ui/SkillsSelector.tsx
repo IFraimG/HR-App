@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from 'react';
 import { Chip } from '@shared/ui/Chip';
-import { cn } from '@shared/lib/utils';
+import { cn } from '@shared/lib';
 
 interface SkillsSelectorProps {
   selectedSkills: string[];

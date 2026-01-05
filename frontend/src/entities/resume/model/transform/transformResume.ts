@@ -6,9 +6,9 @@ import { Education,
   mapLanguageToId,
   mapLanguageLevel,
   mapEducationLevel,
-  mapEmploymentType,
-  BackendResumeResponse
+  mapEmploymentType
 } from "@entities/resume"
+import { BackendResumeResponse } from "@shared/api";
 
 // Преобразование резюме из формата бэкенда в формат фронтенда
 export const transformResume = (backendResume: BackendResumeResponse): Resume => {

@@ -1,4 +1,5 @@
-import { BackendResumeResponse, Resume, transformResume, transformResumeForUpdate } from "@entities/resume";
+import { Resume, transformResume, transformResumeForUpdate } from "@entities/resume";
+import { BackendResumeResponse } from "@shared/api";
 import { apiClient } from "@shared/config/api";
 
 

@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import type { Question, Answer } from '@entities/test';
-import { cn } from '@shared/lib/utils';
+import { cn } from '@shared/lib';
 
 interface TestQuestionProps {
   question: Question;

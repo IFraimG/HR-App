@@ -4,7 +4,7 @@ import { Card, CardContent } from '@shared/ui/Card';
 import { Button } from '@shared/ui/Button';
 import { IconButton } from '@shared/ui/IconButton';
 import { Chip } from '@shared/ui/Chip';
-import { formatDaysAgo } from '@shared/lib/utils';
+import { formatDaysAgo } from '@shared/lib';
 import { useDeleteResume } from '@entities/resume';
 import type { Resume } from '@entities/resume';
 

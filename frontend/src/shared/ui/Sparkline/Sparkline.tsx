@@ -1,5 +1,5 @@
 import { HTMLAttributes } from 'react';
-import { cn } from '@shared/lib/utils';
+import { cn } from '@shared/lib';
 
 export interface SparklineProps extends HTMLAttributes<HTMLDivElement> {
   data: number[]; // Array of data points (normalized 0-100)
