@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { Card, CardHeader, CardTitle, CardContent } from '@shared/ui/Card';
 import { Input } from '@shared/ui/Input';
 import { Button } from '@shared/ui/Button';
-import { useManagerProfileSettings, useUpdateManagerProfileSettings } from '@features/settings';
+import { useManagerProfileSettings, useUpdateManagerProfileSettings } from '@entities/settings';
 
 export const ManagerSettingsPage = () => {
   const { data: profileData, isLoading: isLoadingProfile } = useManagerProfileSettings();

@@ -5,7 +5,7 @@ import { getUserFullName } from '@shared/types';
 import { IconButton } from '@shared/ui/IconButton';
 import { Button } from '@shared/ui/Button';
 import { Modal } from '@shared/ui/Modal';
-import { useProfileSettings } from '@features/settings';
+import { useProfileSettings } from '@entities/settings';
 
 export const CandidateHeader = () => {
   const { user, logout } = useAuth();
