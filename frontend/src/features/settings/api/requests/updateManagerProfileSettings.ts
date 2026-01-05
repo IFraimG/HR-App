@@ -1,4 +1,4 @@
-import { ManagerProfileSettings, UpdateManagerProfileSettingsPayload } from "@entities/settings"
+import { ManagerProfileSettings, UpdateManagerProfileSettingsPayload } from "@features/settings"
 import { apiClient } from "@shared/config/api";
 
 

@@ -10,7 +10,7 @@ import {
   useUpdateProfileSettings,
   useNotificationSettings,
   useUpdateNotificationSettings,
-} from '@entities/settings';
+} from '@features/settings';
 import {
   getCountryOptions,
   getCityOptions,

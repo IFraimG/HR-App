@@ -1,4 +1,4 @@
-import { ProfileSettings, transformUserToProfileSettings } from "@entities/settings"
+import { ProfileSettings, transformUserToProfileSettings } from "@features/settings"
 import { BackendUserResponse } from "@shared/api"
 import { apiClient } from "@shared/config/api";
 

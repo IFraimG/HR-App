@@ -1,4 +1,4 @@
-import { ManagerProfileSettings, getManagerProfileSettings, settingsKeys } from "@entities/settings";
+import { ManagerProfileSettings, getManagerProfileSettings, settingsKeys } from "@features/settings";
 import { useQuery } from "@tanstack/react-query";
 
 

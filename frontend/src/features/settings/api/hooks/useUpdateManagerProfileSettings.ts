@@ -3,7 +3,7 @@ import {
   UpdateManagerProfileSettingsPayload, 
   settingsKeys,
   updateManagerProfileSettings
-} from "@entities/settings";
+} from "@features/settings";
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 
 

@@ -4,7 +4,7 @@ import { useAuth } from '@shared/hooks/useAuth';
 import { getUserFullName } from '@shared/lib';
 import { Button } from '@shared/ui/Button';
 import { Modal } from '@shared/ui/Modal';
-import { useProfileSettings } from '@entities/settings';
+import { useProfileSettings } from '@features/settings';
 
 export const ManagerLayout = () => {
   const { logout, user } = useAuth();

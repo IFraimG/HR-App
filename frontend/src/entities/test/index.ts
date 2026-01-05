@@ -6,6 +6,6 @@ export const testKeys = {
 };
 
 export * from './api/requests'
-export * from './api/queries'
+export * from './api/hooks'
 export * from './model/transform'
 export * from './model/schemas'

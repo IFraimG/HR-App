@@ -1,5 +1,5 @@
 import { resumeKeys } from "@entities/resume";
-import { ProfileSettings, UpdateProfileSettingsPayload, updateProfileSettings, settingsKeys } from "@entities/settings";
+import { ProfileSettings, UpdateProfileSettingsPayload, updateProfileSettings, settingsKeys } from "@features/settings";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
 

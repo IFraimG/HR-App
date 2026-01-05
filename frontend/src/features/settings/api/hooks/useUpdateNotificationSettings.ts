@@ -4,7 +4,7 @@ import {
   settingsKeys, 
   NotificationSettings, 
   UpdateNotificationSettingsPayload 
-} from "@entities/settings"
+} from "@features/settings"
 
 export const useUpdateNotificationSettings = () => {
     const queryClient = useQueryClient();

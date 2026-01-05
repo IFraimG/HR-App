@@ -1,4 +1,4 @@
-import { NotificationSettings, settingsKeys, getNotificationSettings } from "@entities/settings";
+import { NotificationSettings, settingsKeys, getNotificationSettings } from "@features/settings";
 import { useQuery } from "@tanstack/react-query";
 
 export const useNotificationSettings = () => {

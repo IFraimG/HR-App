@@ -1,4 +1,4 @@
-import { BackendUserUpdate, mapCountryToBackend, UpdateProfileSettingsPayload } from "@entities/settings";
+import { BackendUserUpdate, mapCountryToBackend, UpdateProfileSettingsPayload } from "@features/settings";
 
 // Преобразование данных профиля из формата фронтенда в формат бэкенда
 export const transformProfileSettingsToUserUpdate = (payload: UpdateProfileSettingsPayload): BackendUserUpdate => {

@@ -1,4 +1,4 @@
-import { ManagerProfileSettings } from "@entities/settings";
+import { ManagerProfileSettings } from "@features/settings";
 import { apiClient } from "@shared/config/api";
 
 

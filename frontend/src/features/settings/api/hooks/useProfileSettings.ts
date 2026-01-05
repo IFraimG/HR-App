@@ -1,4 +1,4 @@
-import { ProfileSettings, settingsKeys, getProfileSettings } from "@entities/settings"
+import { ProfileSettings, settingsKeys, getProfileSettings } from "@features/settings"
 import { useQuery } from "@tanstack/react-query";
 
 export const useProfileSettings = () => {

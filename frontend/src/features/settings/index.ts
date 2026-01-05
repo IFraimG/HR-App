@@ -6,7 +6,7 @@ export const settingsKeys = {
   };
     
   
-export * from './api/queries'
+export * from './api/hooks'
 export * from './model/schemas'
 export * from './api/requests'
 export * from './model/mapper'

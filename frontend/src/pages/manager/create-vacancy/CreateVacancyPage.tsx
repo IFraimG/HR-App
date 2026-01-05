@@ -11,7 +11,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@shared/ui/Card';
 import { Button } from '@shared/ui/Button';
 import { cn } from '@shared/lib';
 import { useCreateTest } from '@entities/test';
-import { useManagerProfileSettings } from '@entities/settings';
+import { useManagerProfileSettings } from '@features/settings';
 import { useCreateVacancyStore } from '@entities/vacancy/model/store/useCreateVacancyStore';
 import { RenderSectionContent } from './ui/RenderSectionContent';
 import { SectionKey } from '@entities/vacancy/model/store/useOptionsCreateVacancyStore';

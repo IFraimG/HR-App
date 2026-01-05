@@ -1,7 +1,7 @@
 import { 
   NotificationSettings, 
   UpdateNotificationSettingsPayload 
-} from "@entities/settings"
+} from "@features/settings"
 import {
   BackendUserUpdate,
   BackendUserResponse

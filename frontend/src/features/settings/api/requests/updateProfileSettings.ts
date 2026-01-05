@@ -3,7 +3,7 @@ import {
   UpdateProfileSettingsPayload,
   transformProfileSettingsToUserUpdate,
   transformUserToProfileSettings
-} from "@entities/settings"
+} from "@features/settings"
 import { BackendUserResponse } from "@shared/api"
 import { apiClient } from "@shared/config/api";
 
