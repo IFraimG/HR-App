@@ -15,7 +15,7 @@ import type {
   ManagerProfileSettings,
   UpdateManagerProfileSettingsPayload,
 } from '../types';
-import { resumeKeys } from '@entities/resume/model/useResumes';
+import { resumeKeys } from '@entities/resume';
 
 export const settingsKeys = {
   all: ['settings'] as const,
