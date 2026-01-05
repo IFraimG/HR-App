@@ -8,7 +8,7 @@ import { Checkbox } from '@shared/ui/Checkbox';
 import { SkillsSelector } from '@widgets/skills-selector';
 import { useGuestTestStore } from '@entities/guest-test';
 import type { ResumeData } from '@entities/guest-test';
-import { importFromHH, saveResume } from '@entities/guest-test/api/guestTestApi';
+import { importFromHH, saveResume } from '@entities/guest-test';
 import type { WorkExperience, ResumeCompensationMode, ResumeLanguage, ResumeLanguageProficiency } from '@entities/resume';
 import { useVacancyLanguages } from '@entities/vacancy';
 import { cn } from '@shared/lib';

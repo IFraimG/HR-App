@@ -1,11 +1,9 @@
 import { 
   NotificationSettings, 
-  UpdateNotificationSettingsPayload 
+  UpdateNotificationSettingsPayload ,
+  BackendUserResponse,
+  BackendUserUpdate
 } from "@features/settings"
-import {
-  BackendUserUpdate,
-  BackendUserResponse
-} from "@shared/api"
 import { apiClient } from "@shared/config/api";
 
 

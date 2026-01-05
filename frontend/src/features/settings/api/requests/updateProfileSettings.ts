@@ -2,9 +2,9 @@ import {
   ProfileSettings, 
   UpdateProfileSettingsPayload,
   transformProfileSettingsToUserUpdate,
-  transformUserToProfileSettings
+  transformUserToProfileSettings,
+  BackendUserResponse
 } from "@features/settings"
-import { BackendUserResponse } from "@shared/api"
 import { apiClient } from "@shared/config/api";
 
 

@@ -1,5 +1,4 @@
-import { NotificationSettings } from "@features/settings"
-import { BackendUserResponse } from "@shared/api"
+import { NotificationSettings, BackendUserResponse } from "@features/settings"
 import { apiClient } from "@shared/config/api";
 
 

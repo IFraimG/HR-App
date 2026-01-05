@@ -3,7 +3,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@shared/ui/Card';
 import { Input } from '@shared/ui/Input';
 import { Button } from '@shared/ui/Button';
 import { useGuestTestStore } from '@entities/guest-test';
-import { verifyContact } from '@entities/guest-test/api/guestTestApi';
+import { verifyContact } from '@entities/guest-test';
 
 interface ContactVerificationStepProps {
   onComplete: () => void;
