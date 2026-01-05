@@ -1,9 +1,11 @@
 import { 
-  BackendUserResponse, 
-  BackendUserUpdate, 
   NotificationSettings, 
   UpdateNotificationSettingsPayload 
 } from "@entities/settings"
+import {
+  BackendUserUpdate,
+  BackendUserResponse
+} from "@shared/api"
 import { apiClient } from "@shared/config/api";
 
 

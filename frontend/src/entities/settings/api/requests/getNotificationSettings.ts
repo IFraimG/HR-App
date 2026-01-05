@@ -1,4 +1,5 @@
-import { BackendUserResponse, NotificationSettings } from "@entities/settings"
+import { NotificationSettings } from "@entities/settings"
+import { BackendUserResponse } from "@shared/api"
 import { apiClient } from "@shared/config/api";
 
 

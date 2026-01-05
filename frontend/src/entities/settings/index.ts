@@ -9,6 +9,5 @@ export const settingsKeys = {
 export * from './api/queries'
 export * from './model/schemas'
 export * from './api/requests'
-export * from './model/dto'
 export * from './model/mapper'
 export * from './model/transform'

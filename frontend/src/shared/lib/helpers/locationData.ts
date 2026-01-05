@@ -1,17 +1,9 @@
 // Country and city data structure
 // This can be extended later with more countries and cities
 
-export interface City {
-  value: string;
-  label: string;
-  timezone: string;
-}
+import { Country } from "@shared/lib"
 
-export interface Country {
-  value: string;
-  label: string;
-  cities: City[];
-}
+
 
 export const countries: Country[] = [
   {

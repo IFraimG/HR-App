@@ -2,7 +2,8 @@ import { useEffect, useMemo, useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { apiClient } from '@shared/config/api';
 import { useAuthStore } from '@shared/store/authStore';
-import type { AuthResponse, User } from '@shared/types';
+import type { User } from '@shared/lib';
+import type { AuthResponse } from '@shared/api';
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000';
 

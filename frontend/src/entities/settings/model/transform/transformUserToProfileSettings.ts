@@ -1,4 +1,5 @@
-import { BackendUserResponse, mapCountryFromBackend, ProfileSettings } from "@entities/settings";
+import { mapCountryFromBackend, ProfileSettings } from "@entities/settings";
+import { BackendUserResponse } from "@shared/api"
 
 // Преобразование пользователя из формата бэкенда в формат фронтенда
 export const transformUserToProfileSettings = (backendUser: BackendUserResponse): ProfileSettings => {

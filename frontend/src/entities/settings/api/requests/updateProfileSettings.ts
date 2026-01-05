@@ -1,10 +1,10 @@
 import { 
-  BackendUserResponse,
   ProfileSettings, 
   UpdateProfileSettingsPayload,
   transformProfileSettingsToUserUpdate,
   transformUserToProfileSettings
 } from "@entities/settings"
+import { BackendUserResponse } from "@shared/api"
 import { apiClient } from "@shared/config/api";
 
 

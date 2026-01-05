@@ -1,7 +1,7 @@
 import { useState, useRef, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '@shared/hooks/useAuth';
-import { getUserFullName } from '@shared/types';
+import { getUserFullName } from '@shared/lib';
 import { IconButton } from '@shared/ui/IconButton';
 import { Button } from '@shared/ui/Button';
 import { Modal } from '@shared/ui/Modal';
