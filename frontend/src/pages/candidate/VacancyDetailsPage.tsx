@@ -1,11 +1,9 @@
 import { useParams, useNavigate } from 'react-router-dom';
 import { Card, CardContent } from '@shared/ui/Card';
 import { Button } from '@shared/ui/Button';
-import { IconButton } from '@shared/ui/IconButton';
 import { OrganizationCard } from '@widgets/organization-card';
-import { useVacancy } from '@entities/vacancy/model/useVacancy';
+import { useToggleFavorite, useVacancy } from '@entities/vacancy';
 import { useRecommendedVacancies } from '@entities/vacancy';
-import { useToggleFavorite } from '@entities/vacancy/model/useVacancies';
 
 const formatDate = (dateString?: string) => {
   if (!dateString) return '';

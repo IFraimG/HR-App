@@ -1,4 +1,4 @@
-import { CreateVacancyPayload } from "@entities/vacancy/types"
+import { CreateVacancyPayload } from "@entities/vacancy"
 import { COVER_LETTER_OPTIONS, createLanguageEntry, SectionErrors, SectionKey } from "./useOptionsCreateVacancyStore"
 import { CreateVacancyStore } from "./useCreateVacancyStore"
 import { StateCreator } from "zustand"
@@ -179,5 +179,5 @@ export const useFormDataVacancyStore: StateCreator<CreateVacancyStore, [], [], F
     
         get().updateErrors(prevErrors, 'selection', sectionErrors)
         return Object.keys(sectionErrors).length === 0;
-    },
+    }
 }))

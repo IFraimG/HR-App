@@ -1,7 +1,7 @@
 import { useNavigate } from 'react-router-dom';
 import { VacancyCard } from '@widgets/vacancy-card';
 import { Button } from '@shared/ui/Button';
-import { useFavoriteVacancies, useToggleFavorite } from '@entities/vacancy/model/useVacancies';
+import { useFavoriteVacancies, useToggleFavorite } from '@entities/vacancy';
 
 export const CandidateFavoriteVacanciesPage = () => {
   const navigate = useNavigate();

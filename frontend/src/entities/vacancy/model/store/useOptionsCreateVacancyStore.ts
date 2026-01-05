@@ -1,12 +1,12 @@
 import { StateCreator } from 'zustand';
-import { VacancyTestQuestion } from '../../types';
 import { VacancyCoverLetterRange, 
     VacancyCurrency, 
+    VacancyTestQuestion,
     VacancyEmploymentType, 
     VacancyExperienceLevel, 
-    VacancyLanguageProficiency, 
+    VacancyLanguageProficiency,
     VacancyLanguageRequirement, 
-    VacancyQuestionType } from '@entities/vacancy/types';
+    VacancyQuestionType } from '@entities/vacancy';
 import { CreateVacancyStore } from './useCreateVacancyStore';
 
 export type SectionKey = 'mainInfo' | 'contacts' | 'additional' | 'selection';
@@ -44,7 +44,6 @@ type CreateVacancyState = {
 
 type CreateVacancyAction = {
     createQuestion: (type: VacancyQuestionType) => VacancyTestQuestion
-    // handleQuestionTypeChangeFDtoStore: (formData: CreateVacancyPayload, questionId: string, type: VacancyQuestionType) => CreateVacancyPayload
 }
 
 export type CeateOptionsVacancy = CreateVacancyState & CreateVacancyAction

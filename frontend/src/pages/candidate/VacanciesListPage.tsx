@@ -5,7 +5,7 @@ import { VacancySearchBar } from '@widgets/vacancy-search';
 import {
   useVacancies,
   useToggleFavorite,
-} from '@entities/vacancy/model/useVacancies';
+} from '@entities/vacancy';
 import { useRecommendedVacancies } from '@entities/vacancy';
 import { Button } from '@shared/ui/Button';
 import type { Vacancy } from '@entities/vacancy';
