@@ -86,6 +86,10 @@ export const useResumeEditFormDataStore: StateCreator<ResumeEditStore, [], [], R
       set({
         formData: { ...prevFormData, [field]: value }
       })
+
+      if (get().errors[field]) {
+        get().updateErrorsInHandleInputChange(get().errors, field)
+      }
     },
 
     handleEducationChange: (prevFormData: Resume, field: string, value: string) => {
