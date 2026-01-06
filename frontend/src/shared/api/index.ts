@@ -10,3 +10,4 @@ export type { BackendResumeResponse } from './resume/BackendResumeResponse'
 export type { BackendVacancyCreate, BackendVacancyUpdate } from './vacancy/BackendVacancyCreate'
 export type { BackendVacancyResponse } from './vacancy/BackendVacancyResponse'
 export type { BackendApplicationResponse } from './vacancy/BackendApplicationResponse'
+

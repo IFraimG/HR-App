@@ -10,4 +10,3 @@ export interface Application {
   appliedAt: string; // ISO date string
   resumeId?: string;
 }
-
