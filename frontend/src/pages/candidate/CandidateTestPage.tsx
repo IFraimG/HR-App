@@ -44,7 +44,7 @@ export const CandidateTestPage = () => {
         return newErrors;
       });
     }
-  };
+  }
 
   const handleCoverLetterChange = (value: string) => {
     setCoverLetter(value);

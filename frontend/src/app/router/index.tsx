@@ -3,7 +3,7 @@ import { useAuth } from '@shared/hooks/useAuth';
 import { LoginPage } from '@pages/auth/LoginPage';
 import { RegisterPage } from '@pages/auth/RegisterPage';
 import { VacanciesListPage } from '@pages/candidate/VacanciesListPage';
-import { VacancyDetailsPage } from '@pages/candidate/VacancyDetailsPage';
+import { VacancyDetailsPage } from '@pages/candidate/vacancy-details-page/VacancyDetailsPage';
 import { CandidateTestPage } from '@pages/candidate/CandidateTestPage';
 import { MyResumesPage } from '@pages/candidate/MyResumesPage';
 import { CreateResumePage } from '@pages/candidate/CreateResumePage';

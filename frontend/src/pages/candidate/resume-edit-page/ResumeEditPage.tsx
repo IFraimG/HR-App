@@ -10,6 +10,8 @@ import { SkillsComponent } from './ui/SkillsComponent';
 import { EducationBlockComponent } from './ui/EducationBlockComponent';
 import { AboutBlockComponent } from './ui/AboutBlockComponent';
 import { SummaryCardComponent } from './ui/SummaryCardComponent';
+import { ResumeEditLoader } from './ui/ResumeEditLoader';
+import { ResumeEditError } from './ui/ResumeEditError';
 
 
 export const ResumeEditPage = () => {
@@ -25,7 +27,6 @@ export const ResumeEditPage = () => {
 
   const errors = useResumeEditStore((state) => state.errors)
   const updateErrors = useResumeEditStore((state) => state.updateErrors)
-
 
   const [successMessage, setSuccessMessage] = useState('');
 
@@ -73,44 +74,27 @@ export const ResumeEditPage = () => {
         experiences: formData.experiences,
       };
       
-      await updateMutation.mutateAsync(dataToSend);
+      await updateMutation.mutateAsync(dataToSend)
 
-      setSuccessMessage('Резюме успешно сохранено');
+      setSuccessMessage('Резюме успешно сохранено')
       setTimeout(() => {
-        navigate('/candidate/resumes');
+        navigate('/candidate/resumes')
       }, 1500);
     } catch (error) {
-      updateErrors({ submit: 'Ошибка при сохранении. Попробуйте еще раз.' });
+      updateErrors({ submit: 'Ошибка при сохранении. Попробуйте еще раз.' })
     }
   };
 
   if (isLoading) {
-    return (
-      <div className="grid grid-cols-1 lg:grid-cols-[2fr_1fr] gap-6">
-        <div className="space-y-4">
-          <div className="h-8 bg-gray-200 animate-pulse rounded-lg" />
-          {[1, 2, 3, 4].map((i) => (
-            <div key={i} className="h-64 bg-gray-200 animate-pulse rounded-lg" />
-          ))}
-        </div>
-        <div className="h-96 bg-gray-200 animate-pulse rounded-lg" />
-      </div>
-    );
+    <ResumeEditLoader />
   }
 
   if (error) {
-    return (
-      <div className="p-6 bg-red-50 border border-red-200 rounded-lg">
-        <p className="text-red-600 mb-4">Ошибка при загрузке резюме</p>
-        <Button variant="outline" onClick={() => navigate('/candidate/resumes')}>
-          Вернуться к списку резюме
-        </Button>
-      </div>
-    );
+    <ResumeEditError />
   }
 
   if (!resume) {
-    return null;
+    return null
   }
 
   return (

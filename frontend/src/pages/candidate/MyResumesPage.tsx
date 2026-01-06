@@ -25,6 +25,7 @@ export const MyResumesPage = () => {
       const newResume = await createResumeMutation.mutateAsync();
       navigate(`/candidate/resumes/${newResume.id}/edit`);
     } catch (error) {
+      console.log(error)
     }
   };
 
