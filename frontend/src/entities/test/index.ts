@@ -1,16 +1,11 @@
-export type {
-  Question,
-  SingleChoiceQuestion,
-  MultipleChoiceQuestion,
-  BooleanQuestion,
-  TextQuestion,
-  NumberQuestion,
-  Answer,
-  TestSubmissionPayload,
-  TestAttempt,
-} from './types';
+export const testKeys = {
+  all: ['tests'] as const,
+  byVacancy: (vacancyId: string) => [...testKeys.all, 'vacancy', vacancyId] as const,
+  byId: (testId: number) => [...testKeys.all, 'id', testId] as const,
+  attempts: (vacancyId: string) => [...testKeys.all, 'attempts', vacancyId] as const,
+};
 
-export { useTestById, useTestByVacancyId, useSubmitTest, useCreateTest, testKeys } from './model/useTest';
-export { calculateTestScore } from './lib/calculateScore';
-export { transformTestDataQuestions } from './api/testApi';
-
+export * from './api/requests'
+export * from './api/hooks'
+export * from './model/transform'
+export * from './model/schemas'

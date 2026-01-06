@@ -5,7 +5,7 @@ import { RecommendationsBlock } from '@widgets/recommendations-block';
 import { ResponseCard } from '@widgets/response-card';
 import { useApplications, useUpdateApplicationStatus } from '@entities/application';
 import type { ApplicationStatus } from '@entities/application';
-import { cn } from '@shared/lib/utils';
+import { cn } from '@shared/lib';
 
 type TabType = 'all' | 'invitation' | 'rejected' | 'archived';
 

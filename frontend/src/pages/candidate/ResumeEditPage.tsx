@@ -10,7 +10,7 @@ import { SkillsSelector } from '@widgets/skills-selector';
 import { useMyResume, useUpdateMyResume } from '@entities/resume';
 import type { WorkExperience, ResumeCompensationMode, ResumeLanguage, ResumeLanguageProficiency } from '@entities/resume';
 import { useVacancyLanguages } from '@entities/vacancy';
-import { cn } from '@shared/lib/utils';
+import { cn } from '@shared/lib';
 
 // Predefined skills list
 const AVAILABLE_SKILLS = [

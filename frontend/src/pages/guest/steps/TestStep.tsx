@@ -5,7 +5,7 @@ import { Textarea } from '@shared/ui/Textarea';
 import { TestQuestion } from '@widgets/test-question';
 import { useGuestTestStore } from '@entities/guest-test';
 import type { TestData } from '@entities/guest-test';
-import { submitTest } from '@entities/guest-test/api/guestTestApi';
+import { submitTest } from '@entities/guest-test';
 import { useVacancy } from '@entities/vacancy';
 import { transformTestDataQuestions } from '@entities/test';
 import type { Answer } from '@entities/test';

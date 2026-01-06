@@ -1,6 +1,6 @@
 import { Card, CardContent } from '@shared/ui/Card';
 import type { CandidateProfileMini } from '@entities/resume';
-import { cn } from '@shared/lib/utils';
+import { cn } from '@shared/lib';
 
 interface CandidateProfileMiniCardProps {
   profile: CandidateProfileMini;

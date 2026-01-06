@@ -6,7 +6,7 @@ import { Button } from '@shared/ui/Button';
 import { Textarea } from '@shared/ui/Textarea';
 import { Modal } from '@shared/ui/Modal';
 import { useVacancy } from '@entities/vacancy';
-import { createApplication } from '@entities/application/api/applicationApi';
+import { createApplication } from '@entities/application';
 
 export const CandidateTestPage = () => {
   const { vacancyId } = useParams<{ vacancyId: string }>();

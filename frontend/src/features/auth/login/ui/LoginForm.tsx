@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Button } from '@shared/ui/Button';
 import { Input } from '@shared/ui/Input';
-import { formatPhoneNumber } from '@shared/lib/utils';
+import { formatPhoneNumber } from '@shared/lib';
 
 interface LoginFormProps {
   onSubmit: (data: { phone: string; password: string }) => void;

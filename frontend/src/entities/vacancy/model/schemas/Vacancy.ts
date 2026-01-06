@@ -1,4 +1,5 @@
-import { Organization } from "@entities/organization";
+// Смотри, не перепутай!
+import { Organization } from "@shared/lib";
 
 export interface Vacancy {
     id: string;

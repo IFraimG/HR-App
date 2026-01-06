@@ -14,7 +14,7 @@ import {
 import {
   getCountryOptions,
   getCityOptions,
-} from '@features/settings/config/locationData';
+} from '@shared/lib';
 
 export const CandidateSettingsPage = () => {
   const navigate = useNavigate();

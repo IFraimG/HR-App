@@ -7,7 +7,7 @@ import { ResumeBuilderStep } from './steps/ResumeBuilderStep';
 import { TestStep } from './steps/TestStep';
 import { Button } from '@shared/ui/Button';
 import { Modal } from '@shared/ui/Modal';
-import { cn } from '@shared/lib/utils';
+import { cn } from '@shared/lib';
 
 const STEPS: { id: GuestTestStep; label: string; number: number }[] = [
   { id: 'contact', label: 'Контактные данные', number: 1 },

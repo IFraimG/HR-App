@@ -1,5 +1,4 @@
 
-export { calculateAge } from './utils/calculateAge'
-export { calculateTotalTestScore } from './utils/calculateTotalTestScore'
-
-export * from './utils';
+export * from './types'
+export * from './helpers'
+export * from './utils'

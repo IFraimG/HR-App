@@ -4,7 +4,7 @@ import { useAuth } from '@shared/hooks/useAuth';
 import { Button } from '@shared/ui/Button';
 import { Input } from '@shared/ui/Input';
 import { Card, CardHeader, CardTitle, CardContent } from '@shared/ui/Card';
-import { formatPhoneNumber, normalizePhoneNumber } from '@shared/lib/utils';
+import { formatPhoneNumber, normalizePhoneNumber } from '@shared/lib';
 
 export const LoginPage = () => {
   const [emailOrPhone, setEmailOrPhone] = useState('');

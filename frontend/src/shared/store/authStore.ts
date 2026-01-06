@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
-import type { User } from '@shared/types';
+import type { User } from '@shared/lib';
 
 interface AuthState {
   user: User | null;

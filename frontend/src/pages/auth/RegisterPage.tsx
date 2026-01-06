@@ -5,7 +5,7 @@ import { Button } from '@shared/ui/Button';
 import { Input } from '@shared/ui/Input';
 import { Checkbox } from '@shared/ui/Checkbox';
 import { Card, CardHeader, CardTitle, CardContent } from '@shared/ui/Card';
-import { formatPhoneNumber, normalizePhoneNumber } from '@shared/lib/utils';
+import { formatPhoneNumber, normalizePhoneNumber } from '@shared/lib';
 
 export const RegisterPage = () => {
   const [firstName, setFirstName] = useState('');

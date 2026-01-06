@@ -15,7 +15,7 @@ import { useResume } from '@entities/resume';
 import { Card, CardContent } from '@shared/ui/Card';
 import { Button } from '@shared/ui/Button';
 import { Modal } from '@shared/ui/Modal';
-import { cn } from '@shared/lib/utils';
+import { cn } from '@shared/lib';
 import { useToast } from '@shared/ui/Toast';
 
 const formatDate = (date: string) => {

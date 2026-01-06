@@ -1,6 +1,6 @@
 import { useEffect, ReactNode } from 'react';
 import { createPortal } from 'react-dom';
-import { cn } from '@shared/lib/utils';
+import { cn } from '@shared/lib';
 import { Button } from '@shared/ui/Button';
 
 export interface ModalProps {
