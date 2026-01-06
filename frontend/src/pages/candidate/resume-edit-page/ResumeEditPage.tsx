@@ -39,9 +39,15 @@ export const ResumeEditPage = () => {
   const changeCurrencyStore = useResumeEditStore((state) => state.changeCurrency)
   const changeSkillsStore = useResumeEditStore((state) => state.changeSkills)
 
+  const validateFormStore = useResumeEditStore((state) => state.validateForm)
+
+  const errors = useResumeEditStore((state) => state.errors)
+  const updateErrorsInHandleInputChange = useResumeEditStore((state) => state.updateErrorsInHandleInputChange)
+  const updateErrors = useResumeEditStore((state) => state.updateErrors)
+
+
   const availableLanguages = useMemo(() => languagesQuery.data ?? [], [languagesQuery.data]);
 
-  const [errors, setErrors] = useState<Record<string, string>>({});
   const [successMessage, setSuccessMessage] = useState('');
 
   // Initialize form with resume data
@@ -54,11 +60,7 @@ export const ResumeEditPage = () => {
   const handleInputChange = (field: string, value: string) => {
     handleInputChangeStore(formData, field, value)
     if (errors[field]) {
-      setErrors((prev) => {
-        const newErrors = { ...prev };
-        delete newErrors[field];
-        return newErrors;
-      });
+      updateErrorsInHandleInputChange(errors, field)
     }
   };
 
@@ -92,46 +94,13 @@ export const ResumeEditPage = () => {
   }
 
   const validateForm = (): boolean => {
-    const newErrors: Record<string, string> = {};
-
-    if (!formData.positionTitle.trim()) {
-      newErrors.positionTitle = 'Наименование позиции обязательно';
-    }
-
-    if (!formData.email.trim()) {
-      newErrors.email = 'Email обязателен';
-    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
-      newErrors.email = 'Введите корректный email';
-    }
-
-    if (!formData.phone.trim()) {
-      newErrors.phone = 'Телефон обязателен';
-    }
-
-    if (formData.experiences.length === 0) {
-      newErrors.experiences = 'Добавьте хотя бы одно место работы';
-    } else {
-      formData.experiences.forEach((exp, index) => {
-        if (!exp.companyName.trim()) {
-          newErrors[`experience-${index}-companyName`] = 'Название организации обязательно';
-        }
-        if (!exp.position.trim()) {
-          newErrors[`experience-${index}-position`] = 'Должность обязательна';
-        }
-        if (!exp.startDate) {
-          newErrors[`experience-${index}-startDate`] = 'Дата начала обязательна';
-        }
-      });
-    }
-
-    setErrors(newErrors);
-    return Object.keys(newErrors).length === 0;
-  };
+    return validateFormStore(formData)
+  }
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setSuccessMessage('');
-    setErrors({});
+    setSuccessMessage('')
+    updateErrors({})
 
     if (!validateForm()) {
       return;
@@ -167,7 +136,7 @@ export const ResumeEditPage = () => {
         navigate('/candidate/resumes');
       }, 1500);
     } catch (error) {
-      setErrors({ submit: 'Ошибка при сохранении. Попробуйте еще раз.' });
+      updateErrors({ submit: 'Ошибка при сохранении. Попробуйте еще раз.' });
     }
   };
 

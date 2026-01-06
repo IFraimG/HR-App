@@ -4,7 +4,6 @@ import { ResumeEditStore } from "./useResumeEditStore";
 import { createLanguageEntry } from "@features/resume-edit";
 
 
-
 type ResumeEditFormDataState = {
   formData: any
 }

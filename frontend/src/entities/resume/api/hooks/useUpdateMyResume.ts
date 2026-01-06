@@ -1,5 +1,6 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { resumeKeys, 
+import { 
+  resumeKeys, 
   Resume,
   updateMyResume 
 } from '@entities/resume'
@@ -17,4 +18,4 @@ export const useUpdateMyResume = (resumeId?: string) => {
         queryClient.invalidateQueries({ queryKey: resumeKeys.list() });
       },
     });
-  }
+}
