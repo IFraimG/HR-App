@@ -30,7 +30,6 @@ export const CandidateTestPage = () => {
   const isLoading = isLoadingVacancy;
   const error = vacancyError;
 
-
   const handleAnswerChange = (questionId: string, value: Answer['value']) => {
     setAnswers((prev) => ({
       ...prev,
@@ -194,7 +193,7 @@ export const CandidateTestPage = () => {
           </Button>
         </div>
       </div>
-    );
+    )
   }
 
   if (error) {

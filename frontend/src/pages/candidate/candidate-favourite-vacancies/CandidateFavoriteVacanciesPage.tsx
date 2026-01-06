@@ -2,6 +2,8 @@ import { useNavigate } from 'react-router-dom';
 import { VacancyCard } from '@widgets/vacancy-card';
 import { Button } from '@shared/ui/Button';
 import { useFavoriteVacancies, useToggleFavorite } from '@entities/vacancy';
+import { CandidateFavouriteVacanciesLoader } from './ui/CandidateFavouriteVacanciesLoader';
+import { CandidateFavouriteVacanciesError } from './ui/CandidateFavouriteVacanciesError';
 
 export const CandidateFavoriteVacanciesPage = () => {
   const navigate = useNavigate();
@@ -17,34 +19,11 @@ export const CandidateFavoriteVacanciesPage = () => {
   }
 
   if (isLoading) {
-    return (
-      <div className="space-y-6">
-        <h1 className="text-3xl font-bold text-gray-900">Избранные вакансии</h1>
-        <div className="space-y-4">
-          {[1, 2, 3].map((i) => (
-            <div
-              key={i}
-              className="h-32 bg-gray-200 animate-pulse rounded-lg"
-              aria-label="Loading vacancy"
-            />
-          ))}
-        </div>
-      </div>
-    );
+    <CandidateFavouriteVacanciesLoader />
   }
 
   if (error) {
-    return (
-      <div className="space-y-6">
-        <h1 className="text-3xl font-bold text-gray-900">Избранные вакансии</h1>
-        <div className="p-6 bg-color-5/10 border border-color-5 rounded-lg">
-          <p className="text-color-5 mb-4">Произошла ошибка при загрузке избранных вакансий</p>
-          <Button onClick={() => refetch()} variant="outline">
-            Попробовать снова
-          </Button>
-        </div>
-      </div>
-    );
+    <CandidateFavouriteVacanciesError refetch={() => refetch()} />
   }
 
   if (!favoriteVacancies || favoriteVacancies.length === 0) {

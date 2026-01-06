@@ -12,10 +12,10 @@ import type { Vacancy } from '@entities/vacancy';
 
 export const VacanciesListPage = () => {
   const { data: vacancies, isLoading, error, refetch } = useVacancies();
-  const {
+  // const {
     // data: recommendedVacancies,
     // isLoading: isLoadingRecommended,
-  } = useRecommendedVacancies();
+  // } = useRecommendedVacancies();
   const toggleFavoriteMutation = useToggleFavorite();
   const [searchQuery, setSearchQuery] = useState('');
 
