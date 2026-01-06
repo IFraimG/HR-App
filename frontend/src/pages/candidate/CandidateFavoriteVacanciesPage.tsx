@@ -10,11 +10,11 @@ export const CandidateFavoriteVacanciesPage = () => {
 
   const handleToggleFavorite = (vacancyId: string) => {
     toggleFavoriteMutation.mutate(vacancyId);
-  };
+  }
 
   const handleGoToSearch = () => {
     navigate('/candidate/vacancies');
-  };
+  }
 
   if (isLoading) {
     return (

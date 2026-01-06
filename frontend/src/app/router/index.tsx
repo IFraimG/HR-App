@@ -7,7 +7,7 @@ import { VacancyDetailsPage } from '@pages/candidate/VacancyDetailsPage';
 import { CandidateTestPage } from '@pages/candidate/CandidateTestPage';
 import { MyResumesPage } from '@pages/candidate/MyResumesPage';
 import { CreateResumePage } from '@pages/candidate/CreateResumePage';
-import { ResumeEditPage } from '@pages/candidate/ResumeEditPage';
+import { ResumeEditPage } from '@pages/candidate/resume-edit-page/ResumeEditPage';
 import { MyApplicationsPage } from '@pages/candidate/MyApplicationsPage';
 import { CandidateSettingsPage } from '@pages/candidate/CandidateSettingsPage';
 import { CandidateFavoriteVacanciesPage } from '@pages/candidate/CandidateFavoriteVacanciesPage';
