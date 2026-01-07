@@ -5,7 +5,7 @@ import { RegisterPage } from '@pages/auth/RegisterPage';
 import { VacanciesListPage } from '@pages/candidate/VacanciesListPage';
 import { VacancyDetailsPage } from '@pages/candidate/vacancy-details-page/VacancyDetailsPage';
 import { CandidateTestPage } from '@pages/candidate/candidate-test-page/CandidateTestPage';
-import { MyResumesPage } from '@pages/candidate/MyResumesPage';
+import { MyResumesPage } from '@pages/candidate/my-resumes-page/MyResumesPage';
 import { CreateResumePage } from '@pages/candidate/CreateResumePage';
 import { ResumeEditPage } from '@pages/candidate/resume-edit-page/ResumeEditPage';
 import { MyApplicationsPage } from '@pages/candidate/MyApplicationsPage';

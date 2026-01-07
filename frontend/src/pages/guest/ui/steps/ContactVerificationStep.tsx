@@ -2,15 +2,20 @@ import { useState, useEffect } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@shared/ui/Card';
 import { Input } from '@shared/ui/Input';
 import { Button } from '@shared/ui/Button';
-import { useGuestTestStore } from '@entities/guest-test';
 import { verifyContact } from '@entities/guest-test';
+import { useGuestTestMainStore } from '@entities/guest-test/store/useGuestTestMainStore';
 
 interface ContactVerificationStepProps {
-  onComplete: () => void;
+  onComplete: () => void
 }
 
 export const ContactVerificationStep = ({ onComplete }: ContactVerificationStepProps) => {
-  const { vacancyId, steps, updateContactData, completeStep, setStepError } = useGuestTestStore();
+  const vacancyId = useGuestTestMainStore((state) => state.vacancyId)
+  const steps = useGuestTestMainStore((state) => state.steps)
+  const updateContactData = useGuestTestMainStore((state) => state.updateContactData)
+  const completeStep = useGuestTestMainStore((state) => state.completeStep)
+  const setStepError = useGuestTestMainStore((state) => state.setStepError)
+
   const contactStep = steps.contact;
 
   const [email, setEmail] = useState(contactStep.data?.email || '');

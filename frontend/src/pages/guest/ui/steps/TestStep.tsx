@@ -3,21 +3,26 @@ import { Card, CardContent } from '@shared/ui/Card';
 import { Button } from '@shared/ui/Button';
 import { Textarea } from '@shared/ui/Textarea';
 import { TestQuestion } from '@widgets/test-question';
-import { useGuestTestStore } from '@entities/guest-test';
-import type { TestData } from '@entities/guest-test';
 import { submitTest } from '@entities/guest-test';
 import { useVacancy } from '@entities/vacancy';
 import { transformTestDataQuestions } from '@entities/test';
 import type { Answer } from '@entities/test';
+import { useGuestTestMainStore } from '@entities/guest-test/store/useGuestTestMainStore';
 
 interface TestStepProps {
   onComplete: () => void;
   onBack: () => void;
 }
 
-export const TestStep = ({ onComplete, onBack }: TestStepProps) => {
-  const { vacancyId, steps, updateTestData, completeStep, setStepError, setSubmitting } =
-    useGuestTestStore();
+export const TestStep = ({ onComplete, onBack }: TestStepProps) => {    
+  const vacancyId = useGuestTestMainStore((state) => state.vacancyId)
+  const steps = useGuestTestMainStore((state) => state.steps)
+  const updateTestData = useGuestTestMainStore((state) => state.updateTestData)
+  const completeStep = useGuestTestMainStore((state) => state.completeStep)
+  const setStepError = useGuestTestMainStore((state) => state.setStepError)
+  const setSubmitting = useGuestTestMainStore((state) => state.setSubmitting)
+
+
   const testStep = steps.test;
 
   const { data: vacancy, isLoading: isLoadingVacancy, error: vacancyError } = useVacancy(vacancyId);
