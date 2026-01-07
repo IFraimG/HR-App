@@ -1,0 +1,2 @@
+
+export { filteredCandidates } from './filteredCandidates'

@@ -45,6 +45,8 @@ export const MyApplicationsPage = () => {
       setSuccessMessage('Отклик перемещен в архив');
       setTimeout(() => setSuccessMessage(''), 3000);
     } catch (error) {
+      console.log(error)
+
     }
   };
 
@@ -57,6 +59,7 @@ export const MyApplicationsPage = () => {
       setSuccessMessage('Приглашение отклонено');
       setTimeout(() => setSuccessMessage(''), 3000);
     } catch (error) {
+      console.log(error)
     }
   };
 
@@ -69,6 +72,8 @@ export const MyApplicationsPage = () => {
       setSuccessMessage('Приглашение принято!');
       setTimeout(() => setSuccessMessage(''), 3000);
     } catch (error) {
+      console.log(error)
+
     }
   };
 
