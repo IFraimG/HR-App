@@ -54,7 +54,7 @@ export const SkillsComponent = () => {
                 </Button>
                 </div>
                 <div className="space-y-4">
-                {formData.languages.map((language) => (
+                {formData.languages.map((language: any) => (
                     <div
                     key={language.id}
                     className="space-y-4 rounded-lg border border-gray-200 p-4"

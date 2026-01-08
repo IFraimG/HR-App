@@ -1,10 +1,8 @@
 
 export type { 
     GuestTestState,
-    StepState,
-    StepStatus,
     GuestTestStep,
-    ContactData,
-    ResumeData,
-    TestData
  } from './GuestTestState'
+
+export type { ContactData } from './ContactData'
+export type { StepState, StepStatus, ResumeData, TestData } from './StepState'

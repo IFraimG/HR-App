@@ -1,7 +1,8 @@
 import { useQuery } from '@tanstack/react-query';
 
 // Note: fetchFavoriteVacancies removed - favorites functionality needs to be implemented via real API
-import { Vacancy, vacancyKeys, fetchVacancies } from '@entities/vacancy'
+import { vacancyKeys, fetchVacancies } from '@entities/vacancy'
+import { Vacancy } from '@shared/lib';
 
 // Получение всех вакансий
 

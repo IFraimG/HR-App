@@ -1,5 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
-import { Vacancy, vacancyKeys } from '@entities/vacancy';
+import { vacancyKeys } from '@entities/vacancy';
+import { Vacancy } from '@shared/lib';
 
 
 export const useFavoriteVacancies = () => {

@@ -1,6 +1,5 @@
-import { ContactData } from './../../../../entities/guest-test/model/schemas/GuestTestState';
 
-import { ResumeData } from "@entities/guest-test";
+import { ContactData, ResumeData } from "@entities/guest-test";
 import { ResumeCompensationMode, ResumeLanguage } from "@entities/resume";
 import { create } from "zustand";
 import { createLanguageEntry } from "../utils/createLanguageEntry";

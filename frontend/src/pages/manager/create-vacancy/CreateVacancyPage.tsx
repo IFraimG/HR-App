@@ -15,6 +15,7 @@ import { cn } from '@shared/lib';
 import { useCreateTest } from '@entities/test';
 import { useManagerProfileSettings } from '@features/settings';
 import { RenderSectionContent } from './ui/RenderSectionContent';
+import { CreateVacancyError } from './ui/CreateVacancyError';
 
 export const CreateVacancyPage = () => {
   const SECTION_CONFIG = useCreateVacancyStore((state) => state.SECTION_CONFIG)
@@ -50,7 +51,7 @@ export const CreateVacancyPage = () => {
     if (formData.contacts.managerId) {
       return formData;
     }
-    const [firstManager] = managersQuery.data;
+    const [firstManager]: any = managersQuery.data;
     if (!firstManager) {
       return formData;
     }
@@ -65,18 +66,19 @@ export const CreateVacancyPage = () => {
     };
   }
 
-  const loadProfileSettingsFDtoStore = (): CreateVacancyPayload => {
+  // CreateVacancyPayload
+  const loadProfileSettingsFDtoStore = (): any => {
     if (formData.contacts.email && formData.contacts.phone && formData.contacts.managerName) {
       return formData;
     }
-    const fullName = `${profileSettings.firstName} ${profileSettings.lastName}`.trim();
+    const fullName = `${profileSettings?.firstName} ${profileSettings?.lastName}`.trim();
     return {
       ...formData,
       contacts: {
         ...formData.contacts,
         managerName: formData.contacts.managerName || fullName,
-        email: formData.contacts.email || profileSettings.email,
-        phone: formData.contacts.phone || profileSettings.phone,
+        email: formData.contacts.email || profileSettings?.email,
+        phone: formData.contacts.phone || profileSettings?.phone,
       },
     };
   }
@@ -85,7 +87,7 @@ export const CreateVacancyPage = () => {
     if (!managersQuery.data?.length) {
       return;
     }
-    setFormData(loadFormDataToStore(managersQuery));
+    setFormData(loadFormDataToStore());
   }, [managersQuery.data]);
 
   useEffect(() => {
@@ -252,19 +254,8 @@ export const CreateVacancyPage = () => {
         : 'Не удалось загрузить вакансию.';
     
     return (
-      <div className="space-y-4 rounded-xl border border-red-200 bg-red-50 p-6">
-        <p className="text-red-700 font-medium">Ошибка загрузки вакансии</p>
-        <p className="text-red-600 text-sm">{errorMessage}</p>
-        <div className="flex gap-2 justify-center">
-          <Button variant="secondary" onClick={() => vacancyFormQuery.refetch()}>
-            Попробовать снова
-          </Button>
-          <Button variant="outline" onClick={() => navigate('/manager/vacancies')}>
-            Вернуться к списку
-          </Button>
-        </div>
-      </div>
-    );
+      <CreateVacancyError errorMessage={errorMessage } refetch={ () => vacancyFormQuery.refetch() } />
+    )
   }
 
   return (

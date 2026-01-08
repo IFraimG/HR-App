@@ -1,5 +1,5 @@
 import { useArchiveCandidate, useInviteCandidate, useRejectCandidate } from "@entities/vacancy";
-import { formatExperience } from "@features/manager-vacancy-candidates/lib/utils/formatExperience";
+import { formatExperience } from "@shared/lib";
 import { cn } from "@shared/lib";
 import { Button } from "@shared/ui/Button";
 

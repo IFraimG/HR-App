@@ -20,7 +20,7 @@ type HandleFormDataVacancyAction = {
 
 export type HandleFormDataVacancy = HandleFormDataVacancyAction
 
-export const useHandleFormDataVacancyStore: StateCreator<CreateVacancyStore, [], [], HandleFormDataVacancy> = ((set, get) => ({ 
+export const useHandleFormDataVacancyStore: StateCreator<CreateVacancyStore, [], [], HandleFormDataVacancy> = ((_, get) => ({ 
     
     handleQuestionTypeChange: (formData: CreateVacancyPayload, questionId: string, type: VacancyQuestionType) => {
         return {

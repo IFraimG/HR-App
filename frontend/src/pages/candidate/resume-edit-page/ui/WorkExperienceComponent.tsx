@@ -40,7 +40,7 @@ export const WorkExperienceComponent = () => {
             {formData.experiences.length === 0 ? (
                 <p className="text-sm text-gray-500">Добавьте место работы</p>
             ) : (
-                formData.experiences.map((exp, index) => (
+                formData.experiences.map((exp: any, index: number) => (
                 <Card key={exp.id} className="bg-gray-50">
                     <CardContent className="p-4 space-y-4">
                     <div className="flex items-center justify-between mb-2">

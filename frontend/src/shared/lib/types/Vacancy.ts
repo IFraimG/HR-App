@@ -1,5 +1,5 @@
 // Смотри, не перепутай!
-import { Organization } from "@shared/lib";
+import { Location, Organization } from "@shared/lib";
 
 export interface Vacancy {
     id: string;

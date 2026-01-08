@@ -11,9 +11,7 @@ interface VacancyCardProps {
 }
 
 export const VacancyCard = ({
-  vacancy,
-  onToggleFavorite,
-  isTogglingFavorite = false,
+  vacancy
 }: VacancyCardProps) => {
   const navigate = useNavigate();
 
@@ -21,9 +19,10 @@ export const VacancyCard = ({
     navigate(`/candidate/vacancies/${vacancy.id}`);
   };
 
-  const handleLikeClick = () => {
-    onToggleFavorite(vacancy.id);
-  };
+  // not used
+  // const handleLikeClick = () => {
+  //   onToggleFavorite(vacancy.id);
+  // };
 
   return (
     <Card className="hover:shadow-md transition-shadow">

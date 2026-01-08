@@ -1,4 +1,5 @@
-import { testKeys, Question, fetchTestByVacancyId } from "@entities/test";
+import { testKeys, fetchTestByVacancyId } from "@entities/test";
+import { Question } from "@shared/lib";
 import { useQuery } from "@tanstack/react-query";
 
 // Hook to fetch test questions for a vacancy

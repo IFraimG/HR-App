@@ -1,4 +1,4 @@
-import { useToggleFavorite } from "@entities/vacancy";
+// import { useToggleFavorite } from "@entities/vacancy";
 import { formatDate, Vacancy } from "@shared/lib";
 import { Button } from "@shared/ui/Button";
 import { Card, CardContent } from "@shared/ui/Card";
@@ -12,11 +12,12 @@ interface HeaderVacancyDetailsProps {
 export const HeaderVacancyDetails = ({ vacancy, id }: HeaderVacancyDetailsProps) => {
     const navigate = useNavigate()
 
-    const toggleFavoriteMutation = useToggleFavorite();
+    // NOT USED
+    // const toggleFavoriteMutation = useToggleFavorite();
 
-    const handleToggleFavorite = (vacancyId: string) => {
-        toggleFavoriteMutation.mutate(vacancyId);
-    }
+    // const handleToggleFavorite = (vacancyId: string) => {
+    //     toggleFavoriteMutation.mutate(vacancyId);
+    // }
     
     const handleTakeTest = () => {
         if (id) {

@@ -1,5 +1,6 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { Vacancy, vacancyKeys } from '@entities/vacancy'
+import { vacancyKeys } from '@entities/vacancy'
+import { Vacancy } from "@shared/lib";
 
 
 export const useToggleFavorite = () => {
@@ -77,6 +78,7 @@ export const useToggleFavorite = () => {
       },
       onError: (err, vacancyId, context) => {
         // Rollback on error
+        console.log(err)
         if (context?.previousVacancies) {
           queryClient.setQueryData(vacancyKeys.list(), context.previousVacancies);
         }

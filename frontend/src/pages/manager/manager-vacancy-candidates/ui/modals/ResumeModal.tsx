@@ -1,10 +1,6 @@
 import { useResume } from "@entities/resume";
 import { useVacancyLanguages } from "@entities/vacancy";
-import { formatDate } from "@features/manager-vacancy-candidates";
-import { formatEducationLevel } from "@features/manager-vacancy-candidates/lib/utils/formatEducationLevel";
-import { formatEmploymentType } from "@features/manager-vacancy-candidates/lib/utils/formatEmploymentType";
-import { formatLanguageProficiency } from "@features/manager-vacancy-candidates/lib/utils/formatLanguageProficiency";
-import { formatSalary } from "@features/manager-vacancy-candidates/lib/utils/formatSalary";
+import { formatDate, formatEducationLevel, formatEmploymentType, formatLanguageProficiency, formatSalary } from "@shared/lib";
 import { Modal } from "@shared/ui/Modal";
 
 

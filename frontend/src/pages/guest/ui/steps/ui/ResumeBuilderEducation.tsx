@@ -16,7 +16,7 @@ export const ResumeBuilderEducation = () => {
     const handleEducationChange = (field: string, value: string) => {
         const newEducation = { ...formData.education, [field]: value };
         handleEducationChangeStore(formData, newEducation)
-        updateResumeData({ ...formData, education: newEducation });
+        updateResumeData({ ...formData, education: newEducation } as any);
     }
     
 

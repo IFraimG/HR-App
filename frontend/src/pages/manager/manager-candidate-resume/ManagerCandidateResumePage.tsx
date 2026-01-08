@@ -3,58 +3,13 @@ import { Card, CardContent, CardHeader, CardTitle } from '@shared/ui/Card';
 import { Button } from '@shared/ui/Button';
 import { useResume } from '@entities/resume';
 import { useVacancyLanguages } from '@entities/vacancy';
-
-const formatDate = (dateString: string) => {
-  const date = new Date(dateString);
-  return new Intl.DateTimeFormat('ru-RU', {
-    day: '2-digit',
-    month: 'long',
-    year: 'numeric',
-  }).format(date);
-};
-
-const formatSalary = (salary: { mode: string; from?: number; to?: number; currency: string }) => {
-  if (!salary.from && !salary.to) return 'Не указано';
-  
-  const mode = salary.mode === 'gross' ? 'до вычета налогов' : 'на руки';
-  const range = salary.from && salary.to 
-    ? `${salary.from.toLocaleString('ru-RU')} - ${salary.to.toLocaleString('ru-RU')}`
-    : salary.from 
-    ? `от ${salary.from.toLocaleString('ru-RU')}`
-    : `до ${salary.to!.toLocaleString('ru-RU')}`;
-  
-  return `${range} ${salary.currency} (${mode})`;
-};
-
-const formatEmploymentType = (type: string) => {
-  const types: Record<string, string> = {
-    'full-time': 'Полная занятость',
-    'part-time': 'Частичная занятость',
-    'project': 'Проектная работа',
-    'internship': 'Стажировка',
-  };
-  return types[type] || type;
-};
-
-const formatEducationLevel = (level: string) => {
-  const levels: Record<string, string> = {
-    'secondary': 'Среднее',
-    'vocational': 'Среднее специальное',
-    'bachelor': 'Бакалавр',
-    'master': 'Магистр',
-    'phd': 'Кандидат наук',
-  };
-  return levels[level] || level;
-};
-
-const formatLanguageProficiency = (proficiency: string) => {
-  const proficiencies: Record<string, string> = {
-    'basic': 'Начальный',
-    'intermediate': 'Средний',
-    'advanced': 'Продвинутый',
-  };
-  return proficiencies[proficiency] || proficiency;
-};
+import { 
+  formatDate, 
+  formatSalary, 
+  formatEmploymentType, 
+  formatEducationLevel, 
+  formatLanguageProficiency 
+} from '@shared/lib';
 
 export const ManagerCandidateResumePage = () => {
   const { resumeId } = useParams<{ candidateId: string; resumeId: string }>();

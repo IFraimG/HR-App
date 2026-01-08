@@ -11,8 +11,6 @@ interface RecommendedVacancyCardProps {
 
 export const RecommendedVacancyCard = ({
   vacancy,
-  onToggleFavorite,
-  isTogglingFavorite = false,
 }: RecommendedVacancyCardProps) => {
   const navigate = useNavigate();
 
@@ -21,10 +19,11 @@ export const RecommendedVacancyCard = ({
     navigate(`/candidate/vacancies/${vacancy.id}`);
   };
 
-  const handleLikeClick = (e: React.MouseEvent) => {
-    e.stopPropagation();
-    onToggleFavorite(vacancy.id);
-  };
+  // NOT USED
+  // const handleLikeClick = (e: React.MouseEvent) => {
+  //   e.stopPropagation();
+  //   onToggleFavorite(vacancy.id);
+  // };
 
   return (
     <div className="relative p-0.5 rounded-lg gradient-border-animated">
