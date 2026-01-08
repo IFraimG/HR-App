@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Outlet, Link, useLocation, useNavigate } from 'react-router-dom';
-import { useAuth } from '@shared/hooks/useAuth';
+import { useAuth } from '@features/auth/useAuth';
 import { getUserFullName } from '@shared/lib';
 import { Button } from '@shared/ui/Button';
 import { Modal } from '@shared/ui/Modal';
