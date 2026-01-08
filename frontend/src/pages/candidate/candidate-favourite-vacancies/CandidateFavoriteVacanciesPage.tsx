@@ -2,8 +2,8 @@ import { useNavigate } from 'react-router-dom';
 import { VacancyCard } from '@widgets/vacancy-card';
 import { Button } from '@shared/ui/Button';
 import { useFavoriteVacancies, useToggleFavorite } from '@entities/vacancy';
-import { CandidateFavouriteVacanciesLoader } from './ui/CandidateFavouriteVacanciesLoader';
 import { CandidateFavouriteVacanciesError } from './ui/CandidateFavouriteVacanciesError';
+import { CandidateFavouriteVacanciesLoader } from '@widgets/loaders';
 
 export const CandidateFavoriteVacanciesPage = () => {
   const navigate = useNavigate();
@@ -82,4 +82,3 @@ export const CandidateFavoriteVacanciesPage = () => {
     </div>
   );
 };
-

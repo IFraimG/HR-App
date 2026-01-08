@@ -1,10 +1,10 @@
 import {
   useProfileSettings,
   useNotificationSettings,
-} from '@features/settings';
-import { NotificationsSection } from './ui/NotificationsSection';
-import { CandidateSettingsInfoSection } from './ui/CandidateSettingsInfoSection';
-import { CandidateSettingsLoader } from './ui/CandidateSettingsLoader';
+} from '@features/settings'
+import { NotificationsSection } from '@widgets/notification-section';
+import { CandidateSettingsInfoSection } from '@widgets/candidate-settings-info-section';
+import { CandidateSettingsLoader } from '@widgets/loaders';
 
 export const CandidateSettingsPage = () => {
 
