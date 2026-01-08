@@ -1,6 +1,7 @@
-import { transformTestQuestions, Question } from "@entities/test";
+import { transformTestQuestions } from "@entities/test";
 import { BackendTestResponse } from "@shared/api";
 import { apiClient } from "@shared/config/api";
+import { Question } from "@shared/lib";
 
 
 // Fetch test by test_id

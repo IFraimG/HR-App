@@ -1,5 +1,4 @@
-import { Question } from "@entities/test/types";
-
+import { Question } from "@shared/lib";
 
 // Transform questions from vacancy test_data to frontend Question format
 export const transformTestDataQuestions = (testData?: Record<string, any>): Question[] => {

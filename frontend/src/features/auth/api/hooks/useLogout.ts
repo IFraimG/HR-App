@@ -1,5 +1,5 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { logoutRequest } from "../requests/logoutRequest";
+import { logoutRequest } from "@features/auth"
 
 export const useLogout = () => {
     const queryClient = useQueryClient();

@@ -1,5 +1,4 @@
 import { createBrowserRouter, Navigate, RouterProvider, useLocation } from 'react-router-dom';
-import { useAuth } from '@features/auth/useAuth';
 import { LoginPage } from '@pages/auth/LoginPage';
 import { RegisterPage } from '@pages/auth/RegisterPage';
 import { VacanciesListPage } from '@pages/candidate/VacanciesListPage';
@@ -16,11 +15,12 @@ import { ManagerVacancyCandidatesPage } from '@pages/manager/manager-vacancy-can
 import { ManagerVacanciesPage } from '@pages/manager/ManagerVacanciesPage';
 import { CreateVacancyPage } from '@pages/manager/create-vacancy/CreateVacancyPage';
 import { ManagerSettingsPage } from '@pages/manager/ManagerSettingsPage';
-import { ManagerCandidateResumePage } from '@pages/manager/manager-candidate-resume/ManagerCandidateResumePage';
+// import { ManagerCandidateResumePage } from '@pages/manager/manager-candidate-resume/ManagerCandidateResumePage';
 import { GuestTestPage } from '@pages/guest/GuestTestPage';
 import { CandidateLayout } from '@widgets/layouts/CandidateLayout';
 import { ManagerLayout } from '@widgets/layouts/ManagerLayout';
 import { AuthLayout } from '@widgets/layouts/AuthLayout';
+import { useAuth } from '@features/auth';
 
 const ProtectedRoute = ({
   allowedRoles,

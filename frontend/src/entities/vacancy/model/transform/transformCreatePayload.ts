@@ -1,10 +1,10 @@
 import { CreateVacancyPayload, 
-  BackendVacancyCreate, 
   mapLanguageIdToName, 
   mapLanguageProficiency, 
   mapEmploymentType, 
   mapExperienceLevel 
 } from "@entities/vacancy";
+import { BackendVacancyCreate } from "@shared/api";
 
 // Преобразование данных из формата фронтенда в формат бэкенда
 export const transformCreatePayload = (payload: CreateVacancyPayload): BackendVacancyCreate => {

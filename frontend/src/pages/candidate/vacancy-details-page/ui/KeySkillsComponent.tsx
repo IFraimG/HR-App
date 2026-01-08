@@ -1,4 +1,4 @@
-import { Vacancy } from "@entities/vacancy";
+import { Vacancy } from "@shared/lib"
 import { Card, CardContent } from "@shared/ui/Card"
 
 interface KeySkillsProps {

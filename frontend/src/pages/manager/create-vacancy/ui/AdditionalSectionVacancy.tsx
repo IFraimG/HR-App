@@ -1,5 +1,10 @@
-import { useVacancyLanguages, VacancyEmploymentType, VacancyLanguageProficiency, VacancyLanguageRequirement } from "@entities/vacancy";
-import { useCreateVacancyStore } from "@entities/vacancy/model/store/useCreateVacancyStore"
+import { 
+  useVacancyLanguages, 
+  VacancyEmploymentType, 
+  VacancyLanguageProficiency, 
+  VacancyLanguageRequirement, 
+  useCreateVacancyStore 
+} from "@entities/vacancy";
 import { cn } from "@shared/lib";
 import { Button } from "@shared/ui/Button";
 import { Select } from "@shared/ui/Select";

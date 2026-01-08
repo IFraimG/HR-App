@@ -1,4 +1,4 @@
-import { LoginEmailOrPhoneResponse } from "@features/auth/model/schemas/LoginEmailOrPhoneResponse";
+import { LoginEmailOrPhoneResponse } from "@features/auth"
 import { AuthResponse } from "@shared/api";
 import { apiClient } from "@shared/config/api";
 

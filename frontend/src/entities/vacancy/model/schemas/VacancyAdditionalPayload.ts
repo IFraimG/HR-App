@@ -1,3 +1,4 @@
+import { LanguageProficiency, LanguageRequirement } from "@shared/lib";
 
 export interface VacancyAdditionalPayload {
     employmentType: VacancyEmploymentType;
@@ -11,10 +12,9 @@ export type VacancyEmploymentType =
   | 'volunteer'
   | 'internship';
 
-export type VacancyLanguageProficiency = 'basic' | 'intermediate' | 'advanced';
+export type VacancyLanguageProficiency = LanguageProficiency
 
-export interface VacancyLanguageRequirement {
-    id: string;
-    languageId: string;
-    proficiency: VacancyLanguageProficiency;
+export interface VacancyLanguageRequirement extends LanguageRequirement {
+  proficiency: VacancyLanguageProficiency
+ 
 }

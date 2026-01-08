@@ -1,4 +1,5 @@
-import { BackendApplicationResponse, RankedCandidate } from "@entities/vacancy";
+import { RankedCandidate } from "@entities/vacancy";
+import { BackendApplicationResponse } from "@shared/api";
 import { calculateAge, calculateTotalTestScore } from "@shared/lib";
 
 // Transform backend application to RankedCandidate

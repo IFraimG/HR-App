@@ -1,10 +1,10 @@
 import { 
-  Vacancy, 
-  BackendVacancyResponse, 
   mapStatus,
   getSalaryInfo,
   formatSalary 
 } from "@entities/vacancy"
+import { BackendVacancyResponse } from "@shared/api";
+import { Vacancy } from "@shared/lib";
 
 
 // Преобразование вакансии из формата backend в формат frontend

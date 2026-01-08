@@ -1,9 +1,8 @@
+import { LanguageProficiency, LanguageRequirement } from "@shared/lib";
 
-export type ResumeLanguageProficiency = 'basic' | 'intermediate' | 'advanced';
+export type ResumeLanguageProficiency = LanguageProficiency
 
-export interface ResumeLanguage {
-  id: string;
-  languageId: string;
+export interface ResumeLanguage extends LanguageRequirement {
   proficiency: ResumeLanguageProficiency;
 }
 

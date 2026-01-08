@@ -6,9 +6,8 @@ import {
   useVacancies,
   useToggleFavorite,
 } from '@entities/vacancy';
-import { useRecommendedVacancies } from '@entities/vacancy';
 import { Button } from '@shared/ui/Button';
-import type { Vacancy } from '@entities/vacancy';
+import { Vacancy } from '@shared/lib';
 
 export const VacanciesListPage = () => {
   const { data: vacancies, isLoading, error, refetch } = useVacancies();

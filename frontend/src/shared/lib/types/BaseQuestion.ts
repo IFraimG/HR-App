@@ -38,11 +38,3 @@ export interface SingleChoiceQuestion extends BaseQuestion {
     type: 'number';
     correct_answers?: string[]; // Array of string numbers for comparison
   }
-
-// Discriminated union of all question types
-export type Question =
-  | SingleChoiceQuestion
-  | MultipleChoiceQuestion
-  | BooleanQuestion
-  | TextQuestion
-  | NumberQuestion;

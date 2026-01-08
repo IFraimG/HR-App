@@ -2,37 +2,13 @@ import { StateCreator } from 'zustand';
 
 import { GuestTestMainStore } from './useGuestTestMainStore';
 import { ContactData, GuestTestState, GuestTestStep, ResumeData, TestData } from '../model/schemas';
+import { createInitialState } from './createInitialState';
 
 // Local storage key factory
 const getStorageKey = (token: string) => `guest_test_state_${token}`;
 
-// Initial state factory
-const createInitialState = (token: string, vacancyId: string): GuestTestState => ({
-  token,
-  vacancyId,
-  currentStep: 'contact',
-  steps: {
-    contact: {
-      status: 'active',
-      data: null,
-      error: undefined,
-    },
-    resume: {
-      status: 'locked',
-      data: null,
-      error: undefined,
-    },
-    test: {
-      status: 'locked',
-      data: null,
-      error: undefined,
-    },
-  },
-  lastSaved: new Date().toISOString(),
-  isSubmitting: false,
-});
 
-export interface GuestTestActions {
+interface GuestTestActions {
   // Initialization
   initializeFromToken: (token: string, vacancyId: string) => void;
   loadFromLocalStorage: (token: string) => boolean;

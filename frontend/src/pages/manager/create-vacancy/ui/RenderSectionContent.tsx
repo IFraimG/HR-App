@@ -2,7 +2,7 @@ import { MainInfoSectionVacancy } from "./MainInfoSectionVacancy";
 import { AdditionalSectionVacancy } from "./AdditionalSectionVacancy";
 import { ContactsSectionVacancy } from "./ContactsSectionVacancy";
 import { TestsSectionVacancy } from "./TestsSectionVacancy";
-import { SectionKey } from "@entities/vacancy/model/store/useOptionsCreateVacancyStore";
+import { SectionKey } from "@entities/vacancy";
 
 export const RenderSectionContent = (sectionKey: SectionKey) => {
   switch (sectionKey) {

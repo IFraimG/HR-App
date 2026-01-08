@@ -1,4 +1,4 @@
-import { BackendVacancyResponse } from "@entities/vacancy"
+import { BackendVacancyResponse } from "@shared/api";
 
 // Преобразование зарплаты в строку
 export const formatSalary = (salaryInfo?: BackendVacancyResponse['salary_info']): string => {

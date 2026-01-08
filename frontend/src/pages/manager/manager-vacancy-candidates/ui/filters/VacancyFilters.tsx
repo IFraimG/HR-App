@@ -1,12 +1,13 @@
+import { VacancyFilters } from '@shared/lib';
 import { Input } from '@shared/ui/Input';
-import type { VacancyFilters } from '@entities/vacancy';
 
 interface VacancyFiltersProps {
   filters: VacancyFilters;
   onFiltersChange: (filters: VacancyFilters) => void;
 }
 
-export const VacancyFilters = ({ filters, onFiltersChange }: VacancyFiltersProps) => {
+// NOT USED
+export const VacancyFiltersComponent = ({ filters, onFiltersChange }: VacancyFiltersProps) => {
   return (
     <div className="space-y-4">
       <Input

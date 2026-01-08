@@ -1,35 +1,15 @@
 import { StateCreator } from 'zustand';
-import { VacancyCoverLetterRange, 
+import {
     VacancyCurrency, 
     VacancyTestQuestion,
     VacancyEmploymentType, 
     VacancyExperienceLevel, 
     VacancyLanguageProficiency,
-    VacancyLanguageRequirement, 
-    VacancyQuestionType } from '@entities/vacancy';
+    VacancyQuestionType, 
+    SectionKey,
+    BOOLEAN_CHOICES, } from '@entities/vacancy';
 import { CreateVacancyStore } from './useCreateVacancyStore';
-
-export type SectionKey = 'mainInfo' | 'contacts' | 'additional' | 'selection';
-
-export interface SectionErrors {
-    [key: string]: string;
-}
-
-export const generateLocalId = (): string => Math.random().toString(36).slice(2, 9)
-
-export const createLanguageEntry = (): VacancyLanguageRequirement => ({
-    id: generateLocalId(),
-    languageId: '',
-    proficiency: 'basic',
-})
-
-export const COVER_LETTER_OPTIONS: { label: string; range: VacancyCoverLetterRange }[] = [
-    { label: '60–100', range: { minWords: 60, maxWords: 100 } },
-    { label: '100–150', range: { minWords: 100, maxWords: 150 } },
-    { label: '150–200', range: { minWords: 150, maxWords: 200 } },
-]
-
-export const BOOLEAN_CHOICES: string[] = ['Да', 'Нет']
+import { generateLocalId } from '@shared/lib';
 
 
 type CreateVacancyState = {

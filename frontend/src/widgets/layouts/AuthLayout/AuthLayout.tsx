@@ -1,6 +1,6 @@
+import { useAuth } from '@features/auth';
 import { ReactNode, useEffect, useRef } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
-import { useAuth } from '@features/auth/useAuth';
 
 interface AuthLayoutProps {
   children: ReactNode;

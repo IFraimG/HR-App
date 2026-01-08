@@ -1,13 +1,13 @@
 import { useState, useEffect, useMemo } from 'react';
-import { Card, CardContent } from '@shared/ui/Card';
+// import { Card, CardContent } from '@shared/ui/Card';
 import { Button } from '@shared/ui/Button';
 import { Textarea } from '@shared/ui/Textarea';
 import { TestQuestion } from '@widgets/test-question';
 import { submitTest } from '@entities/guest-test';
 import { useVacancy } from '@entities/vacancy';
 import { transformTestDataQuestions } from '@entities/test';
-import type { Answer } from '@entities/test';
 import { useGuestTestMainStore } from '@entities/guest-test/store/useGuestTestMainStore';
+import { Answer } from '@shared/lib';
 
 interface TestStepProps {
   onComplete: () => void;

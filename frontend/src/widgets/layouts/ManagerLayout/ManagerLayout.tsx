@@ -1,10 +1,10 @@
 import { useState } from 'react';
 import { Outlet, Link, useLocation, useNavigate } from 'react-router-dom';
-import { useAuth } from '@features/auth/useAuth';
 import { getUserFullName } from '@shared/lib';
 import { Button } from '@shared/ui/Button';
 import { Modal } from '@shared/ui/Modal';
 import { useProfileSettings } from '@features/settings';
+import { useAuth } from '@features/auth';
 
 export const ManagerLayout = () => {
   const { logout, user } = useAuth();

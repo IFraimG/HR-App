@@ -1,6 +1,5 @@
 import { 
   CreateVacancyPayload,
-  BackendVacancyResponse,
   mapEmploymentTypeFromBackend,
   mapExperienceLevelFromBackend,
   mapLanguageNameToId,
@@ -10,6 +9,7 @@ import {
   transformQuestions,
   transformSkills
 } from "@entities/vacancy"
+import { BackendVacancyResponse } from "@shared/api";
 
 
 // Преобразование данных из формата бэкенда в формат CreateVacancyPayload

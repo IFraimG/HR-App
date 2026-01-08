@@ -1,6 +1,6 @@
 import { Card, CardHeader, CardTitle, CardContent } from '@shared/ui/Card';
 import { Button } from '@shared/ui/Button';
-import type { Vacancy } from '@entities/vacancy';
+import { Vacancy } from '@shared/lib';
 
 interface VacancyListProps {
   vacancies: Vacancy[];

@@ -1,11 +1,11 @@
 import { useNavigate } from 'react-router-dom';
 import { Card, CardContent } from '@shared/ui/Card';
 import { Button } from '@shared/ui/Button';
-import { IconButton } from '@shared/ui/IconButton';
-import type { Vacancy } from '@entities/vacancy';
+import { Vacancy } from '@shared/lib';
+// import { IconButton } from '@shared/ui/IconButton';
 
 interface VacancyCardProps {
-  vacancy: Vacancy;
+  vacancy: Vacancy
   onToggleFavorite: (vacancyId: string) => void;
   isTogglingFavorite?: boolean;
 }

@@ -1,4 +1,5 @@
-import { BackendVacancyResponse, ManagerVacancy, mapManagerStatus } from "@entities/vacancy"
+import { ManagerVacancy, mapManagerStatus } from "@entities/vacancy"
+import { BackendVacancyResponse } from "@shared/api";
 
 // Преобразование вакансии из формата backend в формат ManagerVacancy
 export const transformManagerVacancy = (backendVacancy: BackendVacancyResponse): ManagerVacancy => {

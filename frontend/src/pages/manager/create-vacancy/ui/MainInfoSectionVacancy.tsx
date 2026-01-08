@@ -1,5 +1,10 @@
-import { useVacancySkills, VacancyCompensationMode, VacancyExperienceLevel, VacancySkill } from "@entities/vacancy"
-import { useCreateVacancyStore } from "@entities/vacancy/model/store/useCreateVacancyStore"
+import { 
+    useVacancySkills, 
+    VacancyCompensationMode, 
+    VacancyExperienceLevel,
+    VacancySkill, 
+    useCreateVacancyStore 
+} from "@entities/vacancy"
 import { cn } from "@shared/lib"
 import { Input } from "@shared/ui/Input"
 import { Select } from "@shared/ui/Select"

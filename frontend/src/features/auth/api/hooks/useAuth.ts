@@ -1,12 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import type { User } from '@shared/lib';
-import { useAuthStore } from './lib/store/authStore';
-import { UserDataInRegister } from './model/schemas/UserDataInRegister';
-import { useAuthMe } from './api/hooks/useAuthMe';
-import { useLogin } from './api/hooks/useLogin';
-import { useRegistration } from './api/hooks/useRegistration';
-import { useLogout } from './api/hooks/useLogout';
+import { useAuthMe, useAuthStore, useLogin, useLogout, UserDataInRegister, useRegistration } from '@features/auth';
 
 // const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000';
 

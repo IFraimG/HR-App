@@ -9,6 +9,7 @@ interface LoginFormProps {
   error?: string;
 }
 
+// NOT USED!
 export const LoginForm = ({ onSubmit, isLoading, error }: LoginFormProps) => {
   const [phone, setPhone] = useState('');
   const [password, setPassword] = useState('');

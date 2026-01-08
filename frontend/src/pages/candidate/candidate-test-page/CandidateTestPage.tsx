@@ -1,12 +1,13 @@
 import { useState, useMemo } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { useSubmitTest, type Answer, transformTestDataQuestions } from '@entities/test';
+import { useSubmitTest, transformTestDataQuestions } from '@entities/test';
 import { TestQuestion } from '@widgets/test-question';
 import { Button } from '@shared/ui/Button';
 import { Textarea } from '@shared/ui/Textarea';
 import { Modal } from '@shared/ui/Modal';
 import { useVacancy } from '@entities/vacancy';
 import { createApplication } from '@entities/application';
+import { Answer } from '@shared/lib';
 
 export const CandidateTestPage = () => {
   const { vacancyId } = useParams<{ vacancyId: string }>();

@@ -1,5 +1,5 @@
+import { loginEmailOrPhone } from "@features/auth";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { loginEmailOrPhone } from "../requests/loginEmailOrPhone";
 
 
 export const useLogin = () => {

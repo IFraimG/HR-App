@@ -1,5 +1,5 @@
-import { Question } from "@entities/test/types";
 import { BackendTestResponse } from "@shared/api";
+import { Question } from "@shared/lib";
 
 
 // Transform backend test response to frontend Question format

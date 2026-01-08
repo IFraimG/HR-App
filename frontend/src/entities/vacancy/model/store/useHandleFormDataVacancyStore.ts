@@ -1,7 +1,6 @@
 import { StateCreator } from "zustand";
 import { CreateVacancyStore } from "./useCreateVacancyStore";
-import { CreateVacancyPayload, VacancyLanguageRequirement, VacancyQuestionType, VacancySkill, VacancyTestQuestion } from "@entities/vacancy"
-import { createLanguageEntry } from "./useOptionsCreateVacancyStore";
+import { createLanguageEntry, CreateVacancyPayload, VacancyLanguageRequirement, VacancyQuestionType, VacancySkill, VacancyTestQuestion } from "@entities/vacancy"
 
 
 type HandleFormDataVacancyAction = {

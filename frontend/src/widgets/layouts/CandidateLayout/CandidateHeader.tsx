@@ -1,11 +1,11 @@
 import { useState, useRef, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { useAuth } from '@features/auth/useAuth';
 import { getUserFullName } from '@shared/lib';
 import { IconButton } from '@shared/ui/IconButton';
 import { Button } from '@shared/ui/Button';
 import { Modal } from '@shared/ui/Modal';
 import { useProfileSettings } from '@features/settings';
+import { useAuth } from '@features/auth';
 
 export const CandidateHeader = () => {
   const { user, logout } = useAuth();

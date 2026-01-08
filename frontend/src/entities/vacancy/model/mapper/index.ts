@@ -1,6 +1,4 @@
 
-export { formatSalary } from './formatSalary'
-export { getSalaryInfo } from './getSalaryInfo'
 export { mapEmploymentType } from './mapEmploymentType'
 export { mapEmploymentTypeFromBackend } from './mapEmploymentTypeFromBackend'
 export { mapExperienceLevel } from './mapExperienceLevel'

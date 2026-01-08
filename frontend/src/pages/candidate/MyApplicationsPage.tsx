@@ -1,5 +1,5 @@
 import { useState, useMemo } from 'react';
-import { Card } from '@shared/ui/Card';
+// import { Card } from '@shared/ui/Card';
 import { Button } from '@shared/ui/Button';
 import { RecommendationsBlock } from '@widgets/recommendations-block';
 import { ResponseCard } from '@widgets/response-card';

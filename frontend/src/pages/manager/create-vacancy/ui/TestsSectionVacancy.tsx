@@ -1,6 +1,9 @@
-import { VacancyQuestionType, VacancyTestQuestion } from "@entities/vacancy";
-import { useCreateVacancyStore } from "@entities/vacancy/model/store/useCreateVacancyStore";
-import { BOOLEAN_CHOICES } from "@entities/vacancy/model/store/useOptionsCreateVacancyStore";
+import { 
+  BOOLEAN_CHOICES, 
+  VacancyQuestionType,
+  VacancyTestQuestion, 
+  useCreateVacancyStore 
+} from "@entities/vacancy";
 import { Button } from "@shared/ui/Button";
 import { Checkbox } from "@shared/ui/Checkbox";
 import { Input } from "@shared/ui/Input";

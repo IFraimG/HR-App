@@ -1,10 +1,10 @@
-import { CreateVacancyPayload, 
-  BackendVacancyUpdate,
+import { CreateVacancyPayload,
   mapEmploymentType,
   mapExperienceLevel,
   mapLanguageIdToName,
   mapLanguageProficiency 
 } from "@entities/vacancy"
+import { BackendVacancyUpdate } from "@shared/api";
 
 // Преобразование данных для обновления вакансии (без изменения статуса)
 export const transformUpdatePayload = (payload: CreateVacancyPayload): BackendVacancyUpdate => {

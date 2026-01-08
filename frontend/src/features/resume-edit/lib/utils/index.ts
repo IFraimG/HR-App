@@ -9,5 +9,4 @@ export {
     PROFICIENCY_OPTIONS
 } from './constants'
 export { createLanguageEntry } from './createLanguageEntry'
-export { generateLocalId } from './generateLocalId'
 export { generateYearOptions } from './generateYearOptions'

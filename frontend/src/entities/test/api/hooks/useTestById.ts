@@ -1,6 +1,6 @@
-import { Question } from "@entities/test/model/schemas";
 import { useQuery } from "@tanstack/react-query";
 import { testKeys, fetchTestById } from "@entities/test";
+import { Question } from "@shared/lib";
 
 // Hook to fetch test questions by test_id
 export const useTestById = (testId?: number) => {

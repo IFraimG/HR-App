@@ -1,5 +1,4 @@
-import { CreateVacancyPayload } from "@entities/vacancy"
-import { COVER_LETTER_OPTIONS, createLanguageEntry, SectionErrors, SectionKey } from "./useOptionsCreateVacancyStore"
+import { COVER_LETTER_OPTIONS, createLanguageEntry, CreateVacancyPayload, SectionErrors, SectionKey } from "@entities/vacancy"
 import { CreateVacancyStore } from "./useCreateVacancyStore"
 import { StateCreator } from "zustand"
 

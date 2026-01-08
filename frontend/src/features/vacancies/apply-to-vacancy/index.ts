@@ -1,2 +1,2 @@
-export { useApplyToVacancy } from './model/useApplyToVacancy';
+export * from './api';
 

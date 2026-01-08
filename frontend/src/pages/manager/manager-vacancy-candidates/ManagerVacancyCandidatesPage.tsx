@@ -6,10 +6,19 @@ import {
   useRankedCandidates,
 } from '@entities/vacancy';
 import { CommentModalInterface, CoverLetterModalInterface, FilterSettingsInterface, ResumeModalInterface } from '@features/manager-vacancy-candidates';
-import { CommentModal, CoverLetterModal, ExperienceFilter, FilterDropdown, MatchFilter, ResumeModal, SkillsFilter, TestFilter } from './ui';
-import { RankedCandidatesList } from './ui/RankedCandidatesList';
-import { Metricksblock } from './ui/MetricksBlock';
-import { VacancyHeader } from './ui/VacancyHeader';
+import { 
+  CommentModal, 
+  CoverLetterModal, 
+  ExperienceFilter, 
+  FilterDropdown, 
+  MatchFilter, 
+  Metricksblock, 
+  ResumeModal, 
+  SkillsFilter, 
+  TestFilter, 
+  VacancyHeader,
+  RankedCandidatesList
+} from './ui'
 
 
 export interface ColumnFilterProps {
@@ -127,7 +136,7 @@ export const ManagerVacancyCandidatesPage = () => {
   return (
     <div className="space-y-6">
       {/* Vacancy Header */}
-      <VacancyHeader 
+      <VacancyHeader
         vacancy={ vacancy } 
         vacancyId={ vacancyId }
       />

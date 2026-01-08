@@ -1,6 +1,5 @@
 
 export { generateYearOptions } from './utils/generateYearOptions'
-export { generateLocalId } from './utils/generateLocalId'
 export { createLanguageEntry } from './utils/createLanguageEntry'
 export { 
     AVAILABLE_SKILLS, 

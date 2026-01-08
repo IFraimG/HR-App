@@ -1,4 +1,4 @@
-import { BackendVacancyResponse } from "@entities/vacancy";
+import { BackendVacancyResponse } from "@shared/api";
 
 export const getSalaryInfo = (salaryInfo?: BackendVacancyResponse['salary_info']) => {
     if (!salaryInfo) {

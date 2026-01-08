@@ -1,21 +1,18 @@
+
+export type { VacancyLanguageOption } from './VacancyLanguageOption';
+export type { VacancyManagerOption } from './VacancyManagerOption';
+export type { VacancySummary } from './VacancySummary';
+
 export type {
-    Location,
-    ManagerVacancy,
-    VacancyLanguageOption,
-    ManagerVacancyStatus,
-    VacancyManagerOption,
-    RankedCandidate,
-    VacancySummary,
-  } from './types';
-  
+  ManagerVacancyStatus, 
+  ManagerVacancy
+} from './ManagerVacancy'
+
+export type { RankedCandidate } from './RankedCandidate'
+
   export type {
     Organization,
   } from './Organization'
-  
-  export type {
-    Vacancy,
-    VacancyFilters
-  } from './Vacancy'
   
   export type {
     CreateVacancyPayload,

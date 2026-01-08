@@ -1,4 +1,4 @@
-import { useCreateVacancyStore } from "@entities/vacancy/model/store/useCreateVacancyStore";
+import { useCreateVacancyStore } from "@entities/vacancy";
 import { Input } from "@shared/ui/Input";
 
 

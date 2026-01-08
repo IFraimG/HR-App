@@ -1,6 +1,5 @@
-import { UserDataInRegister } from "@features/auth/model/schemas/UserDataInRegister";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { registerRequest } from "../requests/registerRequest";
+import { registerRequest, UserDataInRegister } from "@features/auth"
 
 
 export const useRegistration = () => {

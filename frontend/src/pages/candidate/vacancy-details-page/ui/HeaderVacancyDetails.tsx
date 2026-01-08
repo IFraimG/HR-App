@@ -1,5 +1,5 @@
-import { useToggleFavorite, Vacancy } from "@entities/vacancy";
-import { formatDate } from "@shared/lib";
+import { useToggleFavorite } from "@entities/vacancy";
+import { formatDate, Vacancy } from "@shared/lib";
 import { Button } from "@shared/ui/Button";
 import { Card, CardContent } from "@shared/ui/Card";
 import { useNavigate } from "react-router-dom";
