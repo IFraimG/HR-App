@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { useAuth } from '@shared/hooks/useAuth';
+import { useAuth } from '@features/auth/useAuth';
 import { getUserFullName } from '@shared/lib';
 import { IconButton } from '@shared/ui/IconButton';
 import { Button } from '@shared/ui/Button';

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useNavigate, Link, useLocation } from 'react-router-dom';
-import { useAuth } from '@shared/hooks/useAuth';
+import { useAuth } from '@features/auth/useAuth';
 import { Button } from '@shared/ui/Button';
 import { Input } from '@shared/ui/Input';
 import { Card, CardHeader, CardTitle, CardContent } from '@shared/ui/Card';

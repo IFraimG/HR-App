@@ -14,4 +14,4 @@ export const useUpdateResume = () => {
         queryClient.invalidateQueries({ queryKey: resumeKeys.list() });
       },
     });
-  }
+}

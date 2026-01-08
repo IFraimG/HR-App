@@ -1,5 +1,5 @@
 import { createBrowserRouter, Navigate, RouterProvider, useLocation } from 'react-router-dom';
-import { useAuth } from '@shared/hooks/useAuth';
+import { useAuth } from '@features/auth/useAuth';
 import { LoginPage } from '@pages/auth/LoginPage';
 import { RegisterPage } from '@pages/auth/RegisterPage';
 import { VacanciesListPage } from '@pages/candidate/VacanciesListPage';

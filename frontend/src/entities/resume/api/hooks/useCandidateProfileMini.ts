@@ -12,5 +12,4 @@ export const useCandidateProfileMini = () => {
       queryFn: getCandidateMiniProfile,
       staleTime: 5 * 60 * 1000, // 5 minutes
     });
-  };
-  
+}

@@ -1,3 +1,4 @@
+
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import type { User } from '@shared/lib';
@@ -20,4 +21,3 @@ export const useAuthStore = create<AuthState>()(
     }
   )
 );
-
