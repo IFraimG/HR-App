@@ -1,4 +1,5 @@
-import { BackendApplicationResponse, RankedCandidate, transformApplicationToRankedCandidate } from "@entities/vacancy";
+import { RankedCandidate, transformApplicationToRankedCandidate } from "@entities/vacancy";
+import { BackendApplicationResponse } from "@shared/api";
 import { apiClient } from "@shared/config/api";
 
 

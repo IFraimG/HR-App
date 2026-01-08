@@ -133,7 +133,7 @@ export const useGuestTestStore: StateCreator<GuestTestMainStore, [], [], GuestTe
     const nextStep = stepOrder[currentIndex + 1];
     
     set((state) => {
-      const newSteps = { ...state.steps };
+      const newSteps: any = { ...state.steps };
       
       // Mark current step as completed
       newSteps[step] = {

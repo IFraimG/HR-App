@@ -1,4 +1,4 @@
-import { BackendVacancyUpdate, BackendVacancyResponse } from "@entities/vacancy"
+import { BackendVacancyResponse, BackendVacancyUpdate } from "@shared/api";
 import { apiClient } from "@shared/config/api";
 
 

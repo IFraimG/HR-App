@@ -60,7 +60,7 @@ export const ManagerVacancyCandidatesPage = () => {
     archivedVacancies.data?.find((v) => v.id === vacancyId);
 
   const { data: summary, isLoading: isLoadingSummary } = useVacancySummary(vacancyId || '');
-  const { data: candidates, isLoading: isLoadingCandidates, error: candidatesError } = useRankedCandidates(vacancyId ?? '');
+  const { data: candidates, isLoading: isLoadingCandidates } = useRankedCandidates(vacancyId ?? '');
   
   // Initialize favorite candidates from API data (only once when candidates are first loaded)
   useEffect(() => {
@@ -104,18 +104,19 @@ export const ManagerVacancyCandidatesPage = () => {
     });
   };
 
-  const handleToggleFavorite = (candidateId: string, isFavorite: boolean) => {
-    setFavoriteCandidates((prev) => {
-      const newSet = new Set(prev);
-      if (isFavorite) {
-        newSet.add(candidateId);
-      } else {
-        newSet.delete(candidateId);
-      }
-      return newSet;
-    });
-    // TODO: Implement API call to update favorite status
-  }
+  // NOT USED
+  // const handleToggleFavorite = (candidateId: string, isFavorite: boolean) => {
+  //   setFavoriteCandidates((prev) => {
+  //     const newSet = new Set(prev);
+  //     if (isFavorite) {
+  //       newSet.add(candidateId);
+  //     } else {
+  //       newSet.delete(candidateId);
+  //     }
+  //     return newSet;
+  //   });
+  //   // TODO: Implement API call to update favorite status
+  // }
 
 
   const handleFilterChange = (columnKey: string, filterData: any) => {

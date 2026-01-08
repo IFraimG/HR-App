@@ -39,6 +39,7 @@ export const CandidateHeader = () => {
         navigate('/login', { replace: true });
       },
       onError: (error) => {
+        console.log(error)
         // Все равно перенаправляем на страницу входа, даже если был ошибка
         navigate('/login', { replace: true });
       },

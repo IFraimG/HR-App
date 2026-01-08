@@ -1,8 +1,9 @@
-import { BackendVacancyResponse, 
+import { 
   mapStatusToBackend, 
   transformManagerVacancy, 
   ManagerVacancy, 
   ManagerVacancyStatus  } from '@entities/vacancy';
+import { BackendVacancyResponse } from '@shared/api';
 import { apiClient } from '@shared/config/api';
 
 

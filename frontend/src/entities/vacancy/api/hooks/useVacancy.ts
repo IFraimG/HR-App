@@ -1,5 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
-import { Vacancy, fetchVacancyDetails } from '@entities/vacancy'
+import { fetchVacancyDetails } from '@entities/vacancy'
+import { Vacancy } from '@shared/lib';
 
 
 export const vacancyKeys = {

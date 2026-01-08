@@ -26,9 +26,9 @@ type CreateVacancyAction = {
     createQuestion: (type: VacancyQuestionType) => VacancyTestQuestion
 }
 
-export type CeateOptionsVacancy = CreateVacancyState & CreateVacancyAction
+export type CreateOptionsVacancy = CreateVacancyState & CreateVacancyAction
 
-export const useOptionsCreateVacancyStore: StateCreator<CreateVacancyStore, [], [], CeateOptionsVacancy> = (set, get) => ({ 
+export const useOptionsCreateVacancyStore: StateCreator<CreateVacancyStore, [], [], CreateOptionsVacancy> = () => ({ 
     CITY_OPTIONS: ['Москва', 'Санкт-Петербург', 'Новосибирск', 'Екатеринбург', 'Казань'],
     EXPERIENCE_OPTIONS: [
         { value: 'no_experience', label: 'нет опыта' },

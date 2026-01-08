@@ -1,5 +1,7 @@
-import { transformVacancy, BackendVacancyResponse, Vacancy } from "@entities/vacancy"
+import { transformVacancy } from "@entities/vacancy"
+import { BackendVacancyResponse } from "@shared/api";
 import { apiClient } from "@shared/config/api";
+import { Vacancy } from "@shared/lib";
 
 
 // Получение деталей вакансии по ID

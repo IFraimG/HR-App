@@ -3,7 +3,7 @@ import { ManagerVacancy, managerVacancyKeys } from "@entities/vacancy";
 
 // Stub implementations until real API is available
 const duplicateManagerVacancy = async (vacancyId: string): Promise<any> => {
-    throw new Error('duplicateManagerVacancy not implemented');
+    throw new Error(`duplicateManagerVacancy not implemented ${vacancyId}`);
 }
 
 export const useDuplicateManagerVacancy = () => {

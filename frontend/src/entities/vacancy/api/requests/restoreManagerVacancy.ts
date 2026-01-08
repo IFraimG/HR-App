@@ -1,5 +1,5 @@
+import { BackendVacancyResponse, BackendVacancyUpdate } from "@shared/api";
 import { apiClient } from "@shared/config/api";
-import { BackendVacancyUpdate, BackendVacancyResponse } from "@entities/vacancy"
 
 
 // Восстановление вакансии из архива (изменение статуса на "Активно")

@@ -1,4 +1,5 @@
-import { CreateVacancyPayload, BackendVacancyResponse, transformVacancyToFormPayload } from "@entities/vacancy"
+import { CreateVacancyPayload, transformVacancyToFormPayload } from "@entities/vacancy"
+import { BackendVacancyResponse } from "@shared/api";
 import { apiClient } from "@shared/config/api";
 
 

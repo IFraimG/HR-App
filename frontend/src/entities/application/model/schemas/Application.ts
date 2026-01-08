@@ -1,4 +1,4 @@
-import type { Vacancy } from '@entities/vacancy';
+import { Vacancy } from "@shared/lib";
 
 export type ApplicationStatus = 'pending' | 'invitation' | 'rejected' | 'archived' | 'accepted';
 

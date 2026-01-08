@@ -4,7 +4,7 @@ import { managerVacancyKeys } from "./useManagerVacancies";
 
 // Stub implementations until real API is available
 const closeManagerVacancy = async (vacancyId: string): Promise<any> => {
-    throw new Error('closeManagerVacancy not implemented');
+    throw new Error(`closeManagerVacancy not implemented ${vacancyId}`);
 }
 
 export const useCloseManagerVacancy = () => {
