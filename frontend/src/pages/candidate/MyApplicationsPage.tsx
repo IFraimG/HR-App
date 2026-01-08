@@ -1,11 +1,11 @@
 import { useState, useMemo } from 'react';
-import { Card } from '@shared/ui/Card';
+// import { Card } from '@shared/ui/Card';
 import { Button } from '@shared/ui/Button';
 import { RecommendationsBlock } from '@widgets/recommendations-block';
 import { ResponseCard } from '@widgets/response-card';
 import { useApplications, useUpdateApplicationStatus } from '@entities/application';
 import type { ApplicationStatus } from '@entities/application';
-import { cn } from '@shared/lib/utils';
+import { cn } from '@shared/lib';
 
 type TabType = 'all' | 'invitation' | 'rejected' | 'archived';
 
@@ -45,6 +45,8 @@ export const MyApplicationsPage = () => {
       setSuccessMessage('Отклик перемещен в архив');
       setTimeout(() => setSuccessMessage(''), 3000);
     } catch (error) {
+      console.log(error)
+
     }
   };
 
@@ -57,6 +59,7 @@ export const MyApplicationsPage = () => {
       setSuccessMessage('Приглашение отклонено');
       setTimeout(() => setSuccessMessage(''), 3000);
     } catch (error) {
+      console.log(error)
     }
   };
 
@@ -69,6 +72,8 @@ export const MyApplicationsPage = () => {
       setSuccessMessage('Приглашение принято!');
       setTimeout(() => setSuccessMessage(''), 3000);
     } catch (error) {
+      console.log(error)
+
     }
   };
 

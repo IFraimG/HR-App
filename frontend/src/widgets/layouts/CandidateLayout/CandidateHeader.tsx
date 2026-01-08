@@ -1,11 +1,11 @@
 import { useState, useRef, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { useAuth } from '@shared/hooks/useAuth';
-import { getUserFullName } from '@shared/types';
+import { getUserFullName } from '@shared/lib';
 import { IconButton } from '@shared/ui/IconButton';
 import { Button } from '@shared/ui/Button';
 import { Modal } from '@shared/ui/Modal';
 import { useProfileSettings } from '@features/settings';
+import { useAuth } from '@features/auth';
 
 export const CandidateHeader = () => {
   const { user, logout } = useAuth();
@@ -39,6 +39,7 @@ export const CandidateHeader = () => {
         navigate('/login', { replace: true });
       },
       onError: (error) => {
+        console.log(error)
         // Все равно перенаправляем на страницу входа, даже если был ошибка
         navigate('/login', { replace: true });
       },

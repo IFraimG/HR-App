@@ -8,7 +8,7 @@ import {
   useManagerVacancies,
 } from '@entities/vacancy';
 import { Button } from '@shared/ui/Button';
-import { cn } from '@shared/lib/utils';
+import { cn } from '@shared/lib';
 import { useToast } from '@shared/ui/Toast';
 
 const STATUS_TABS: { label: string; value: ManagerVacancyStatus }[] = [

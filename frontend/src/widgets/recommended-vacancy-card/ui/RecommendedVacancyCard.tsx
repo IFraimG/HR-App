@@ -1,18 +1,16 @@
 import { useNavigate } from 'react-router-dom';
 import { Button } from '@shared/ui/Button';
-import { IconButton } from '@shared/ui/IconButton';
-import type { Vacancy } from '@entities/vacancy';
+import { Vacancy } from '@shared/lib';
+// import { IconButton } from '@shared/ui/IconButton';
 
 interface RecommendedVacancyCardProps {
-  vacancy: Vacancy;
+  vacancy: Vacancy
   onToggleFavorite: (vacancyId: string) => void;
   isTogglingFavorite?: boolean;
 }
 
 export const RecommendedVacancyCard = ({
   vacancy,
-  onToggleFavorite,
-  isTogglingFavorite = false,
 }: RecommendedVacancyCardProps) => {
   const navigate = useNavigate();
 
@@ -21,10 +19,11 @@ export const RecommendedVacancyCard = ({
     navigate(`/candidate/vacancies/${vacancy.id}`);
   };
 
-  const handleLikeClick = (e: React.MouseEvent) => {
-    e.stopPropagation();
-    onToggleFavorite(vacancy.id);
-  };
+  // NOT USED
+  // const handleLikeClick = (e: React.MouseEvent) => {
+  //   e.stopPropagation();
+  //   onToggleFavorite(vacancy.id);
+  // };
 
   return (
     <div className="relative p-0.5 rounded-lg gradient-border-animated">

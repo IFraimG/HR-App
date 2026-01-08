@@ -1,9 +1,8 @@
 import { useState, useEffect } from 'react';
-import type { Question, Answer } from '@entities/test';
-import { cn } from '@shared/lib/utils';
+import { Answer, cn, Question } from '@shared/lib';
 
 interface TestQuestionProps {
-  question: Question;
+  question: Question
   value: Answer['value'] | undefined;
   onChange: (value: Answer['value']) => void;
   error?: string;

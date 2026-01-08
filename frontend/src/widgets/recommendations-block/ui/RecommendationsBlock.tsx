@@ -1,12 +1,12 @@
 // import { RecommendedVacancyCard } from '@widgets/recommended-vacancy-card';
-import { useRecommendedVacancies } from '@entities/vacancy';
+// import { useRecommendedVacancies } from '@entities/vacancy';
 // import { useToggleFavorite } from '@entities/vacancy/model/useVacancies';
 
 export const RecommendationsBlock = () => {
-  const {
+  // const {
     // data: recommendedVacancies,
     // isLoading: isLoadingRecommended,
-  } = useRecommendedVacancies();
+  // } = useRecommendedVacancies();
   // const toggleFavoriteMutation = useToggleFavorite();
 
   // const handleToggleFavorite = (vacancyId: string) => {

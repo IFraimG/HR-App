@@ -4,7 +4,7 @@ import { Card, CardContent } from '@shared/ui/Card';
 import { Button } from '@shared/ui/Button';
 import { IconButton } from '@shared/ui/IconButton';
 import { Chip } from '@shared/ui/Chip';
-import { formatDaysAgo } from '@shared/lib/utils';
+import { formatDaysAgo } from '@shared/lib';
 import { useDeleteResume } from '@entities/resume';
 import type { Resume } from '@entities/resume';
 
@@ -51,6 +51,7 @@ export const ResumeCard = ({ resume }: ResumeCardProps) => {
         await deleteResumeMutation.mutateAsync(resume.id);
         setIsMenuOpen(false);
       } catch (error) {
+        console.log(error)
       }
     }
   };
@@ -104,7 +105,7 @@ export const ResumeCard = ({ resume }: ResumeCardProps) => {
                   className="block w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-red-50 transition-colors"
                   disabled={deleteResumeMutation.isPending}
                 >
-                  Удалить вакансию
+                  Удалить резюме
                 </button>
               </div>
             </div>

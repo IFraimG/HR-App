@@ -1,3 +1,3 @@
 export { GuestTestPage } from './GuestTestPage';
-export * from './steps';
+export * from './ui/steps';
 

@@ -1,7 +1,7 @@
 import { useNavigate } from 'react-router-dom';
 import { Card, CardContent } from '@shared/ui/Card';
 import { Button } from '@shared/ui/Button';
-import { IconButton } from '@shared/ui/IconButton';
+// import { IconButton } from '@shared/ui/IconButton';
 import type { Application } from '@entities/application';
 
 interface ResponseCardProps {

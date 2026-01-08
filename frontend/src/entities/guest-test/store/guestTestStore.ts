@@ -1,43 +1,14 @@
-import { create } from 'zustand';
-import type {
-  GuestTestState,
-  GuestTestStep,
-  ContactData,
-  ResumeData,
-  TestData,
-  StepStatus,
-} from '../types';
+import { StateCreator } from 'zustand';
+
+import { GuestTestMainStore } from './useGuestTestMainStore';
+import { ContactData, GuestTestState, GuestTestStep, ResumeData, TestData } from '../model/schemas';
+import { createInitialState } from './createInitialState';
 
 // Local storage key factory
 const getStorageKey = (token: string) => `guest_test_state_${token}`;
 
-// Initial state factory
-const createInitialState = (token: string, vacancyId: string): GuestTestState => ({
-  token,
-  vacancyId,
-  currentStep: 'contact',
-  steps: {
-    contact: {
-      status: 'active',
-      data: null,
-      error: undefined,
-    },
-    resume: {
-      status: 'locked',
-      data: null,
-      error: undefined,
-    },
-    test: {
-      status: 'locked',
-      data: null,
-      error: undefined,
-    },
-  },
-  lastSaved: new Date().toISOString(),
-  isSubmitting: false,
-});
 
-interface GuestTestStore extends GuestTestState {
+interface GuestTestActions {
   // Initialization
   initializeFromToken: (token: string, vacancyId: string) => void;
   loadFromLocalStorage: (token: string) => boolean;
@@ -63,7 +34,9 @@ interface GuestTestStore extends GuestTestState {
   clearState: () => void;
 }
 
-export const useGuestTestStore = create<GuestTestStore>((set, get) => ({
+export type GuestTestStore = GuestTestState & GuestTestActions
+
+export const useGuestTestStore: StateCreator<GuestTestMainStore, [], [], GuestTestStore>  = ((set, get) => ({
   // Initial state (will be overwritten on init)
   ...createInitialState('', ''),
   
@@ -160,7 +133,7 @@ export const useGuestTestStore = create<GuestTestStore>((set, get) => ({
     const nextStep = stepOrder[currentIndex + 1];
     
     set((state) => {
-      const newSteps = { ...state.steps };
+      const newSteps: any = { ...state.steps };
       
       // Mark current step as completed
       newSteps[step] = {

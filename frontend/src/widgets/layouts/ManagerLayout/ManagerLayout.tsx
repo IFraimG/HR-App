@@ -1,16 +1,16 @@
 import { useState } from 'react';
 import { Outlet, Link, useLocation, useNavigate } from 'react-router-dom';
-import { useAuth } from '@shared/hooks/useAuth';
-import { getUserFullName } from '@shared/types';
+import { getUserFullName } from '@shared/lib';
 import { Button } from '@shared/ui/Button';
 import { Modal } from '@shared/ui/Modal';
-import { useProfileSettings } from '@features/settings';
+// import { useProfileSettings } from '@features/settings';
+import { useAuth } from '@features/auth';
 
 export const ManagerLayout = () => {
   const { logout, user } = useAuth();
   const location = useLocation();
   const navigate = useNavigate();
-  const { data: profileData } = useProfileSettings();
+  // const { data: profileData } = useProfileSettings();
   const [isHelpModalOpen, setIsHelpModalOpen] = useState(false);
 
   const navigation = [

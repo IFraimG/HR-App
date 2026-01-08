@@ -1,19 +1,17 @@
 import { useNavigate } from 'react-router-dom';
 import { Card, CardContent } from '@shared/ui/Card';
 import { Button } from '@shared/ui/Button';
-import { IconButton } from '@shared/ui/IconButton';
-import type { Vacancy } from '@entities/vacancy';
+import { Vacancy } from '@shared/lib';
+// import { IconButton } from '@shared/ui/IconButton';
 
 interface VacancyCardProps {
-  vacancy: Vacancy;
+  vacancy: Vacancy
   onToggleFavorite: (vacancyId: string) => void;
   isTogglingFavorite?: boolean;
 }
 
 export const VacancyCard = ({
-  vacancy,
-  onToggleFavorite,
-  isTogglingFavorite = false,
+  vacancy
 }: VacancyCardProps) => {
   const navigate = useNavigate();
 
@@ -21,9 +19,10 @@ export const VacancyCard = ({
     navigate(`/candidate/vacancies/${vacancy.id}`);
   };
 
-  const handleLikeClick = () => {
-    onToggleFavorite(vacancy.id);
-  };
+  // not used
+  // const handleLikeClick = () => {
+  //   onToggleFavorite(vacancy.id);
+  // };
 
   return (
     <Card className="hover:shadow-md transition-shadow">
