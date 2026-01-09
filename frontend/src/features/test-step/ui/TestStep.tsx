@@ -51,9 +51,17 @@ export const TestStep = ({ onComplete, onBack }: TestStepProps) => {
   }, [testStep.data]);
 
   // Auto-save answers and cover letter to store
+  // useEffect(() => {
+  //   updateTestData({ answers, coverLetter });
+  // }, [answers, coverLetter, updateTestData]);
   useEffect(() => {
-    updateTestData({ answers, coverLetter });
-  }, [answers, coverLetter, updateTestData]);
+    if (
+      testStep.data?.answers !== answers ||
+      testStep.data?.coverLetter !== coverLetter
+    ) {
+      updateTestData({ answers, coverLetter });
+    }
+  }, [answers, coverLetter, testStep.data, updateTestData]);
 
   const handleAnswerChange = (questionId: string, value: Answer['value']) => {
     setAnswers((prev) => ({
