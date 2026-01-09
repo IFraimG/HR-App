@@ -1,0 +1,2 @@
+
+export { ResumeEditComponent } from './ResumeEditComponent'

@@ -17,5 +17,6 @@ export const fetchTestByVacancyId = async (vacancyId: string): Promise<Question[
     
     // Then fetch the test by test_id
     const { data: test } = await apiClient.get<BackendTestResponse>(`/tests/${vacancy.test_id}`);
+
     return transformTestQuestions(test.questions);
   }  
