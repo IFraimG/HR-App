@@ -1,22 +1,21 @@
 import { createBrowserRouter, Navigate, RouterProvider, useLocation } from 'react-router-dom';
-import { LoginPage } from '@pages/auth/LoginPage';
-import { RegisterPage } from '@pages/auth/RegisterPage';
+import { LoginPage, RegisterPage } from '@pages/auth'
 import { VacanciesListPage } from '@pages/candidate/VacanciesListPage';
 import { VacancyDetailsPage } from '@pages/candidate/vacancy-details-page/VacancyDetailsPage';
 import { CandidateTestPage } from '@pages/candidate/candidate-test-page';
 import { MyResumesPage } from '@pages/candidate/my-resumes-page/MyResumesPage';
 import { CreateResumePage } from '@pages/candidate/CreateResumePage';
-import { ResumeEditPage } from '@pages/candidate/resume-edit-page/ResumeEditPage';
+import { ResumeEditPage } from '@pages/candidate/resume-edit-page';
 import { MyApplicationsPage } from '@pages/candidate/MyApplicationsPage';
 import { CandidateSettingsPage } from '@pages/candidate/candidate-settings-page';
-import { CandidateFavoriteVacanciesPage } from '@pages/candidate/candidate-favourite-vacancies/CandidateFavoriteVacanciesPage';
+import { CandidateFavoriteVacanciesPage } from '@pages/candidate/candidate-favourite-vacancies';
 import { ManagerVacancyDetailsPage } from '@pages/manager/ManagerVacancyDetailsPage';
-import { ManagerVacancyCandidatesPage } from '@pages/manager/manager-vacancy-candidates/ManagerVacancyCandidatesPage';
+import { ManagerVacancyCandidatesPage } from '@pages/manager/manager-vacancy-candidates';
 import { ManagerVacanciesPage } from '@pages/manager/ManagerVacanciesPage';
-import { CreateVacancyPage } from '@pages/manager/create-vacancy/CreateVacancyPage';
+import { CreateVacancyPage } from '@pages/manager/create-vacancy';
 import { ManagerSettingsPage } from '@pages/manager/ManagerSettingsPage';
 // import { ManagerCandidateResumePage } from '@pages/manager/manager-candidate-resume/ManagerCandidateResumePage';
-import { GuestTestPage } from '@pages/guest/GuestTestPage';
+import { GuestTestPage } from '@pages/guest/ui/GuestTestPage';
 import { CandidateLayout } from '@widgets/layouts/CandidateLayout';
 import { ManagerLayout } from '@widgets/layouts/ManagerLayout';
 import { AuthLayout } from '@widgets/layouts/AuthLayout';
