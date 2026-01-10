@@ -8,12 +8,12 @@ const delay = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
 // Mock: Import resume from HH.ru
 export const importFromHH = async (
-    vacancyId: string,
+    testId: number,
     hhAuthCode?: string
   ): Promise<ImportHHResponse> => {
     await delay(MOCK_DELAY * 2); // Longer delay for OAuth flow
     
-    console.log('[Mock API] Importing from HH:', { vacancyId, hhAuthCode });
+    console.log('[Mock API] Importing from HH:', { testId, hhAuthCode });
     
     // Simulate successful import with sample data
     const mockResumeData: ResumeData = {

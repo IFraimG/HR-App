@@ -7,13 +7,13 @@ const delay = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
 
 // Mock: Save resume data
-export const saveResume = async (
-    vacancyId: string,
+const saveResume = async (
+    testId: number,
     data: ResumeData
   ): Promise<SaveResumeResponse> => {
     await delay(MOCK_DELAY);
     
-    console.log('[Mock API] Saving resume:', { vacancyId, data });
+    console.log('[Mock API] Saving resume:', { testId, data });
     
     return {
       success: true,

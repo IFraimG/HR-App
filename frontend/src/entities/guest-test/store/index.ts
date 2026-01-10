@@ -1,0 +1,2 @@
+
+export { useGuestTestMainStore } from './useGuestTestMainStore'

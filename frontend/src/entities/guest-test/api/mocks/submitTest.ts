@@ -7,7 +7,7 @@ const delay = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
 
 // Mock: Submit test and complete application
-export const submitTest = async (
+const submitTest = async (
     vacancyId: string,
     data: TestData
   ): Promise<SubmitTestResponse> => {

@@ -1,5 +1,5 @@
 import { ManagerVacancy, useArchiveManagerVacancy, useCloseManagerVacancy } from "@entities/vacancy"
-import { formatDate } from "@features/manager-vacancy-candidates"
+import { formatDateInTwoDigitDay } from "@shared/lib"
 import { cn } from "@shared/lib"
 import { Button } from "@shared/ui/Button"
 import { Card, CardContent } from "@shared/ui/Card"
@@ -76,7 +76,7 @@ export const VacancyHeader = ({ vacancy, vacancyId }: VacancyHeaderProps) => {
                     {vacancy && (
                     <>
                         {vacancy.publicationDate && (
-                        <span>Дата публикации: {formatDate(vacancy.publicationDate)}</span>
+                        <span>Дата публикации: {formatDateInTwoDigitDay(vacancy.publicationDate)}</span>
                         )}
                         <span>{expirationText}</span>
                     </>

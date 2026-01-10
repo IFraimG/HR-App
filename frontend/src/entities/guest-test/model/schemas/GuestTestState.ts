@@ -5,8 +5,9 @@ import { ResumeData, StepState, TestData } from "./StepState";
 // Complete guest test state
 export interface GuestTestState {
     token: string;
-    vacancyId: string;
+    vacancyId: number;
     currentStep: GuestTestStep;
+    resume_id?: number
     steps: {
       contact: StepState<ContactData>;
       resume: StepState<ResumeData>;

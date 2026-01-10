@@ -14,6 +14,7 @@ export const useCreateTest = () => {
     >({
       mutationFn: ({ vacancyId, questions, title }) => createTest(vacancyId, questions, title),
       onSuccess: (data) => {
+        console.log("result", data)
         // Invalidate test queries for this vacancy
         if (data.vacancy_id) {
           queryClient.invalidateQueries({ queryKey: testKeys.byVacancy(String(data.vacancy_id)) });
