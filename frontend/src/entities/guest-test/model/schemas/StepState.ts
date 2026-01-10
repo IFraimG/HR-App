@@ -17,6 +17,7 @@ export type ResumeData = Partial<Resume>;
 
 // Test data (Step 3)
 export interface TestData {
+    test_id: string
     answers: Record<string, Answer['value']>;
     coverLetter: string;
 }  

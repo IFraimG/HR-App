@@ -15,7 +15,7 @@ export const SuccessModal = ({ isSuccessModalOpen, setIsSuccessModalOpen }: Succ
     const handleSuccessModalClose = () => {
         setIsSuccessModalOpen(false);
         clearState();
-        // Optionally redirect to a thank you page or vacancy list
+        // Optionally redirect to a thank you page or test list
         navigate('/');
     };
 

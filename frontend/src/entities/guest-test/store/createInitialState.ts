@@ -1,7 +1,7 @@
 import { GuestTestState } from "@entities/guest-test";
 
 // Initial state factory
-export const createInitialState = (token: string, vacancyId: string): GuestTestState => ({
+export const createInitialState = (token: string, vacancyId: number): GuestTestState => ({
     token,
     vacancyId,
     currentStep: 'contact',

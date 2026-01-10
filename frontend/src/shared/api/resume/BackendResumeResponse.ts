@@ -44,5 +44,8 @@ export interface BackendResumeResponse {
     }> | null;
     created_at: string;
     updated_at: string | null;
+
+    // ????
+    resume_id: string
   }
   

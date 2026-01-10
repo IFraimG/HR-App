@@ -224,7 +224,17 @@ export const CreateVacancyPage = () => {
         
         alert('Изменения сохранены');
       } else {
-        await createVacancyMutation.mutateAsync(payload);
+        const { id } = await createVacancyMutation.mutateAsync(payload);
+        
+        if (questionsWithRealValues.length > 0) {
+          console.log("payload", questionsWithRealValues)
+  
+            await createTestMutation.mutateAsync({
+                vacancyId: Number(id),
+                questions: questionsWithRealValues,
+                title: `Тест для вакансии: ${formData.mainInfo.title}`,
+            })
+          }
         alert('Вакансия успешно создана');
       }
       navigate('/manager/vacancies');

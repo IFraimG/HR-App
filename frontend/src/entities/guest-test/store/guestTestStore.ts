@@ -5,7 +5,7 @@ import { ContactData, GuestTestState, GuestTestStep, ResumeData, TestData } from
 import { createInitialState } from './createInitialState';
 
 // Local storage key factory
-const getStorageKey = (token: string) => `guest_test_state_${token}`;
+const getStorageKey = (token: string) => `guest_vacancy_state_${token}`;
 
 
 interface GuestTestActions {
@@ -38,13 +38,13 @@ export type GuestTestStore = GuestTestState & GuestTestActions
 
 export const useGuestTestStore: StateCreator<GuestTestMainStore, [], [], GuestTestStore>  = ((set, get) => ({
   // Initial state (will be overwritten on init)
-  ...createInitialState('', ''),
+  ...createInitialState('', -1),
   
   // Initialize from token
   initializeFromToken: (token: string, vacancyId: string) => {
     const loaded = get().loadFromLocalStorage(token);
     if (!loaded) {
-      const initialState = createInitialState(token, vacancyId);
+      const initialState = createInitialState(token, parseInt(vacancyId));
       set(initialState);
       get().saveToLocalStorage();
     }
@@ -214,7 +214,7 @@ export const useGuestTestStore: StateCreator<GuestTestMainStore, [], [], GuestTe
       console.error('Failed to clear guest test state from localStorage:', error);
     }
     
-    set(createInitialState('', ''));
+    set(createInitialState('', -1));
   },
 }));
 

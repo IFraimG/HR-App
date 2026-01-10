@@ -166,6 +166,7 @@ export const CandidateTestPage = () => {
     navigate(`/candidate/vacancies/${vacancyId}`);
   };
 
+
   if (isLoading) {
     return (
       <div className="max-w-3xl mx-auto py-8 px-4">

@@ -8,6 +8,7 @@ export const createVacancy = async (payload: CreateVacancyPayload): Promise<Back
     
     // try {
       const { data } = await apiClient.post<BackendVacancyResponse>('/vacancies', backendPayload);
+      console.log(data)
       return data;
     // } catch (error: any) {
     //   throw error;

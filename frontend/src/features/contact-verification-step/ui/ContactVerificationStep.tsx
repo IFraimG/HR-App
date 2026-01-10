@@ -3,6 +3,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@shared/ui/Card';
 import { Input } from '@shared/ui/Input';
 import { Button } from '@shared/ui/Button';
 import { verifyContact, useGuestTestMainStore } from '@entities/guest-test'
+import { appliedApplication } from '@entities/application/api/requests/appliedApplication';
 
 interface ContactVerificationStepProps {
   onComplete: () => void
@@ -93,9 +94,11 @@ export const ContactVerificationStep = ({ onComplete }: ContactVerificationStepP
 
     try {
       // Call API to verify contact
-      const response = await verifyContact(vacancyId, { email, phone });
+      console.log(vacancyId)
+      const data = await appliedApplication(vacancyId, phone, email)
+      // const response = await verifyContact(vacancyId, { email, phone });
 
-      if (response.success) {
+      if (!data.is_applied) {
         // Save data to store
         updateContactData({ email, phone });
         
@@ -105,7 +108,9 @@ export const ContactVerificationStep = ({ onComplete }: ContactVerificationStepP
         // Notify parent
         onComplete();
       } else {
-        setStepError('contact', response.message || 'Ошибка проверки данных');
+        // setStepError('contact', response.message || 'Ошибка проверки данных');
+        setStepError('contact', 'Возможно, вы уже проходили данный тест');
+        alert('Возможно, вы уже проходили данный тест')
       }
     } catch (error) {
       console.error('Failed to verify contact:', error);

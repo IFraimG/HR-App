@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Button } from '@shared/ui/Button';
 import type { ResumeData } from '@entities/guest-test';
-import { importFromHH, saveResume } from '@entities/guest-test';
+import { importFromHH } from '@entities/guest-test';
 import { useGuestTestMainStore } from '@entities/guest-test/store/useGuestTestMainStore';
 import { ResumeWorkExperience } from './ResumeWorkExperience';
 import { useResumeBuilderStore } from '@features/resume-builder-step';
@@ -10,6 +10,7 @@ import { ResumeBuilderAbout } from './ResumeBuilderAbout';
 import { ResumeBuilderEducation } from './ResumeBuilderEducation';
 import { ResumeBuilderContacts } from './ResumeBuilderContacts';
 import { ResumeBuilderPosition } from './ResumeBuilderPosition';
+import { saveResume } from '@entities/test';
 
 
 interface ResumeBuilderStepProps {
@@ -22,6 +23,7 @@ export const ResumeBuilderStep = ({ onComplete, onBack }: ResumeBuilderStepProps
   const errors = useResumeBuilderStore((state) => state.errors)
   
   const vacancyId = useGuestTestMainStore((state) => state.vacancyId)
+
   const steps = useGuestTestMainStore((state) => state.steps)
   const updateResumeData = useGuestTestMainStore((state) => state.updateResumeData)
   const completeStep = useGuestTestMainStore((state) => state.completeStep)
@@ -96,7 +98,12 @@ export const ResumeBuilderStep = ({ onComplete, onBack }: ResumeBuilderStepProps
       const response = await saveResume(vacancyId, formData);
 
       if (response.success) {
+        // куда-то сохранять resume_id
         updateResumeData(formData);
+
+        // КОСТЫЛЬ
+        localStorage.setItem("resume_id", response.id.toString())
+
         completeStep('resume');
         onComplete();
       } else {

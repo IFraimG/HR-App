@@ -28,7 +28,7 @@ export const GuestTestPage = () => {
   useEffect(() => {
     const init = async () => {
       if (!vacancyId) {
-        setTokenError('ID вакансии отсутствует');
+        setTokenError('ID теста отсутствует');
         setIsValidatingToken(false);
         return;
       }
@@ -36,7 +36,6 @@ export const GuestTestPage = () => {
       try {
         // Use vacancyId as token (for localStorage key uniqueness)
         const token = `vacancy_${vacancyId}`;
-        
         // Initialize store with token and vacancyId
         initializeFromToken(token, vacancyId);
         setIsValidatingToken(false);

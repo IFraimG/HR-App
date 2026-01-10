@@ -8,13 +8,13 @@ const delay = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
 // Mock: Verify contact information
 export const verifyContact = async (
-    vacancyId: string,
+    testId: number,
     data: ContactData
   ): Promise<VerifyContactResponse> => {
     await delay(MOCK_DELAY);
     
     // Mock validation logic
-    console.log('[Mock API] Verifying contact:', { vacancyId, data });
+    console.log('[Mock API] Verifying contact:', { testId, data });
     
     // Simulate success
     return {

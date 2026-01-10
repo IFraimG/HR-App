@@ -3,27 +3,31 @@ import { useState, useEffect, useMemo } from 'react';
 import { Button } from '@shared/ui/Button';
 import { Textarea } from '@shared/ui/Textarea';
 import { TestQuestion } from '@widgets/test-question';
-import { submitTest } from '@entities/guest-test';
-import { useVacancy } from '@entities/vacancy';
-import { transformTestDataQuestions } from '@entities/test';
+import { submitTest, transformTestDataQuestions } from '@entities/test';
 import { useGuestTestMainStore } from '@entities/guest-test';
 import { Answer } from '@shared/lib';
+import { useVacancy } from '@entities/vacancy';
+import { useParams } from 'react-router-dom';
+import { createTestApplication } from '@entities/application';
 
 interface TestStepProps {
   onComplete: () => void;
   onBack: () => void;
 }
 
-export const TestStep = ({ onComplete, onBack }: TestStepProps) => {    
-  const vacancyId = useGuestTestMainStore((state) => state.vacancyId)
+export const TestStep = ({ onComplete, onBack }: TestStepProps) => {   
+  // const testId = useGuestTestMainStore((state) => state.testId)
   const steps = useGuestTestMainStore((state) => state.steps)
   const updateTestData = useGuestTestMainStore((state) => state.updateTestData)
   const completeStep = useGuestTestMainStore((state) => state.completeStep)
   const setStepError = useGuestTestMainStore((state) => state.setStepError)
   const setSubmitting = useGuestTestMainStore((state) => state.setSubmitting)
 
-
   const testStep = steps.test;
+  // const { data: test, isLoading: isLoadingTest, error: testError } = useTestFull(testId);
+  // const vacancyId = useGuestTestMainStore((state) => state.vacancyId)
+  const { vacancyId } = useParams<{ vacancyId: string }>();
+
 
   const { data: vacancy, isLoading: isLoadingVacancy, error: vacancyError } = useVacancy(vacancyId);
 
@@ -119,25 +123,83 @@ export const TestStep = ({ onComplete, onBack }: TestStepProps) => {
     return Object.keys(newErrors).length === 0;
   };
 
+  // const handleSubmit = async (e: React.FormEvent) => {
+  //   e.preventDefault();
+
+  //   if (!validateAnswers()) {
+  //     return;
+  //   }
+
+  //   setIsSubmittingTest(true);
+  //   setSubmitting(true);
+  //   setStepError('test', undefined);
+
+  //   try {
+  //     const response = await submitTest(vacancyId, { answers, coverLetter });
+
+  //     if (response.success) {
+  //       completeStep('test');
+  //       onComplete();
+  //     } else {
+  //       setStepError('test', response.message || 'Ошибка при отправке теста');
+  //     }
+  //   } catch (error) {
+  //     console.error('Failed to submit test:', error);
+  //     setStepError('test', 'Ошибка при отправке. Попробуйте еще раз.');
+  //   } finally {
+  //     setIsSubmittingTest(false);
+  //     setSubmitting(false);
+  //   }
+  // };
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-
-    if (!validateAnswers()) {
+  
+    if (!validateAnswers()) return;
+    console.log(vacancy)
+    if (!vacancy?.test_id) {
+      setStepError('test', 'Тест не найден');
       return;
     }
-
+  
     setIsSubmittingTest(true);
     setSubmitting(true);
     setStepError('test', undefined);
-
+  
+    // 👉 преобразуем answers в формат API
+    const formattedAnswers = questions.map((question) => {
+      const value = answers[question.id];
+      console.log("question", question)
+      console.log("value", value)
+  
+      const answerValue = (value != undefined ? value : (question.type === 'multiple_choice' ? [] : ''))
+      return {
+        question_id: question.id,
+        answer: {
+          value: answerValue,
+          questionId: question.id
+        }
+      };
+    });
+  
     try {
-      const response = await submitTest(vacancyId, { answers, coverLetter });
-
-      if (response.success) {
+      const data = await submitTest(vacancy.test_id, {
+        testId: vacancy.test_id,
+        vacancyId: vacancyId || '',
+        answers: formattedAnswers,
+      });
+  
+      if (data != null) {
+        const resume_id = JSON.stringify(localStorage.getItem("resume_id"))
+        console.log(parseInt(`${resume_id[1]}${resume_id[2]}`))
+        await createTestApplication(parseInt(`${resume_id[1]}${resume_id[2]}`), coverLetter, vacancy.test_id, parseInt(vacancyId))
         completeStep('test');
         onComplete();
       } else {
-        setStepError('test', response.message || 'Ошибка при отправке теста');
+        setStepError(
+          'test',
+          // response.message || 'Ошибка при отправке теста'
+          'Ошибка при отправке теста'
+        );
       }
     } catch (error) {
       console.error('Failed to submit test:', error);
@@ -147,6 +209,7 @@ export const TestStep = ({ onComplete, onBack }: TestStepProps) => {
       setSubmitting(false);
     }
   };
+  
 
   if (isLoadingVacancy) {
     return (
@@ -174,16 +237,16 @@ export const TestStep = ({ onComplete, onBack }: TestStepProps) => {
     );
   }
 
-  if (!vacancy?.test_data || !questions || questions.length === 0) {
-    return (
-      <div className="p-6 bg-gray-50 border border-gray-200 rounded-lg">
-        <p className="text-gray-800 mb-4">Для этой вакансии не назначен тест.</p>
-        <Button onClick={onBack} variant="outline">
-          Вернуться назад
-        </Button>
-      </div>
-    );
-  }
+  // if (!test?.test_data || !questions || questions.length === 0) {
+  //   return (
+  //     <div className="p-6 bg-gray-50 border border-gray-200 rounded-lg">
+  //       <p className="text-gray-800 mb-4">Для этой вакансии не назначен тест.</p>
+  //       <Button onClick={onBack} variant="outline">
+  //         Вернуться назад
+  //       </Button>
+  //     </div>
+  //   );
+  // }
 
   const totalQuestions = questions.length;
 
@@ -191,7 +254,7 @@ export const TestStep = ({ onComplete, onBack }: TestStepProps) => {
     <div className="space-y-6">
       <div>
         <h2 className="text-2xl font-bold text-gray-900">Шаг 3: Тест по вакансии</h2>
-        {vacancy && <p className="text-lg text-gray-600 mt-1">{vacancy.title}</p>}
+        {vacancy && <p className="text-lg text-gray-600 mt-1">{vacancy?.title}</p>}
         <p className="text-sm text-gray-500 mt-2">Вопросов: {totalQuestions}</p>
       </div>
 
