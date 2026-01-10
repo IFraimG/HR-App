@@ -4,6 +4,7 @@ import { GuestTestState } from "@entities/guest-test";
 export const createInitialState = (token: string, vacancyId: number): GuestTestState => ({
     token,
     vacancyId,
+    resume_id: undefined,
     currentStep: 'contact',
     steps: {
       contact: {

@@ -7,6 +7,7 @@ export interface GuestTestState {
     token: string;
     vacancyId: number;
     currentStep: GuestTestStep;
+    resume_id?: number
     steps: {
       contact: StepState<ContactData>;
       resume: StepState<ResumeData>;
