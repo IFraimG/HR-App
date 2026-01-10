@@ -3,7 +3,7 @@ import { BackendResumeResponse } from "@shared/api";
 import { apiClient } from "@shared/config/api";
 
 
-export const saveResume = async (vacancyId: number, resumeData: ResumeData): Promise<BackendResumeResponse & SaveResumeResponse> => {
+export const saveResume = async (resumeData: ResumeData): Promise<BackendResumeResponse & SaveResumeResponse> => {
     const { data } = await apiClient.post<BackendResumeResponse>('/resumes', {
         body: {
             ...resumeData,

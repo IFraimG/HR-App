@@ -16,16 +16,14 @@ interface TestStepProps {
 }
 
 export const TestStep = ({ onComplete, onBack }: TestStepProps) => {   
-  // const testId = useGuestTestMainStore((state) => state.testId)
   const steps = useGuestTestMainStore((state) => state.steps)
   const updateTestData = useGuestTestMainStore((state) => state.updateTestData)
   const completeStep = useGuestTestMainStore((state) => state.completeStep)
   const setStepError = useGuestTestMainStore((state) => state.setStepError)
   const setSubmitting = useGuestTestMainStore((state) => state.setSubmitting)
+  const resumeId = useGuestTestMainStore((state) => state.resume_id)
 
   const testStep = steps.test;
-  // const { data: test, isLoading: isLoadingTest, error: testError } = useTestFull(testId);
-  // const vacancyId = useGuestTestMainStore((state) => state.vacancyId)
   const { vacancyId } = useParams<{ vacancyId: string }>();
 
 
@@ -65,7 +63,7 @@ export const TestStep = ({ onComplete, onBack }: TestStepProps) => {
     ) {
       updateTestData({ answers, coverLetter });
     }
-  }, [answers, coverLetter, testStep.data, updateTestData]);
+  }, [answers, coverLetter]);
 
   const handleAnswerChange = (questionId: string, value: Answer['value']) => {
     setAnswers((prev) => ({
@@ -123,34 +121,6 @@ export const TestStep = ({ onComplete, onBack }: TestStepProps) => {
     return Object.keys(newErrors).length === 0;
   };
 
-  // const handleSubmit = async (e: React.FormEvent) => {
-  //   e.preventDefault();
-
-  //   if (!validateAnswers()) {
-  //     return;
-  //   }
-
-  //   setIsSubmittingTest(true);
-  //   setSubmitting(true);
-  //   setStepError('test', undefined);
-
-  //   try {
-  //     const response = await submitTest(vacancyId, { answers, coverLetter });
-
-  //     if (response.success) {
-  //       completeStep('test');
-  //       onComplete();
-  //     } else {
-  //       setStepError('test', response.message || 'Ошибка при отправке теста');
-  //     }
-  //   } catch (error) {
-  //     console.error('Failed to submit test:', error);
-  //     setStepError('test', 'Ошибка при отправке. Попробуйте еще раз.');
-  //   } finally {
-  //     setIsSubmittingTest(false);
-  //     setSubmitting(false);
-  //   }
-  // };
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
   
@@ -189,11 +159,21 @@ export const TestStep = ({ onComplete, onBack }: TestStepProps) => {
       });
   
       if (data != null) {
-        const resume_id = JSON.stringify(localStorage.getItem("resume_id"))
-        console.log(parseInt(`${resume_id[1]}${resume_id[2]}`))
-        await createTestApplication(parseInt(`${resume_id[1]}${resume_id[2]}`), coverLetter, vacancy.test_id, parseInt(vacancyId))
-        completeStep('test');
-        onComplete();
+        // const resume_id = JSON.stringify(localStorage.getItem("resume_id"))
+        // console.log(parseInt(`${resume_id[1]}${resume_id[2]}`))
+        try {
+          // ECONNABORTED
+          await createTestApplication(resumeId, coverLetter, vacancy.test_id, parseInt(vacancyId))
+          completeStep('test');
+          onComplete();
+        } catch (error) {
+          if (error.code == 'ECONNABORTED') {
+            completeStep('test');
+            onComplete();
+          } else {
+            console.log(error)
+          }
+        }
       } else {
         setStepError(
           'test',
