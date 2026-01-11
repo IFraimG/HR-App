@@ -54,7 +54,7 @@ export const ResumeBuilderStep = ({ onComplete, onBack }: ResumeBuilderStepProps
   const handleInputChange = (field: keyof ResumeData, value: any) => {
     handleInputChangeStore(formData, field, value)
     // Auto-save to store
-    updateResumeData({ ...formData, [field]: value });
+    updateResumeData({ ...formData, [field]: value }, undefined);
     
     if (errors[field]) {
       updateErrorsInHandleInputChange(errors, field)
@@ -71,7 +71,7 @@ export const ResumeBuilderStep = ({ onComplete, onBack }: ResumeBuilderStepProps
 
       if (response.success && response.resumeData) {
         loadFormData(formData, response.resumeData)
-        updateResumeData({ ...formData, ...response.resumeData });
+        updateResumeData({ ...formData, ...response.resumeData }, parseInt(response.resumeData?.id));
       } else {
         setStepError('resume', response.error || 'Не удалось импортировать резюме');
       }
@@ -95,15 +95,10 @@ export const ResumeBuilderStep = ({ onComplete, onBack }: ResumeBuilderStepProps
     setStepError('resume', undefined);
 
     try {
-      const response = await saveResume(vacancyId, formData);
+      const response = await saveResume(formData);
 
       if (response.success) {
-        // куда-то сохранять resume_id
-        updateResumeData(formData);
-
-        // КОСТЫЛЬ
-        localStorage.setItem("resume_id", response.id.toString())
-
+        updateResumeData(formData, response.id);
         completeStep('resume');
         onComplete();
       } else {

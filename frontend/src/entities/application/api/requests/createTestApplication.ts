@@ -4,7 +4,7 @@ import { apiClient } from "@shared/config/api";
 
 
 export const createTestApplication = async (
-    resumeId: number,
+    resumeId?: number,
     coverLetter?: string,
     testId?: number,
     vacancyId: number,
@@ -14,6 +14,8 @@ export const createTestApplication = async (
       cover_letter: coverLetter,
       test_id: testId,
       vacancy_id: vacancyId
+    }, {
+      timeout: 3000,
     });
     return data;
 }
