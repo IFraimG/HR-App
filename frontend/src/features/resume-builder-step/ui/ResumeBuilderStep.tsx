@@ -48,12 +48,12 @@ export const ResumeBuilderStep = ({ onComplete, onBack }: ResumeBuilderStepProps
   // Load saved data on mount
   useEffect(() => {
     if (resumeStep.data) {
-      loadFormData(formData, resumeStep.data)
+      loadFormData(resumeStep.data)
     }
   }, [resumeStep.data]);
 
   const handleInputChange = (field: keyof ResumeData, value: any) => {
-    handleInputChangeStore(formData, field, value)
+    handleInputChangeStore(field, value)
     // Auto-save to store
     updateResumeData({ ...formData, [field]: value });
     
@@ -89,6 +89,7 @@ export const ResumeBuilderStep = ({ onComplete, onBack }: ResumeBuilderStepProps
     e.preventDefault();
 
     if (!validateForm(formData)) {
+      console.log("iiiiii")
       return;
     }
 
@@ -96,6 +97,7 @@ export const ResumeBuilderStep = ({ onComplete, onBack }: ResumeBuilderStepProps
     setStepError('resume', undefined);
 
     try {
+      console.log("iiii")
       const response = await saveResume(formData);
 
       if (response.success) {
