@@ -45,11 +45,13 @@ export const SkillsSelector = ({
   );
 
   const handleToggleSkill = (skill: string) => {
-    if (selectedSkills.includes(skill)) {
-      onChange(selectedSkills.filter((s) => s !== skill));
-    } else {
-      onChange([...selectedSkills, skill]);
-    }
+    // if (selectedSkills.includes(skill)) {
+    //   onChange(selectedSkills.filter((s) => s !== skill));
+    // } else {
+    //   onChange([...selectedSkills, skill]);
+    // }
+    onChange([...selectedSkills, skill]);
+
   };
 
   const handleRemoveSkill = (skill: string) => {

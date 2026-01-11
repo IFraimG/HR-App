@@ -30,9 +30,13 @@ export const MainInfoSectionVacancy = () => {
   const availableSkills = useMemo(() => skillsQuery.data ?? [], [skillsQuery.data]);
 
   const handleSkillsChange = (skillNames: string[]) => {
-    const nextSkills: VacancySkill[] = skillNames
-      .map((name) => availableSkills.find((skill) => skill.name === name))
-      .filter(Boolean) as VacancySkill[];
+    // const nextSkills: VacancySkill[] = skillNames
+    //   .map((name) => availableSkills.find((skill) => skill.name === name))
+    //   .filter(Boolean) as VacancySkill[];
+    const nextSkills: VacancySkill[] = skillNames.map((skill, index) => ({
+        id: `skill-${index}`,
+        name: skill,
+    }));
   
     setFormData(handleSkillsChangeStore(formData, nextSkills));
   }
