@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect, ChangeEvent } from 'react';
 import { Chip } from '@shared/ui/Chip';
 import { cn } from '@shared/lib';
 
@@ -56,6 +56,13 @@ export const SkillsSelector = ({
     onChange(selectedSkills.filter((s) => s !== skill));
   };
 
+  const changeSkillInput = (value: string) => setSearchQuery(value)
+
+  const pushNewSkill = (value: string) => {
+    handleToggleSkill(value);
+    changeSkillInput('');
+  }
+
   return (
     <div className="w-full">
       <label className="block text-sm font-medium text-gray-700 mb-2">Навыки</label>
@@ -105,7 +112,7 @@ export const SkillsSelector = ({
                 type="text"
                 placeholder="Поиск навыков..."
                 value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
+                onChange={(e) => changeSkillInput(e.target.value)}
                 onClick={(e) => e.stopPropagation()}
                 className="w-full h-8 rounded-md border border-gray-300 px-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
                 autoFocus
@@ -113,7 +120,15 @@ export const SkillsSelector = ({
             </div>
             <div className="py-1">
               {filteredSkills.length === 0 ? (
-                <div className="px-3 py-2 text-sm text-gray-500">Навыки не найдены</div>
+                // <div className="px-3 py-2 text-sm text-gray-500">Навыки не найдены</div>
+                <div 
+                className="w-full text-left px-3 py-2 text-sm text-gray-700 hover:bg-gray-100 transition-colors cursor-pointer"
+                onClick={(e) => {
+                  e.stopPropagation()
+                  pushNewSkill(searchQuery)
+                }}>
+                  Добавить навык: <span className="text-blue-500">{searchQuery}</span>
+                </div>
               ) : (
                 filteredSkills.map((skill) => (
                   <button
@@ -121,8 +136,7 @@ export const SkillsSelector = ({
                     type="button"
                     onClick={(e) => {
                       e.stopPropagation();
-                      handleToggleSkill(skill);
-                      setSearchQuery('');
+                      pushNewSkill(skill)
                     }}
                     className="w-full text-left px-3 py-2 text-sm text-gray-700 hover:bg-gray-100 transition-colors"
                   >

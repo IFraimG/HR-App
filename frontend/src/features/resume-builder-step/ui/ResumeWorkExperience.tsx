@@ -1,4 +1,3 @@
-import { useGuestTestMainStore } from "@entities/guest-test";
 import { WorkExperience } from "@entities/resume";
 import { useResumeBuilderStore } from "@features/resume-builder-step";
 import { Button } from "@shared/ui/Button";
@@ -11,8 +10,6 @@ export const ResumeWorkExperience = () => {
     const formData = useResumeBuilderStore((state) => state.formData)
     const errors = useResumeBuilderStore((state) => state.errors)
 
-
-    const updateResumeData = useGuestTestMainStore((state) => state.updateResumeData)
     const handleAddExperienceStore = useResumeBuilderStore((state) => state.handleAddExperience)
 
     const handleAddExperience = () => {
@@ -28,7 +25,6 @@ export const ResumeWorkExperience = () => {
         };
         const newExperiences = [...(formData.experiences || []), newExperience];
         handleAddExperienceStore(formData, newExperiences)
-        updateResumeData({ ...formData, experiences: newExperiences });
     }
 
     const handleExperienceChange = (
@@ -40,13 +36,18 @@ export const ResumeWorkExperience = () => {
           exp.id === experienceId ? { ...exp, [field]: value } : exp
         );
         handleAddExperienceStore(formData, newExperiences)
-        updateResumeData({ ...formData, experiences: newExperiences });
+    }
+
+    const clearEndDate = (expId: string) => {
+        const newExperiences = (formData.experiences || []).map((exp) =>
+            exp.id === expId ? { ...exp, 'isCurrentJob': true, 'endDate': '' } : exp
+        );
+        handleAddExperienceStore(formData, newExperiences)
     }
 
     const handleRemoveExperience = (experienceId: string) => {
         const newExperiences = (formData.experiences || []).filter((exp) => exp.id !== experienceId);
         handleAddExperienceStore(formData, newExperiences)
-        updateResumeData({ ...formData, experiences: newExperiences });
     }
 
     return (
@@ -124,7 +125,7 @@ export const ResumeWorkExperience = () => {
                         onChange={(e) => {
                             handleExperienceChange(exp.id, 'isCurrentJob', e.target.checked);
                             if (e.target.checked) {
-                            handleExperienceChange(exp.id, 'endDate', '');
+                                clearEndDate(exp.id)
                             }
                         }}
                         />

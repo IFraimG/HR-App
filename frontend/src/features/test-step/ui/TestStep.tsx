@@ -47,10 +47,10 @@ export const TestStep = ({ onComplete, onBack }: TestStepProps) => {
   // Load saved data on mount
   useEffect(() => {
     if (testStep.data) {
-      setAnswers(testStep.data.answers);
-      setCoverLetter(testStep.data.coverLetter);
+      setAnswers(prev => prev !== testStep.data?.answers ? testStep.data.answers : prev )
+      setCoverLetter(prev => prev !== testStep.data?.coverLetter ? testStep.data.coverLetter : prev)
     }
-  }, [testStep.data]);
+  }, [testStep.data?.answers, testStep.data?.coverLetter]);
 
   // Auto-save answers and cover letter to store
   // useEffect(() => {

@@ -18,7 +18,9 @@ interface GuestTestActions {
   
   // Step data updates
   updateContactData: (data: ContactData) => void;
-  updateResumeData: (data: ResumeData, resume_id?: number) => void;
+  updateResumeIdData: (data: ResumeData, resume_id: number) => void;
+  updateResumeData: (data: ResumeData) => void;
+
   updateTestData: (data: TestData) => void;
   
   // Step status updates
@@ -97,7 +99,7 @@ export const useGuestTestStore: StateCreator<GuestTestMainStore, [], [], GuestTe
   },
   
   // Update resume data
-  updateResumeData: (data: ResumeData, resume_id: number) => {
+  updateResumeIdData: (data: ResumeData, resume_id: number) => {
     set((state) => ({
       steps: {
         ...state.steps,
@@ -108,6 +110,20 @@ export const useGuestTestStore: StateCreator<GuestTestMainStore, [], [], GuestTe
       },
       lastSaved: new Date().toISOString(),
       resume_id: resume_id
+    }));
+    get().saveToLocalStorage();
+  },
+
+  updateResumeData: (data: ResumeData) => {
+    set((state) => ({
+      steps: {
+        ...state.steps,
+        resume: {
+          ...state.steps.resume,
+          data,
+        },
+      },
+      lastSaved: new Date().toISOString(),
     }));
     get().saveToLocalStorage();
   },

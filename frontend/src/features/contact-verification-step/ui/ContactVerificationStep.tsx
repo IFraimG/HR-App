@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@shared/ui/Card';
 import { Input } from '@shared/ui/Input';
 import { Button } from '@shared/ui/Button';
-import { verifyContact, useGuestTestMainStore } from '@entities/guest-test'
+import { useGuestTestMainStore } from '@entities/guest-test'
 import { appliedApplication } from '@entities/application/api/requests/appliedApplication';
 
 interface ContactVerificationStepProps {
