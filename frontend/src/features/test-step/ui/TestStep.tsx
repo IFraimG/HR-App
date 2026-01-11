@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useMemo } from 'react';
 // import { Card, CardContent } from '@shared/ui/Card';
 import { Button } from '@shared/ui/Button';
 import { Textarea } from '@shared/ui/Textarea';
