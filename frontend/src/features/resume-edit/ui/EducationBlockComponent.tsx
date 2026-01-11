@@ -8,7 +8,7 @@ export const EducationBlockComponent = () => {
     const handleEducationChangeStore = useResumeEditStore((state) => state.handleEducationChange)
 
     const handleEducationChange = (field: string, value: string) => {
-        handleEducationChangeStore(formData, field, value)
+        handleEducationChangeStore(field, value)
     }
 
     return (

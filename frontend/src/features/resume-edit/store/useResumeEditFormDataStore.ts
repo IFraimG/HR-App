@@ -10,20 +10,20 @@ type ResumeEditFormDataState = {
 
 type ResumeEditFormDataAction = {
   initializeFormData: (resume: Resume) => void
-  handleInputChange: (prevFormData: Resume, field: string, value: string) => void
-  handleEducationChange: (prevFormData: Resume, field: string, value: string) => void
-  handleAddExperience: (prevFormData: Resume) => void
-  handleRemoveExperience: (prevFormData: Resume, experienceId: string)  => void
-  handleExperienceChange: (prevFormData: Resume, experienceId: string, field: keyof WorkExperience, value: string | boolean) => void
-  handleLanguageChange: (prevFormData: Resume, languageId: string, patch: Partial<Omit<ResumeLanguage, 'id'>>) => void
-  handleAddLanguage: (prevFormData: Resume) => void
-  handleRemoveLanguage: (prevFormData: Resume, languageId: string) => void
+  handleInputChange: (field: string, value: string) => void
+  handleEducationChange: (field: string, value: string) => void
+  handleAddExperience: () => void
+  handleRemoveExperience: (experienceId: string)  => void
+  handleExperienceChange: (experienceId: string, field: keyof WorkExperience, value: string | boolean) => void
+  handleLanguageChange: (anguageId: string, patch: Partial<Omit<ResumeLanguage, 'id'>>) => void
+  handleAddLanguage: () => void
+  handleRemoveLanguage: (languageId: string) => void
 
-  changeTypeSalary: (prevFormData: Resume, mode: string) => void
-  changeSalaryFrom: (prevFormData: Resume, num: string) => void
-  changeSalaryTo: (prevFormData: Resume, num: string) => void
-  changeCurrency: (prevFormData: Resume, num: string) => void
-  changeSkills: (prevFormData: Resume, skills: string[]) => void
+  changeTypeSalary: (mode: string) => void
+  changeSalaryFrom: (num: string) => void
+  changeSalaryTo: (num: string) => void
+  changeCurrency: (num: string) => void
+  changeSkills: (skills: string[]) => void
 }
 
 export type ResumeEditFormDataStore = ResumeEditFormDataState & ResumeEditFormDataAction
@@ -82,26 +82,26 @@ export const useResumeEditFormDataStore: StateCreator<ResumeEditStore, [], [], R
       }})
     },
 
-    handleInputChange: (prevFormData: Resume, field: string, value: string) => {
-      set({
-        formData: { ...prevFormData, [field]: value }
-      })
+    handleInputChange: (field: string, value: string) => {
+      set((state) => ({
+        formData: { ...state.formData, [field]: value }
+      }))
 
       if (get().errors[field]) {
         get().updateErrorsInHandleInputChange(get().errors, field)
       }
     },
 
-    handleEducationChange: (prevFormData: Resume, field: string, value: string) => {
-      set({
+    handleEducationChange: (field: string, value: string) => {
+      set((state) => ({
         formData: {
-          ...prevFormData,
-          education: { ...prevFormData.education, [field]: value },
+          ...state.formData,
+          education: { ...state.formData.education, [field]: value },
         }
-      })
+      }))
     },
 
-    handleAddExperience: (prevFormData: Resume) => {
+    handleAddExperience: () => {
       const newExperience: WorkExperience = {
         id: `exp-${Date.now()}`,
         companyName: '',
@@ -113,112 +113,112 @@ export const useResumeEditFormDataStore: StateCreator<ResumeEditStore, [], [], R
         description: '',
       }
 
-      set({
+      set((state) => ({
         formData: {
-          ...prevFormData,
-          experiences: [...prevFormData.experiences, newExperience],
+          ...state.formData,
+          experiences: [...state.formData.experiences, newExperience],
         }
-      })
+      }))
     },
 
-    handleRemoveExperience: (prevFormData: Resume, experienceId: string) => {
-      set({
+    handleRemoveExperience: (experienceId: string) => {
+      set((state) => ({
         formData: {
-          ...prevFormData,
-          experiences: prevFormData.experiences.filter((exp) => exp.id !== experienceId),
+          ...state.formData,
+          experiences: state.formData.experiences.filter((exp: any) => exp.id !== experienceId),
         }
-      })
+      }))
     },
 
-    handleExperienceChange: (prevFormData: Resume, experienceId: string, field: keyof WorkExperience, value: string | boolean) => {
-      set({
+    handleExperienceChange: (experienceId: string, field: keyof WorkExperience, value: string | boolean) => {
+      set((state) => ({
         formData: {
-          ...prevFormData,
-          experiences: prevFormData.experiences.map((exp) =>
+          ...state.formData,
+          experiences: state.formData.experiences.map((exp: any) =>
             exp.id === experienceId ? { ...exp, [field]: value } : exp
           ),
         }
-      })
+      }))
     },
 
-    handleLanguageChange: (prevFormData: Resume, languageId: string, patch: Partial<Omit<ResumeLanguage, 'id'>>) => {
-      set({
+    handleLanguageChange: (languageId: string, patch: Partial<Omit<ResumeLanguage, 'id'>>) => {
+      set((state) => ({
         formData: {
-          ...prevFormData,
-          languages: prevFormData.languages.map((language) =>
+          ...state.formData,
+          languages: state.formData.languages.map((language: any) =>
             language.id === languageId ? { ...language, ...patch } : language),
-      }})
+      }}))
     },
 
-    handleAddLanguage: (prevFormData: Resume) => {
-      set({
+    handleAddLanguage: () => {
+      set((state) => ({
         formData: {
-          ...prevFormData,
-          languages: [...prevFormData.languages, createLanguageEntry()],
+          ...state.formData,
+          languages: [...state.formData.languages, createLanguageEntry()],
         }
-      })
+      }))
     },
 
-    handleRemoveLanguage: (prevFormData: Resume, languageId: string) => {
-      set({
+    handleRemoveLanguage: (languageId: string) => {
+      set((state) => ({
         formData: {
-          ...prevFormData,
+          ...state.formData,
           languages:
-          prevFormData.languages.length === 1
-              ? prevFormData.languages
-              : prevFormData.languages.filter((language) => language.id !== languageId),
+          state.formData.languages.length === 1
+              ? state.formData.languages
+              : state.formData.languages.filter((language: any) => language.id !== languageId),
         }
-      })
+      }))
     },
 
-    changeTypeSalary: (prevFormData: Resume, mode: string) => {
-      set({
+    changeTypeSalary: (mode: string) => {
+      set((state) => ({
         formData: {
-          ...prevFormData,
+          ...state.formData,
           salary: {
-            ...prevFormData.salary,
+            ...state.formData.salary,
             mode: mode as ResumeCompensationMode,
           },
         }
-      })
+      }))
     },
 
-    changeSalaryFrom: (prevFormData: Resume, num: string) => {
-      set({
+    changeSalaryFrom: (num: string) => {
+      set((state) => ({
         formData: {
-          ...prevFormData,
+          ...state.formData,
           salary: {
-            ...prevFormData.salary,
+            ...state.formData.salary,
             from: num ? Number(num) : undefined,
           },
-      }})
+      }}))
     },
     
-    changeSalaryTo: (prevFormData: Resume, num: string) => {
-      set({
+    changeSalaryTo: (num: string) => {
+      set((state) => ({
         formData: {
-          ...prevFormData,
+          ...state.formData,
           salary: {
-            ...prevFormData.salary,
+            ...state.formData.salary,
             to: num ? Number(num) : undefined,
           },
-      }})
+      }}))
     },
 
-    changeCurrency: (prevFormData: Resume, num: string) => {
-      set({
+    changeCurrency: (num: string) => {
+      set((state) => ({
         formData: {
-          ...prevFormData,
+          ...state.formData,
           salary: {
-            ...prevFormData.salary,
+            ...state.formData.salary,
             currency: num as 'RUB' | 'USD' | 'EUR',
           },
-      }})
+      }}))
     },
 
-    changeSkills: (prevFormData: Resume, skills: string[]) => {
-      set({
-        formData: { ...prevFormData, skills }
-      })
+    changeSkills: (skills: string[]) => {
+      set((state) => ({
+        formData: { ...state.formData, skills }
+      }))
     }
 }))

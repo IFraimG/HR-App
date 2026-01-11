@@ -23,7 +23,7 @@ interface ResumeBuilderAction {
 
 export type ResumeBuilderStore = ResumeBuilderState & ResumeBuilderAction
 
-export const useResumeBuilderStore = create<ResumeBuilderStore>()(immer((set, get) => ({ 
+export const useResumeBuilderStore = create<ResumeBuilderStore>()(immer((set) => ({ 
     errors: {},
     formData: {
         positionTitle: '',

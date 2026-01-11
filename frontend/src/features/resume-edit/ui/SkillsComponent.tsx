@@ -23,15 +23,15 @@ export const SkillsComponent = () => {
 
 
     const handleLanguageChange = (languageId: string, patch: Partial<Omit<ResumeLanguage, 'id'>>) => {
-        handleLanguageChangeStore(formData, languageId, patch)
+        handleLanguageChangeStore(languageId, patch)
       }
     
       const handleAddLanguage = () => {
-        handleAddLanguageStore(formData)
+        handleAddLanguageStore()
       }
     
       const handleRemoveLanguage = (languageId: string) => {
-        handleRemoveLanguageStore(formData, languageId)
+        handleRemoveLanguageStore(languageId)
       }
 
     return (
@@ -43,7 +43,7 @@ export const SkillsComponent = () => {
             <SkillsSelector
                 selectedSkills={formData.skills}
                 availableSkills={AVAILABLE_SKILLS}
-                onChange={(skills) => changeSkillsStore(formData, skills)}
+                onChange={(skills) => changeSkillsStore(skills)}
                 error={errors.skills}
             />
             <div className="space-y-4">
