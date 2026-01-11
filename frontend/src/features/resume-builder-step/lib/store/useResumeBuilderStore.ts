@@ -1,6 +1,6 @@
 
 import { ContactData, ResumeData } from "@entities/guest-test";
-import { ResumeCompensationMode, ResumeLanguage } from "@entities/resume";
+import { ResumeCompensationMode, ResumeLanguage, WorkExperience } from "@entities/resume";
 import { create } from "zustand";
 import { createLanguageEntry } from "../utils/createLanguageEntry";
 import { immer } from 'zustand/middleware/immer';
@@ -51,15 +51,15 @@ export const useResumeBuilderStore = create<ResumeBuilderStore>()(immer((set, ge
     },
 
     loadFormData: (prevFormData: ResumeData, newFormData: ResumeData) => {
-        set({ formData: { ...prevFormData, ...newFormData } })
+        set((state) => ({ formData: { ...state.formData, ...newFormData } }))
     },
 
     initContactDataToFormData: (contactData: ContactData | null) => {
-        set({ formData: { ...(get().formData), phone: contactData?.phone, email: contactData?.email } })
+        set((state) => ({ formData: { ...state.formData, phone: contactData?.phone, email: contactData?.email } }))
     },
 
-    handleAddExperience: (prevFormData: ResumeData, newExperiences: any[]) => {
-        set({ formData: { ...prevFormData, experiences: newExperiences }})
+    handleAddExperience: (prevFormData: ResumeData, newExperiences: WorkExperience[]) => {
+        set((state) => ({ formData: { ...state.formData, experiences: newExperiences }}))
     },
 
     handleEducationChange: (prevFormData: ResumeData, newEducation: any) => {
@@ -101,5 +101,5 @@ export const useResumeBuilderStore = create<ResumeBuilderStore>()(immer((set, ge
     
         set({ errors: newErrors })
         return Object.keys(newErrors).length === 0;
-    }
+    },
 })))

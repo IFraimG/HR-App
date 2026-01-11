@@ -1,15 +1,15 @@
 import { useState, useEffect } from 'react';
 import { Button } from '@shared/ui/Button';
 import type { ResumeData } from '@entities/guest-test';
-import { importFromHH } from '@entities/guest-test';
+// import { importFromHH } from '@entities/guest-test';
 import { useGuestTestMainStore } from '@entities/guest-test/store/useGuestTestMainStore';
 import { ResumeWorkExperience } from './ResumeWorkExperience';
 import { useResumeBuilderStore } from '@features/resume-builder-step';
 import { ResumeBuilderSkills } from './ResumeBuilderSkills';
 import { ResumeBuilderAbout } from './ResumeBuilderAbout';
 import { ResumeBuilderEducation } from './ResumeBuilderEducation';
-import { ResumeBuilderContacts } from './ResumeBuilderContacts';
-import { ResumeBuilderPosition } from './ResumeBuilderPosition';
+// import { ResumeBuilderContacts } from './ResumeBuilderContacts';
+// import { ResumeBuilderPosition } from './ResumeBuilderPosition';
 import { saveResume } from '@entities/test';
 
 
@@ -22,10 +22,11 @@ export const ResumeBuilderStep = ({ onComplete, onBack }: ResumeBuilderStepProps
   const formData = useResumeBuilderStore((state) => state.formData)
   const errors = useResumeBuilderStore((state) => state.errors)
   
-  const vacancyId = useGuestTestMainStore((state) => state.vacancyId)
+  // const vacancyId = useGuestTestMainStore((state) => state.vacancyId)
 
   const steps = useGuestTestMainStore((state) => state.steps)
   const updateResumeData = useGuestTestMainStore((state) => state.updateResumeData)
+  const updateResumeIdData  = useGuestTestMainStore((state) => state.updateResumeIdData)
   const completeStep = useGuestTestMainStore((state) => state.completeStep)
   const setStepError = useGuestTestMainStore((state) => state.setStepError)
   const initContactDataToFormData = useResumeBuilderStore((state) => state.initContactDataToFormData)
@@ -36,7 +37,7 @@ export const ResumeBuilderStep = ({ onComplete, onBack }: ResumeBuilderStepProps
   
   const resumeStep = steps.resume;
 
-  const [isImporting, setIsImporting] = useState(false);
+  // const [isImporting, setIsImporting] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
 
   useEffect(() => {
@@ -54,34 +55,34 @@ export const ResumeBuilderStep = ({ onComplete, onBack }: ResumeBuilderStepProps
   const handleInputChange = (field: keyof ResumeData, value: any) => {
     handleInputChangeStore(formData, field, value)
     // Auto-save to store
-    updateResumeData({ ...formData, [field]: value }, undefined);
+    updateResumeData({ ...formData, [field]: value });
     
     if (errors[field]) {
       updateErrorsInHandleInputChange(errors, field)
     }
   };
 
+  // NOT USED
+  // const handleImportFromHH = async () => {
+  //   setIsImporting(true);
+  //   setStepError('resume', undefined);
 
-  const handleImportFromHH = async () => {
-    setIsImporting(true);
-    setStepError('resume', undefined);
+  //   try {
+      // const response = await importFromHH(vacancyId);
 
-    try {
-      const response = await importFromHH(vacancyId);
-
-      if (response.success && response.resumeData) {
-        loadFormData(formData, response.resumeData)
-        updateResumeData({ ...formData, ...response.resumeData }, parseInt(response.resumeData?.id));
-      } else {
-        setStepError('resume', response.error || 'Не удалось импортировать резюме');
-      }
-    } catch (error) {
-      console.error('Failed to import from HH:', error);
-      setStepError('resume', 'Ошибка при импорте. Заполните форму вручную.');
-    } finally {
-      setIsImporting(false);
-    }
-  };
+  //     if (response.success && response.resumeData) {
+  //       loadFormData(formData, response.resumeData)
+  //       updateResumeData({ ...formData, ...response.resumeData }, parseInt(response.resumeData?.id));
+  //     } else {
+  //       setStepError('resume', response.error || 'Не удалось импортировать резюме');
+  //     }
+  //   } catch (error) {
+  //     console.error('Failed to import from HH:', error);
+  //     setStepError('resume', 'Ошибка при импорте. Заполните форму вручную.');
+  //   } finally {
+  //     setIsImporting(false);
+  //   }
+  // };
 
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -98,7 +99,7 @@ export const ResumeBuilderStep = ({ onComplete, onBack }: ResumeBuilderStepProps
       const response = await saveResume(formData);
 
       if (response.success) {
-        updateResumeData(formData, response.id);
+        updateResumeIdData(formData, response.id);
         completeStep('resume');
         onComplete();
       } else {
@@ -114,8 +115,9 @@ export const ResumeBuilderStep = ({ onComplete, onBack }: ResumeBuilderStepProps
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between">
-        <div>
+      {/* NOT USED! */}
+      {/* <div className="flex items-center justify-between"> */}
+        {/* <div>
           <h2 className="text-2xl font-bold text-gray-900">Шаг 2: Резюме</h2>
           <p className="text-sm text-gray-600 mt-1">
             Импортируйте резюме из HH.ru или заполните вручную
@@ -136,14 +138,16 @@ export const ResumeBuilderStep = ({ onComplete, onBack }: ResumeBuilderStepProps
         <div className="p-4 bg-yellow-50 border border-yellow-200 rounded-lg">
           <p className="text-sm text-yellow-800">{resumeStep.error}</p>
         </div>
-      )}
+      )} */}
 
       <form onSubmit={handleSubmit} className="space-y-6">
         {/* Position and Preferences */}
-        <ResumeBuilderPosition formData={ formData } errors={ errors } handleInputChange={ handleInputChange } />
+        {/* NOT USED */}
+        {/* <ResumeBuilderPosition formData={ formData } errors={ errors } handleInputChange={ handleInputChange } /> */}
 
         {/* Contacts */}
-        <ResumeBuilderContacts formData={ formData } errors={ errors } handleInputChange={ handleInputChange } />
+        {/* NOT USED */}
+        {/* <ResumeBuilderContacts formData={ formData } errors={ errors } handleInputChange={ handleInputChange } /> */}
 
         {/* About */}
         <ResumeBuilderAbout formData={ formData } handleInputChange={handleInputChange} />
