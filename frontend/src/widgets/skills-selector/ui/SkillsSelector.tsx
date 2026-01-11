@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect, ChangeEvent } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { Chip } from '@shared/ui/Chip';
 import { cn } from '@shared/lib';
 

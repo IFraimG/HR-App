@@ -16,15 +16,15 @@ export const WorkExperienceComponent = () => {
     const handleExperienceChangeStore = useResumeEditStore((state) => state.handleExperienceChange)
 
     const handleAddExperience = () => {
-        handleAddExperienceStore(formData)
+        handleAddExperienceStore()
       }
     
       const handleRemoveExperience = (experienceId: string) => {
-        handleRemoveExperienceStore(formData, experienceId)
+        handleRemoveExperienceStore(experienceId)
       }
     
       const handleExperienceChange = (experienceId: string, field: keyof WorkExperience, value: string | boolean) => {
-        handleExperienceChangeStore(formData, experienceId, field, value)
+        handleExperienceChangeStore(experienceId, field, value)
       }
 
     return (

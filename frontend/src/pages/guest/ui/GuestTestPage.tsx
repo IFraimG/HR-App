@@ -9,6 +9,8 @@ import { ProgressSteps } from '@features/progress-step';
 import { GuestTestError } from '@widgets/errors';
 import { GuestTestLoading } from '@widgets/loaders';
 import { SuccessModal } from '@widgets/success-modal';
+import { Button } from '@shared/ui/Button';
+import { HelpModalAdvance } from '@widgets/help-modal';
 
 
 export const GuestTestPage = () => {
@@ -20,6 +22,7 @@ export const GuestTestPage = () => {
   const initializeFromToken = useGuestTestMainStore((state) => state.initializeFromToken)
 
   const [isValidatingToken, setIsValidatingToken] = useState(true);
+  const [isOpenHelpModal, setOpenHelpModal] = useState(false);
   const [tokenError, setTokenError] = useState<string | null>(null);
   const [isSuccessModalOpen, setIsSuccessModalOpen] = useState(false);
   const [hasUnsavedChanges, setHasUnsavedChanges] = useState(false);
@@ -77,6 +80,9 @@ export const GuestTestPage = () => {
     }
   };
 
+  const handleHelpModal = (isOpen: boolean) => {
+    setOpenHelpModal(isOpen)
+  }
 
   // Loading state
   if (isValidatingToken) {
@@ -90,13 +96,19 @@ export const GuestTestPage = () => {
 
   return (
     <div className="min-h-screen bg-gray-50 py-8">
+      <HelpModalAdvance isHelpModalOpen={isOpenHelpModal} handleHelpModal={handleHelpModal} />
       <div className="max-w-4xl mx-auto px-4">
         {/* Header */}
-        <div className="mb-8">
-          <h1 className="text-3xl font-bold text-gray-900 mb-2">Прохождение теста</h1>
-          <p className="text-gray-600">
-            Заполните форму и пройдите тест для отклика на вакансию
-          </p>
+        <div className="mb-8 flex justify-between items-center">
+          <div>
+            <h1 className="text-3xl font-bold text-gray-900 mb-2">Прохождение теста</h1>
+            <p className="text-gray-600">
+              Заполните форму и пройдите тест для отклика на вакансию
+            </p>
+          </div>
+          <Button variant="primary" size="md" className="sm:flex" onClick={() => handleHelpModal(true)}>
+              Помощь
+          </Button>
         </div>
 
         {/* Progress Steps */}

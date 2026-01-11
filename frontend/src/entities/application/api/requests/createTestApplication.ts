@@ -4,10 +4,10 @@ import { apiClient } from "@shared/config/api";
 
 
 export const createTestApplication = async (
-    resumeId?: number,
+    vacancyId: number,
     coverLetter?: string,
     testId?: number,
-    vacancyId: number,
+    resumeId?: number,
   ): Promise<BackendApplicationResponse> => {
     const { data } = await apiClient.post<BackendApplicationResponse>('/applications', {
       resume_id: resumeId,

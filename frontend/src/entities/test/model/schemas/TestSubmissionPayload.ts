@@ -5,6 +5,8 @@ import { Answer } from "@shared/lib";
 export interface TestSubmissionPayload {
     testId: number;
     vacancyId: string;
-    answers: Answer[];
+    answers: {
+        answer: Answer
+    }[]
 }
   

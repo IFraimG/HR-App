@@ -17,7 +17,7 @@ export const SummaryCardComponent = () => {
     const handleInputChangeStore = useResumeEditStore((state) => state.handleInputChange)
 
     const handleInputChange = (field: string, value: string) => {
-        handleInputChangeStore(formData, field, value)
+        handleInputChangeStore(field, value)
     }
     
     return (
@@ -42,7 +42,7 @@ export const SummaryCardComponent = () => {
                         type="button"
                         aria-label={`Переключить режим ${mode === 'gross' ? 'до вычета' : 'на руки'}`}
                         onClick={() =>
-                            changeTypeSalaryStore(formData, mode)
+                            changeTypeSalaryStore(mode)
                         }
                         className={cn(
                             'rounded-full border px-4 py-2 text-sm font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500',
@@ -65,7 +65,7 @@ export const SummaryCardComponent = () => {
                     label="От"
                     value={formData.salary.from ?? ''}
                     onChange={(event) =>
-                        changeSalaryFromStore(formData, event.target.value)
+                        changeSalaryFromStore(event.target.value)
                     }
                     min={0}
                     />
@@ -74,7 +74,7 @@ export const SummaryCardComponent = () => {
                     label="До"
                     value={formData.salary.to ?? ''}
                     onChange={(event) =>
-                        changeSalaryToStore(formData, event.target.value)
+                        changeSalaryToStore(event.target.value)
                     }
                     min={0}
                     />
@@ -82,7 +82,7 @@ export const SummaryCardComponent = () => {
                     label="Валюта"
                     value={formData.salary.currency}
                     onChange={(event) =>
-                        changeCurrencyStore(formData, event.target.value)
+                        changeCurrencyStore(event.target.value)
                     }
                     options={CURRENCY_OPTIONS}
                     />

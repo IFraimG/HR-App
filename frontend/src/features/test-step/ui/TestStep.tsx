@@ -27,7 +27,7 @@ export const TestStep = ({ onComplete, onBack }: TestStepProps) => {
   const { vacancyId } = useParams<{ vacancyId: string }>();
 
 
-  const { data: vacancy, isLoading: isLoadingVacancy, error: vacancyError } = useVacancy(vacancyId);
+  const { data: vacancy, isLoading: isLoadingVacancy, error: vacancyError } = useVacancy(vacancyId!);
 
   const [answers, setAnswers] = useState<Record<string, Answer['value']>>(
     testStep.data?.answers || {}
@@ -47,8 +47,8 @@ export const TestStep = ({ onComplete, onBack }: TestStepProps) => {
   // Load saved data on mount
   useEffect(() => {
     if (testStep.data) {
-      setAnswers(prev => prev !== testStep.data?.answers ? testStep.data.answers : prev )
-      setCoverLetter(prev => prev !== testStep.data?.coverLetter ? testStep.data.coverLetter : prev)
+      setAnswers(prev => prev !== testStep.data?.answers ? testStep!.data!.answers : prev )
+      setCoverLetter(prev => prev !== testStep.data?.coverLetter ? testStep!.data!.coverLetter : prev)
     }
   }, [testStep.data?.answers, testStep.data?.coverLetter]);
 
@@ -163,10 +163,10 @@ export const TestStep = ({ onComplete, onBack }: TestStepProps) => {
         // console.log(parseInt(`${resume_id[1]}${resume_id[2]}`))
         try {
           // ECONNABORTED
-          await createTestApplication(resumeId, coverLetter, vacancy.test_id, parseInt(vacancyId))
+          await createTestApplication(parseInt(vacancyId!), coverLetter, vacancy.test_id, resumeId)
           completeStep('test');
           onComplete();
-        } catch (error) {
+        } catch (error: any) {
           if (error.code == 'ECONNABORTED') {
             completeStep('test');
             onComplete();

@@ -80,7 +80,7 @@ export const CandidateSettingsInfoSection = ({ profileData }: CandidateSettingsI
     }
 
     const handleProfileFieldChange = (field: string, value: string) => {
-        handleProfileFieldChangeStore(profileForm, field, value)
+        handleProfileFieldChangeStore(field, value)
     
         // Clear error for this field
         if (errors[field]) {
@@ -101,13 +101,13 @@ export const CandidateSettingsInfoSection = ({ profileData }: CandidateSettingsI
   const handleRemoveGithub = () => {
     setShowGithub(false);
 
-    updateGithubProfileField(profileForm)
+    updateGithubProfileField()
   }
 
   const handleRemoveWhatsapp = () => {
     setShowWhatsapp(false)
     
-    updateWhatsappProfileField(profileForm)
+    updateWhatsappProfileField()
   }
 
     return (

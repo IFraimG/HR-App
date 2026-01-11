@@ -99,7 +99,7 @@ export const CandidateTestPage = () => {
       return;
     }
 
-    const answerPayload: Answer[] = questions.map((question) => {
+    const answerPayload = questions.map((question) => {
       const answerValue = answers[question.id];
       let defaultValue: Answer['value'];
       
@@ -146,7 +146,7 @@ export const CandidateTestPage = () => {
       await submitMutation.mutateAsync({
         testId: vacancy.test_id,
         vacancyId,
-        answers: answerPayload,
+        answers: answerPayload as any,
       });
 
       // Navigate back to vacancy page on success
