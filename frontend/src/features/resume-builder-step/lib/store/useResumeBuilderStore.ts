@@ -99,6 +99,11 @@ export const useResumeBuilderStore = create<ResumeBuilderStore>()(immer((set) =>
         if (!formData.experiences || formData.experiences.length === 0) {
           newErrors.experiences = 'Добавьте хотя бы одно место работы';
         }
+
+        const sumDescriptionOfExperience = formData.experiences?.reduce((acc, item) => (acc + item.description.length), 0)
+        if (sumDescriptionOfExperience != null && sumDescriptionOfExperience > 1300) {
+            newErrors.experiences = 'Вы превысили допустимое количество символов при заполнении описаний мест работы';
+        }
     
         console.log(newErrors)
         set({ errors: newErrors })

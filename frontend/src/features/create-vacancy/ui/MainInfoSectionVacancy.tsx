@@ -47,6 +47,7 @@ export const MainInfoSectionVacancy = () => {
             label="Название вакансии"
             placeholder="Например, Senior Frontend Engineer"
             value={formData.mainInfo.title}
+            maxLength={150}
             onChange={(event) => {
                 const result = {
                     ...formData,
@@ -175,6 +176,7 @@ export const MainInfoSectionVacancy = () => {
             placeholder="Улица, дом, офис"
             value={formData.mainInfo.address ?? ''}
             disabled={formData.mainInfo.hideAddress}
+            maxLength={200}
             onChange={(event) => {
                 const result = {
                     ...formData,
