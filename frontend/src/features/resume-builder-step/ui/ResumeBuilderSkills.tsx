@@ -29,20 +29,20 @@ export const ResumeBuilderSkills = ({ handleInputChange }: ResumeBuilderSkillsPr
         const newLanguages = (formData.languages || []).map((language) =>
           language.id === languageId ? { ...language, ...patch } : language
         );
-        handleLanguageStore(formData, newLanguages)
+        handleLanguageStore(newLanguages)
         updateResumeData({ ...formData, languages: newLanguages });
     }
     
     const handleAddLanguage = () => {
         const newLanguages = [...(formData.languages || []), createLanguageEntry()];
-        handleLanguageStore(formData, newLanguages)
+        handleLanguageStore(newLanguages)
         updateResumeData({ ...formData, languages: newLanguages });
     }
     
     const handleRemoveLanguage = (languageId: string) => {
         if ((formData.languages || []).length === 1) return;
         const newLanguages = (formData.languages || []).filter((language) => language.id !== languageId);
-        handleLanguageStore(formData, newLanguages)
+        handleLanguageStore(newLanguages)
         updateResumeData({ ...formData, languages: newLanguages });
     }    
 

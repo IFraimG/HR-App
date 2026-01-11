@@ -24,7 +24,7 @@ export const ResumeWorkExperience = () => {
           description: '',
         };
         const newExperiences = [...(formData.experiences || []), newExperience];
-        handleAddExperienceStore(formData, newExperiences)
+        handleAddExperienceStore(newExperiences)
     }
 
     const handleExperienceChange = (
@@ -35,19 +35,19 @@ export const ResumeWorkExperience = () => {
         const newExperiences = (formData.experiences || []).map((exp) =>
           exp.id === experienceId ? { ...exp, [field]: value } : exp
         );
-        handleAddExperienceStore(formData, newExperiences)
+        handleAddExperienceStore(newExperiences)
     }
 
     const clearEndDate = (expId: string) => {
         const newExperiences = (formData.experiences || []).map((exp) =>
             exp.id === expId ? { ...exp, 'isCurrentJob': true, 'endDate': '' } : exp
         );
-        handleAddExperienceStore(formData, newExperiences)
+        handleAddExperienceStore(newExperiences)
     }
 
     const handleRemoveExperience = (experienceId: string) => {
         const newExperiences = (formData.experiences || []).filter((exp) => exp.id !== experienceId);
-        handleAddExperienceStore(formData, newExperiences)
+        handleAddExperienceStore(newExperiences)
     }
 
     return (
