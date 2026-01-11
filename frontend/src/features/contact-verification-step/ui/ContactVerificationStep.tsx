@@ -4,12 +4,14 @@ import { Input } from '@shared/ui/Input';
 import { Button } from '@shared/ui/Button';
 import { useGuestTestMainStore } from '@entities/guest-test'
 import { appliedApplication } from '@entities/application/api/requests/appliedApplication';
+import { useNavigate } from 'react-router-dom';
 
 interface ContactVerificationStepProps {
   onComplete: () => void
 }
 
 export const ContactVerificationStep = ({ onComplete }: ContactVerificationStepProps) => {
+  const navigate = useNavigate()
   const vacancyId = useGuestTestMainStore((state) => state.vacancyId)
   const steps = useGuestTestMainStore((state) => state.steps)
   const updateContactData = useGuestTestMainStore((state) => state.updateContactData)
@@ -20,7 +22,7 @@ export const ContactVerificationStep = ({ onComplete }: ContactVerificationStepP
 
   const [email, setEmail] = useState(contactStep.data?.email || '');
   const [phone, setPhone] = useState(contactStep.data?.phone || '');
-  const [errors, setErrors] = useState<{ email?: string; phone?: string }>({});
+  const [errors, setErrors] = useState<{ email?: string; phone?: string, repeatPerform?: string }>({});
   const [isVerifying, setIsVerifying] = useState(false);
 
   // Load saved data on mount
@@ -109,8 +111,9 @@ export const ContactVerificationStep = ({ onComplete }: ContactVerificationStepP
         onComplete();
       } else {
         // setStepError('contact', response.message || 'Ошибка проверки данных');
-        setStepError('contact', 'Возможно, вы уже проходили данный тест');
-        alert('Возможно, вы уже проходили данный тест')
+        setStepError('contact', "Кандидат с такими данными уже зарегистрирован. В случае ошибки обратитесь в поддержку.");
+        alert("Кандидат с такими данными уже зарегистрирован. В случае ошибки обратитесь в поддержку.")
+        navigate("/")
       }
     } catch (error) {
       console.error('Failed to verify contact:', error);
