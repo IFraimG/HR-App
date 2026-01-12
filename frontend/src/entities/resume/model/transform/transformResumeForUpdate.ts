@@ -124,7 +124,7 @@ export const transformResumeForUpdate = (resumeData: Partial<Resume>): any => {
       // end_date?: string;
       // description?: string;
       const experienceItem: any = {
-        'organisation': exp.companyName.trim(),
+        'organization': exp.companyName.trim(),
         'position': exp.position.trim(),
         'city': exp.city.trim(),
         'start_date': exp.startDate.trim(),

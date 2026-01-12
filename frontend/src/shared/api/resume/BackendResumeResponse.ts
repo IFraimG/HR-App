@@ -33,14 +33,6 @@ export interface BackendResumeResponse {
       is_current?: boolean;
       end_date?: string;
       description?: string;
-      // Или с русскими алиасами (для обратной совместимости)
-      'Название организации'?: string;
-      'Должность'?: string;
-      'Город'?: string;
-      'Дата начала'?: string;
-      'Еще работаю'?: boolean;
-      'Дата окончания'?: string;
-      'Описание обязанностей и достижений'?: string;
     }> | null;
     created_at: string;
     updated_at: string | null;
