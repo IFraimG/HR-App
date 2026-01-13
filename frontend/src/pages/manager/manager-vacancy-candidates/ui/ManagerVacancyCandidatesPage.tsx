@@ -46,6 +46,7 @@ export const ManagerVacancyCandidatesPage = () => {
     isOpen: false,
     resumeId: null,
     candidateName: '',
+    supportData: null
   });
 
   const [filters, setFilters] = useState<Record<string, any>>({});
@@ -100,6 +101,7 @@ export const ManagerVacancyCandidatesPage = () => {
       isOpen: false,
       resumeId: null,
       candidateName: '',
+      supportData: null
     });
   };
 
@@ -184,6 +186,7 @@ export const ManagerVacancyCandidatesPage = () => {
         onClose={handleCloseResumeModal}
         resumeId={resumeModal.resumeId}
         candidateName={resumeModal.candidateName}
+        supportData={resumeModal.supportData}
       />
 
       {/* Filter Dropdowns */}

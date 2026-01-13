@@ -67,7 +67,6 @@ export const transformApplicationToRankedCandidate = (app: BackendApplicationRes
         };
       }
     }
-  
     return {
       id: String(app.id), // Use application ID for operations
       fullName,
@@ -84,5 +83,6 @@ export const transformApplicationToRankedCandidate = (app: BackendApplicationRes
       resumeId: app.resume_id,
       status: app.status || 'applied',
       archived: app.archived || false,
+      supportData: app.json_logs.request_data
     };
   };

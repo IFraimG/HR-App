@@ -62,6 +62,7 @@ export const RankedCandidatesList = ({
             isOpen: true,
             resumeId: String(candidate.resumeId),
             candidateName: candidate.fullName,
+            supportData: candidate.supportData
           });
         }
     }    
