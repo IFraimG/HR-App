@@ -10,6 +10,13 @@ export interface DataFromLogsForSupport {
         title: string
         description: string
         skills: string
+    },
+    test: {
+        questions: {
+            question: string
+            expectation: string
+            answer: string
+        }
     }
 }
 
