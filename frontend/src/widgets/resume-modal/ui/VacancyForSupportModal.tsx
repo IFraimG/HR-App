@@ -35,12 +35,13 @@ export const VacancyForSupportModal = ({ isOpen, onClose, supportData }: Vacancy
         </div> */}
         <Card>
             <CardContent className="p-6 max-w-200 whitespace-pre-wrap">
-            <pre className="bg-gray-900 text-green-400 p-4 rounded-lg overflow-auto text-sm">
-              <code className="whitespace-pre">
-                {supportDataJSON}
-              </code>
-            </pre>
-
+            { supportDataJSON.length > 0 ?
+              <pre className="bg-gray-900 text-green-400 p-4 rounded-lg overflow-auto text-sm">
+                <code className="whitespace-pre">
+                  {supportDataJSON}
+                </code>
+              </pre>
+            : '' }
 
               {/* <h1 className="py-2">Название: {supportData?.vacancy.title}</h1>
               <hr />
