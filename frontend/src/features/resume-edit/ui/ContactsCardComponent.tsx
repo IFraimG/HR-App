@@ -9,7 +9,7 @@ export const ContactsCardComponent = () => {
 
     const handleInputChangeStore = useResumeEditStore((state) => state.handleInputChange)
     const handleInputChange = (field: string, value: string) => {
-        handleInputChangeStore(formData, field, value)
+        handleInputChangeStore(field, value)
     }
 
     return (

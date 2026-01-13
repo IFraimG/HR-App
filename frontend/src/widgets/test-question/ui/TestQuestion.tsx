@@ -77,6 +77,8 @@ export const TestQuestion = ({ question, value, onChange, error }: TestQuestionP
                     name={`question-${question.id}`}
                     value={option}
                     checked={isSelected}
+                    placeholder='(До 200 символов)'
+                    maxLength={200}
                     onChange={() => handleSingleChoiceChange(option)}
                     className="mr-3 h-4 w-4 text-blue-600 focus:ring-blue-500"
                   />

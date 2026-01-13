@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useMemo } from 'react';
 // import { Card, CardContent } from '@shared/ui/Card';
 import { Button } from '@shared/ui/Button';
 import { Textarea } from '@shared/ui/Textarea';
@@ -27,12 +27,16 @@ export const TestStep = ({ onComplete, onBack }: TestStepProps) => {
   const { vacancyId } = useParams<{ vacancyId: string }>();
 
 
-  const { data: vacancy, isLoading: isLoadingVacancy, error: vacancyError } = useVacancy(vacancyId);
+  const { data: vacancy, isLoading: isLoadingVacancy, error: vacancyError } = useVacancy(vacancyId!);
 
-  const [answers, setAnswers] = useState<Record<string, Answer['value']>>(
-    testStep.data?.answers || {}
-  );
-  const [coverLetter, setCoverLetter] = useState(testStep.data?.coverLetter || '');
+  // const [answers, setAnswers] = useState<Record<string, Answer['value']>>(
+  //   testStep.data?.answers || {}
+  // );
+  // const [coverLetter, setCoverLetter] = useState(testStep.data?.coverLetter || '');
+  const answers = testStep.data?.answers ?? {};
+  const coverLetter = testStep.data?.coverLetter ?? '';
+
+
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [isSubmittingTest, setIsSubmittingTest] = useState(false);
 
@@ -45,32 +49,40 @@ export const TestStep = ({ onComplete, onBack }: TestStepProps) => {
   }, [vacancy?.test_data]);
 
   // Load saved data on mount
-  useEffect(() => {
-    if (testStep.data) {
-      setAnswers(prev => prev !== testStep.data?.answers ? testStep.data.answers : prev )
-      setCoverLetter(prev => prev !== testStep.data?.coverLetter ? testStep.data.coverLetter : prev)
-    }
-  }, [testStep.data?.answers, testStep.data?.coverLetter]);
+  // useEffect(() => {
+  //   if (testStep.data) {
+  //     setAnswers(prev => prev !== testStep.data?.answers ? testStep!.data!.answers : prev )
+  //     setCoverLetter(prev => prev !== testStep.data?.coverLetter ? testStep!.data!.coverLetter : prev)
+  //   }
+  // }, [testStep.data?.answers, testStep.data?.coverLetter]);
 
   // Auto-save answers and cover letter to store
   // useEffect(() => {
   //   updateTestData({ answers, coverLetter });
   // }, [answers, coverLetter, updateTestData]);
-  useEffect(() => {
-    if (
-      testStep.data?.answers !== answers ||
-      testStep.data?.coverLetter !== coverLetter
-    ) {
-      updateTestData({ answers, coverLetter });
-    }
-  }, [answers, coverLetter]);
+  // useEffect(() => {
+  //   if (
+  //     testStep.data?.answers !== answers ||
+  //     testStep.data?.coverLetter !== coverLetter
+  //   ) {
+  //     updateTestData({ answers, coverLetter });
+  //   }
+  // }, [answers, coverLetter]);
 
   const handleAnswerChange = (questionId: string, value: Answer['value']) => {
-    setAnswers((prev) => ({
-      ...prev,
-      [questionId]: value,
-    }));
     
+    // setAnswers((prev) => ({
+    //   ...prev,
+    //   [questionId]: value,
+    // }));
+    updateTestData({
+      answers: {
+        ...answers,
+        [questionId]: value,
+      },
+      coverLetter,
+    });
+
     // Clear error for this question
     if (errors[questionId]) {
       setErrors((prev) => {
@@ -82,7 +94,11 @@ export const TestStep = ({ onComplete, onBack }: TestStepProps) => {
   };
 
   const handleCoverLetterChange = (value: string) => {
-    setCoverLetter(value);
+    // setCoverLetter(value);
+    updateTestData({
+      answers,
+      coverLetter: value,
+    });
     
     // Clear error
     if (errors.coverLetter) {
@@ -163,10 +179,10 @@ export const TestStep = ({ onComplete, onBack }: TestStepProps) => {
         // console.log(parseInt(`${resume_id[1]}${resume_id[2]}`))
         try {
           // ECONNABORTED
-          await createTestApplication(resumeId, coverLetter, vacancy.test_id, parseInt(vacancyId))
+          await createTestApplication(parseInt(vacancyId!), coverLetter, vacancy.test_id, resumeId)
           completeStep('test');
           onComplete();
-        } catch (error) {
+        } catch (error: any) {
           if (error.code == 'ECONNABORTED') {
             completeStep('test');
             onComplete();

@@ -53,7 +53,10 @@ export const RichTextEditor = ({
     const handleInput = (event: React.FormEvent<HTMLDivElement>) => {
       const newValue = event.currentTarget.innerHTML;
       lastExternalValueRef.current = newValue;
-      onChange(newValue);
+
+      // изменить
+      if (newValue.length > 1000) alert("Вы превысили допустимое количество символов при заполнении описания вакансии")
+      else onChange(newValue);
     };
   
     const handleBlur = () => {

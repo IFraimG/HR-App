@@ -116,19 +116,26 @@ export const transformResumeForUpdate = (resumeData: Partial<Resume>): any => {
   
     // Всегда отправляем массив опыта работы, даже если он пустой
     payload.work_experience = validExperiences.map((exp) => {
+      // organization?: string;
+      // position?: exp.position.trim()
+      // city?: string;
+      // start_date?: string;
+      // is_current?: boolean;
+      // end_date?: string;
+      // description?: string;
       const experienceItem: any = {
-        'Название организации': exp.companyName.trim(),
-        'Должность': exp.position.trim(),
-        'Город': exp.city.trim(),
-        'Дата начала': exp.startDate.trim(),
-        'Еще работаю': exp.isCurrentJob || false,
-        'Описание обязанностей и достижений': exp.description.trim(),
+        'organization': exp.companyName.trim(),
+        'position': exp.position.trim(),
+        'city': exp.city.trim(),
+        'start_date': exp.startDate.trim(),
+        'is_current': exp.isCurrentJob || false,
+        'description': exp.description.trim(),
       };
   
       // Дата окончания только если не текущая работа и дата заполнена
       // Если текущая работа, поле не включаем вообще (будет None на бэкенде)
       if (!exp.isCurrentJob && exp.endDate?.trim()) {
-        experienceItem['Дата окончания'] = exp.endDate.trim();
+        experienceItem['end_date'] = exp.endDate.trim();
       }
   
       return experienceItem;

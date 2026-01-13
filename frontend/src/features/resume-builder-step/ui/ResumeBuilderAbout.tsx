@@ -20,8 +20,10 @@ export const ResumeBuilderAbout = ({ formData, handleInputChange }: ResumeBuilde
             <Textarea
                 value={formData.about || ''}
                 onChange={(e) => handleInputChange('about', e.target.value)}
-                placeholder="Расскажите о себе..."
+                placeholder="Расскажите о себе... (до 500 символов)"
                 rows={6}
+                maxLength={500}
+                className="resize-none"
             />
             <Select
                 label="Гражданство"

@@ -44,7 +44,8 @@ export const TestsSectionVacancy = () => {
   }
 
   const handleAddQuestion = () => {
-    setFormData(handleQuestionAddStore(formData, questionTypeToAdd))
+    if (formData.selection.questions.length >= 3) alert("Вы добавили максимальное количество тестов")
+    else setFormData(handleQuestionAddStore(formData, questionTypeToAdd))
   }
 
   const handleQuestionFieldChange = (questionId: string, patch: Partial<VacancyTestQuestion>) => {

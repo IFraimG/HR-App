@@ -39,16 +39,15 @@ export const transformResume = (backendResume: BackendResumeResponse): Resume =>
   
     // Преобразование опыта работы
     // Бэкенд возвращает данные с английскими именами полей (organization, position, city, start_date, is_current, end_date, description)
-    // или с русскими алиасами (Название организации, Должность, и т.д.)
     const experiences: WorkExperience[] = (backendResume.work_experience || []).map((exp, index) => {
-      // Поддерживаем оба формата: английские имена и русские алиасы
-      const companyName = exp.organization || exp['Название организации'] || '';
-      const position = exp.position || exp['Должность'] || '';
-      const city = exp.city || exp['Город'] || '';
-      const startDate = exp.start_date || exp['Дата начала'] || '';
-      const endDate = exp.end_date || exp['Дата окончания'] || '';
-      const isCurrentJob = exp.is_current !== undefined ? exp.is_current : (exp['Еще работаю'] || false);
-      const description = exp.description || exp['Описание обязанностей и достижений'] || '';
+      // Поддерживаем оба формата: английские имена
+      const companyName = exp.organization || exp['organization'] || '';
+      const position = exp.position || exp['position'] || '';
+      const city = exp.city || exp['city'] || '';
+      const startDate = exp.start_date || exp['start_date'] || '';
+      const endDate = exp.end_date || exp['end_date'] || '';
+      const isCurrentJob = exp.is_current !== undefined ? exp.is_current : (exp['is_current'] || false);
+      const description = exp.description || exp['description'] || '';
   
       return {
         id: `exp-${backendResume.id}-${index}`,

@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect, ChangeEvent } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { Chip } from '@shared/ui/Chip';
 import { cn } from '@shared/lib';
 
@@ -45,11 +45,15 @@ export const SkillsSelector = ({
   );
 
   const handleToggleSkill = (skill: string) => {
-    if (selectedSkills.includes(skill)) {
-      onChange(selectedSkills.filter((s) => s !== skill));
-    } else {
-      onChange([...selectedSkills, skill]);
-    }
+    // if (selectedSkills.includes(skill)) {
+    //   onChange(selectedSkills.filter((s) => s !== skill));
+    // } else {
+    //   onChange([...selectedSkills, skill]);
+    // }
+    const lenghtOfSymbols = selectedSkills.reduce(((acc, current) => acc + current.length), 0)
+    if (lenghtOfSymbols + skill.length > 150) alert("Вы превысили количество символов при добавлении навыков")
+    else onChange([...selectedSkills, skill]);
+
   };
 
   const handleRemoveSkill = (skill: string) => {
@@ -98,7 +102,7 @@ export const SkillsSelector = ({
           )}
         >
           <span className="text-gray-400">
-            {selectedSkills.length === 0 ? 'Выберите навыки...' : 'Добавить навыки'}
+            {/* {selectedSkills.length === 0 ? 'Выберите навыки...' : 'Добавить навыки'} */}
           </span>
         </button>
 
@@ -124,8 +128,10 @@ export const SkillsSelector = ({
                 <div 
                 className="w-full text-left px-3 py-2 text-sm text-gray-700 hover:bg-gray-100 transition-colors cursor-pointer"
                 onClick={(e) => {
-                  e.stopPropagation()
-                  pushNewSkill(searchQuery)
+                  if (searchQuery.length > 0) {
+                    e.stopPropagation()
+                    pushNewSkill(searchQuery)
+                  }
                 }}>
                   Добавить навык: <span className="text-blue-500">{searchQuery}</span>
                 </div>

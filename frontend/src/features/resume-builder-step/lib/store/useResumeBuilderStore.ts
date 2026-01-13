@@ -12,18 +12,18 @@ interface ResumeBuilderState {
 
 interface ResumeBuilderAction {
     initContactDataToFormData: (contactData: ContactData | null) => void
-    handleAddExperience: (prevFormData: ResumeData, newExperiences: any[]) => void
-    handleEducationChange: (prevFormData: ResumeData, newEducation: any) => void
-    loadFormData: (prevFormData: ResumeData, newFormData: ResumeData) => void
-    handleInputChange: (prevFormData: ResumeData, field: keyof ResumeData, value: any) => void
-    handleLanguage: (prevFormData: ResumeData, newLanguages: ResumeLanguage[]) => void
+    handleAddExperience: (newExperiences: any[]) => void
+    handleEducationChange: (newEducation: any) => void
+    loadFormData: (newFormData: ResumeData) => void
+    handleInputChange: (field: keyof ResumeData, value: any) => void
+    handleLanguage: (newLanguages: ResumeLanguage[]) => void
     updateErrorsInHandleInputChange: (prevErrors: Record<string, string>, field: keyof ResumeData) => void
     validateForm: (formData: ResumeData) => boolean
 }
 
 export type ResumeBuilderStore = ResumeBuilderState & ResumeBuilderAction
 
-export const useResumeBuilderStore = create<ResumeBuilderStore>()(immer((set, get) => ({ 
+export const useResumeBuilderStore = create<ResumeBuilderStore>()(immer((set) => ({ 
     errors: {},
     formData: {
         positionTitle: '',
@@ -50,7 +50,7 @@ export const useResumeBuilderStore = create<ResumeBuilderStore>()(immer((set, ge
         experiences: [],
     },
 
-    loadFormData: (prevFormData: ResumeData, newFormData: ResumeData) => {
+    loadFormData: (newFormData: ResumeData) => {
         set((state) => ({ formData: { ...state.formData, ...newFormData } }))
     },
 
@@ -58,20 +58,20 @@ export const useResumeBuilderStore = create<ResumeBuilderStore>()(immer((set, ge
         set((state) => ({ formData: { ...state.formData, phone: contactData?.phone, email: contactData?.email } }))
     },
 
-    handleAddExperience: (prevFormData: ResumeData, newExperiences: WorkExperience[]) => {
+    handleAddExperience: (newExperiences: WorkExperience[]) => {
         set((state) => ({ formData: { ...state.formData, experiences: newExperiences }}))
     },
 
-    handleEducationChange: (prevFormData: ResumeData, newEducation: any) => {
-        set({ formData: { ...prevFormData, education: newEducation }})
+    handleEducationChange: (newEducation: any) => {
+        set((state) => ({ formData: { ...state.formData, education: newEducation }}))
     },
 
-    handleInputChange: (prevFormData: ResumeData, field: keyof ResumeData, value: any) => {
-        set({ formData: { ...prevFormData, [field]: value } })
+    handleInputChange: (field: keyof ResumeData, value: any) => {
+        set((state) => ({ formData: { ...state.formData, [field]: value } }))
     },
 
-    handleLanguage: (prevFormData: ResumeData, newLanguages: ResumeLanguage[]) => {
-        set({ formData: { ...prevFormData, languages: newLanguages }})
+    handleLanguage: (newLanguages: ResumeLanguage[]) => {
+        set((state) => ({ formData: { ...state.formData, languages: newLanguages }}))
     },
 
     updateErrorsInHandleInputChange: (prevErrors: Record<string, string>, field: keyof ResumeData) => {
@@ -83,9 +83,10 @@ export const useResumeBuilderStore = create<ResumeBuilderStore>()(immer((set, ge
     validateForm: (formData: ResumeData): boolean => {
         const newErrors: Record<string, string> = {};
     
-        if (!formData.positionTitle?.trim()) {
-          newErrors.positionTitle = 'Наименование позиции обязательно';
-        }
+        // NOT USED
+        // if (!formData.positionTitle?.trim()) {
+        //   newErrors.positionTitle = 'Наименование позиции обязательно';
+        // }
     
         if (!formData.email?.trim()) {
           newErrors.email = 'Email обязателен';
@@ -98,7 +99,13 @@ export const useResumeBuilderStore = create<ResumeBuilderStore>()(immer((set, ge
         if (!formData.experiences || formData.experiences.length === 0) {
           newErrors.experiences = 'Добавьте хотя бы одно место работы';
         }
+
+        const sumDescriptionOfExperience = formData.experiences?.reduce((acc, item) => (acc + item.description.length), 0)
+        if (sumDescriptionOfExperience != null && sumDescriptionOfExperience > 1300) {
+            newErrors.experiences = 'Вы превысили допустимое количество символов при заполнении описаний мест работы';
+        }
     
+        console.log(newErrors)
         set({ errors: newErrors })
         return Object.keys(newErrors).length === 0;
     },

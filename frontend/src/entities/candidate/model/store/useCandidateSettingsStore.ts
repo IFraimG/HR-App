@@ -8,9 +8,9 @@ interface CandidateSettingsState {
 
 interface CandidateSettingsActions {
     initializeProfileForm: (profileForm: any) => void
-    handleProfileFieldChange: (prevProfileData: any, field: string, value: string) => void
-    updateWhatsappProfileField: (prevProfileData: any) => void
-    updateGithubProfileField: (prevProfileData: any) => void
+    handleProfileFieldChange: (field: string, value: string) => void
+    updateWhatsappProfileField: () => void
+    updateGithubProfileField: () => void
     updateErrors: (newErrors: Record<string, string>) => void
     updateErrorsInHandleSaveProfile: () => void
     updateErrorsInHandleProfileFieldChange: (prevError: Record<string, string>, field: string) => void
@@ -47,8 +47,8 @@ export const useCandidateSettingsStore = create<CandidateSettingsStore>()(immer(
         } })
     },
 
-    handleProfileFieldChange: (prevProfileData: any, field: string, value: string) => {
-        const updated = { ...prevProfileData, [field]: value };
+    handleProfileFieldChange: (field: string, value: string) => {
+        const updated = { ...(get().profileForm), [field]: value };
     
           // When country changes, reset city
           if (field === 'country') {
@@ -58,12 +58,12 @@ export const useCandidateSettingsStore = create<CandidateSettingsStore>()(immer(
         set({ profileForm: updated })
     },
 
-    updateWhatsappProfileField: (prevProfileData: any) => {
-        set({ profileForm: { ...prevProfileData, whatsapp: '' } })
+    updateWhatsappProfileField: () => {
+        set((state) => ({ profileForm: { ...state.profileForm, whatsapp: '' } }))
     },
 
-    updateGithubProfileField: (prevProfileData: any) => {
-        set({ profileForm: { ...prevProfileData, github: '' } })
+    updateGithubProfileField: () => {
+        set((state) => ({ profileForm: { ...state.profileForm, github: '' } }))
     },
 
     updateErrors: (newErrors: Record<string, string>) => {
