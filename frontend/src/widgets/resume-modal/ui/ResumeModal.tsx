@@ -2,6 +2,9 @@ import { useResume } from "@entities/resume";
 import { useVacancyLanguages } from "@entities/vacancy";
 import { formatDate, formatEducationLevel, formatEmploymentType, formatLanguageProficiency, formatSalary } from "@shared/lib";
 import { Modal } from "@shared/ui/Modal";
+import { VacancyForSupportModal } from "./VacancyForSupportModal";
+import { useState } from "react";
+import { DataFromLogsForSupport } from "@shared/api";
 
 
 interface ResumeModalProps {
@@ -9,19 +12,32 @@ interface ResumeModalProps {
     onClose: () => void;
     resumeId: string | null;
     candidateName: string;
+    supportData: DataFromLogsForSupport | null
 }
   
-export const ResumeModal = ({ isOpen, onClose, resumeId, candidateName }: ResumeModalProps) => {
+export const ResumeModal = ({ isOpen, onClose, resumeId, candidateName, supportData }: ResumeModalProps) => {
     const { data: resume, isLoading, error } = useResume(resumeId || '');
     const { data: languages } = useVacancyLanguages();
-  
+
+    const [vacancyForSupportModal, setVacancyForSupportModal] = useState<boolean>(false);
+
     const getLanguageName = (languageId: string) => {
       const language = languages?.find((lang) => lang.id === languageId);
       return language?.label || languageId;
     };
   
+    const openVacancyForSupportModal = () => {
+      setVacancyForSupportModal(true)
+    }
+
     return (
-      <Modal isOpen={isOpen} onClose={onClose} title={`Резюме: ${candidateName}`}>
+      <Modal 
+        isOpen={isOpen} 
+        onClose={onClose} 
+        title={`Резюме: ${candidateName}`}
+        actionButtonText="Данные для поддержки"
+        actionButtonHandle={openVacancyForSupportModal}
+      >
         <div className="px-6 py-4">
           {isLoading && (
             <div className="text-center py-8 text-gray-500">Загрузка резюме...</div>
@@ -34,6 +50,12 @@ export const ResumeModal = ({ isOpen, onClose, resumeId, candidateName }: Resume
           )}
           
           {!isLoading && !error && resume && (
+            <>
+            <VacancyForSupportModal
+              isOpen={vacancyForSupportModal} 
+              onClose={() => setVacancyForSupportModal(false)} 
+              supportData={supportData}
+            />
             <div className="space-y-6">
               {/* Personal Information */}
               <div className="space-y-3">
@@ -170,6 +192,7 @@ export const ResumeModal = ({ isOpen, onClose, resumeId, candidateName }: Resume
                 </div>
               )}
             </div>
+            </>
           )}
         </div>
       </Modal>

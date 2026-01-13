@@ -1,3 +1,4 @@
+import { DataFromLogsForSupport } from "@shared/api";
 
 
 export interface RankedCandidate {
@@ -16,4 +17,5 @@ export interface RankedCandidate {
     resumeId?: number;
     status: string;
     archived: boolean;
+    supportData: DataFromLogsForSupport 
 }

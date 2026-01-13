@@ -1,3 +1,4 @@
+import { LogsForSupport } from "./LogsForSupport";
 
 // Backend application response structure for ranked candidates
 export interface BackendApplicationResponse {
@@ -30,6 +31,7 @@ export interface BackendApplicationResponse {
       id: number;
       position?: string | null;
       date_of_birth?: string | null;
-    };
+    }
+    json_logs: LogsForSupport
   }
   

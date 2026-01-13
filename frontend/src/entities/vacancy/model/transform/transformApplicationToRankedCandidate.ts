@@ -168,26 +168,22 @@ export const transformApplicationToRankedCandidate = (app: any): RankedCandidate
         total: Math.round(earned * 1.2),
       };
     }
-  }
-
-  /* =======================
-     Result
-     ======================= */
-  return {
-    id: String(app.id),
-    fullName,
-    age,
-    level,
-    experienceYears,
-    experienceMonths,
-    overallScore,
-    matchScore,
-    testScore,
-    coverLetter: app.cover_letter ?? null,
-    reason: app.reason ?? null,
-    isFavorite: false,
-    resumeId: app.resume_id,
-    status: app.status || "applied",
-    archived: Boolean(app.archived),
+    return {
+      id: String(app.id), // Use application ID for operations
+      fullName,
+      age,
+      level,
+      experienceYears,
+      experienceMonths,
+      overallScore,
+      matchScore,
+      testScore,
+      coverLetter: app.cover_letter || null,
+      reason: app.reason || null,
+      isFavorite: false, // Default to false, can be managed separately
+      resumeId: app.resume_id,
+      status: app.status || 'applied',
+      archived: app.archived || false,
+      supportData: app.json_logs.request_data
+    };
   };
-};
