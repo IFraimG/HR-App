@@ -73,7 +73,7 @@ export const RichTextEditor = ({
       <div className="w-full">
         <div className="mb-2 flex items-center justify-between">
           <label className="text-sm font-medium text-gray-700">{label}</label>
-          <div className="inline-flex gap-2 text-sm text-gray-500">
+          {/* <div className="inline-flex gap-2 text-sm text-gray-500">
             <button
               type="button"
               aria-label="Сделать текст жирным"
@@ -110,7 +110,7 @@ export const RichTextEditor = ({
             >
               1.
             </button>
-          </div>
+          </div> */}
         </div>
         <div
           ref={editorRef}
