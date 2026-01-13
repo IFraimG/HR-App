@@ -9,9 +9,11 @@ export interface ModalProps {
   title?: string;
   children: ReactNode;
   className?: string;
+  actionButtonText?: string
+  actionButtonHandle?: () => void
 }
 
-export const Modal = ({ isOpen, onClose, title, children, className }: ModalProps) => {
+export const Modal = ({ isOpen, onClose, title, children, className, actionButtonText, actionButtonHandle }: ModalProps) => {
   useEffect(() => {
     if (isOpen) {
       document.body.style.overflow = 'hidden';
@@ -64,6 +66,14 @@ export const Modal = ({ isOpen, onClose, title, children, className }: ModalProp
             <h2 id="modal-title" className="text-lg font-semibold text-gray-900">
               {title}
             </h2>
+            { (actionButtonText != null) ?
+              <Button 
+                className='rounded-full'
+                onClick={actionButtonHandle}
+              >
+                { actionButtonText }
+              </Button> : '' 
+            }
             <Button
               variant="ghost"
               size="sm"
