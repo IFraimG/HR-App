@@ -13,6 +13,15 @@ export default {
         'color-4': '#f1b74b',
         'color-5': '#e76a6a',
       },
+      keyframes: {
+        'fade-in': {
+          '0%': { opacity: 0, transform: 'translateY(8px)' },
+          '100%': { opacity: 1, transform: 'translateY(0)' },
+        },
+      },
+      animation: {
+        'fade-in': 'fade-in 200ms ease-out forwards',
+      },
     },
   },
   plugins: [],

@@ -4,7 +4,7 @@ import { formatDate, formatEducationLevel, formatEmploymentType, formatLanguageP
 import { Modal } from "@shared/ui/Modal";
 import { VacancyForSupportModal } from "./VacancyForSupportModal";
 import { useState } from "react";
-import { DataFromLogsForSupport } from "@shared/api";
+import { LogsForSupport } from "@shared/api";
 
 
 interface ResumeModalProps {
@@ -12,7 +12,7 @@ interface ResumeModalProps {
     onClose: () => void;
     resumeId: string | null;
     candidateName: string;
-    supportData: DataFromLogsForSupport | null
+    supportData: LogsForSupport | null
 }
   
 export const ResumeModal = ({ isOpen, onClose, resumeId, candidateName, supportData }: ResumeModalProps) => {
