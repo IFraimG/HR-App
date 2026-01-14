@@ -4,14 +4,15 @@ import { apiClient } from "@shared/config/api";
 
 // Submit test answers
 export const submitTest = async (
-    testId: number,
+    applicationId: number,
     payload: TestSubmissionPayload
   ): Promise<TestAttempt> => {
     console.log("payload:", payload)
     const { data } = await apiClient.post<TestAttempt>(
-      `/tests/${testId}/submit`,
+      // `/tests/${testId}/submit`,
+      `/applications/${applicationId}/submit-test`,
       {
-        test_id: testId,
+        test_id: payload.testId,
         answers: payload.answers.map((answer) => {
           console.log(answer)
           return ({
