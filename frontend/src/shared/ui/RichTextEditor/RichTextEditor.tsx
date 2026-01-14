@@ -41,14 +41,15 @@ export const RichTextEditor = ({
       }
     }, [value, isFocused]);
   
-    const handleCommand = (command: string) => {
-      document.execCommand(command);
-      if (editorRef.current) {
-        const newValue = editorRef.current.innerHTML;
-        lastExternalValueRef.current = newValue;
-        onChange(newValue);
-      }
-    };
+    // NOT USED
+    // const handleCommand = (command: string) => {
+    //   document.execCommand(command);
+    //   if (editorRef.current) {
+    //     const newValue = editorRef.current.innerHTML;
+    //     lastExternalValueRef.current = newValue;
+    //     onChange(newValue);
+    //   }
+    // };
   
     const handleInput = (event: React.FormEvent<HTMLDivElement>) => {
       const newValue = event.currentTarget.innerHTML;
