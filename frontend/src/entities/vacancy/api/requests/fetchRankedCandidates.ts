@@ -11,7 +11,6 @@ export const fetchRankedCandidates = async (vacancyId: string): Promise<RankedCa
       const response = await apiClient.get<BackendApplicationResponse[]>(
         `/applications/vacancy/${vacancyId}`
       );
-      console.log(response)
       if (!response || !response.data) {
         return [];
       }

@@ -1,8 +1,8 @@
-import { DataFromLogsForSupport } from "@shared/api";
+import { LogsForSupport } from "@shared/api";
 
 export interface ResumeModalInterface {
     isOpen: boolean;
     resumeId: string | null;
     candidateName: string;
-    supportData: DataFromLogsForSupport | null
+    supportData: LogsForSupport | null
 }
