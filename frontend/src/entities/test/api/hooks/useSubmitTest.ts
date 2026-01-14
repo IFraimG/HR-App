@@ -6,7 +6,7 @@ export const useSubmitTest = () => {
     const queryClient = useQueryClient();
   
     return useMutation<TestAttempt, Error, TestSubmissionPayload>({
-      mutationFn: (payload) => submitTest(payload.testId, payload),
+      mutationFn: (payload) => submitTest(payload.applicationId, payload),
       onSuccess: (_, variables) => {
         // Invalidate test queries for this vacancy
         queryClient.invalidateQueries({ queryKey: testKeys.byVacancy(variables.vacancyId) });

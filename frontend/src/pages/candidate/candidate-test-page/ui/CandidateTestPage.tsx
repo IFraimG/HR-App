@@ -136,7 +136,7 @@ export const CandidateTestPage = () => {
 
     try {
       // First, create the application
-      await createApplication(
+      const applicationData = await createApplication(
         Number(vacancyId),
         coverLetter,
         vacancy.test_id
@@ -144,6 +144,7 @@ export const CandidateTestPage = () => {
 
       // Then, submit the test
       await submitMutation.mutateAsync({
+        applicationId: applicationData.id,
         testId: vacancy.test_id,
         vacancyId,
         answers: answerPayload as any,

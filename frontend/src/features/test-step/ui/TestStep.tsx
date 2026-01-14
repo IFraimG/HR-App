@@ -168,24 +168,23 @@ export const TestStep = ({ onComplete, onBack }: TestStepProps) => {
     });
   
     try {
-      const data = await submitTest(vacancy.test_id, {
-        testId: vacancy.test_id,
-        vacancyId: vacancyId || '',
-        answers: formattedAnswers,
-      });
+      const applicationData = await createTestApplication(parseInt(vacancyId!), coverLetter, vacancy.test_id, resumeId)
   
-      if (data != null) {
-        // const resume_id = JSON.stringify(localStorage.getItem("resume_id"))
-        // console.log(parseInt(`${resume_id[1]}${resume_id[2]}`))
+      if (applicationData != null) {
         try {
           // ECONNABORTED
-          await createTestApplication(parseInt(vacancyId!), coverLetter, vacancy.test_id, resumeId)
+          await submitTest(applicationData.id, {
+            testId: vacancy.test_id,
+            applicationId: applicationData.id,
+            vacancyId: vacancyId || '',
+            answers: formattedAnswers,
+          })
           completeStep('test');
           onComplete();
         } catch (error: any) {
           if (error.code == 'ECONNABORTED') {
             completeStep('test');
-            onComplete();
+            onComplete(); 
           } else {
             console.log(error)
           }

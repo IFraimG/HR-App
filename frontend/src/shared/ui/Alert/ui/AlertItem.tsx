@@ -22,8 +22,8 @@ export const AlertItem = ({ alert, onClose }: AlertItemProps) => {
     switch (alert.type) {
         case 'success':
             return <SuccessAlert title={alert.title} description={alert.description} />
-        case 'warning':
-            return <SuccessAlert title={alert.title} description={alert.description} />
+        // case 'warning':
+        //     return <SuccessAlert title={alert.title} description={alert.description} />
         default:
             return <SuccessAlert title={alert.title} description={alert.description} />
     }
