@@ -11,8 +11,8 @@ export const saveResume = async (resumeData: ResumeData): Promise<BackendResumeR
         employment_type: "Полная занятость",
         position: "",
         salary_info: {
-            from: 100000,
-            to: 1000000,
+            from: resumeData.salary?.from || 0,
+            to: resumeData.salary?.to || 0,
             currency: resumeData.salary?.currency,
             type: resumeData.salary?.mode
         },
