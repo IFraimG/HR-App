@@ -29,12 +29,12 @@ export const fetchRankedCandidates = async (vacancyId: string): Promise<RankedCa
           arrData.push({...item, json_logs: {
             ...item.json_logs, 
             request_data: { 
-              vacancy: {...item.json_logs.request_data.vacancy}, 
+              vacancy: {...item.json_logs.request_data?.vacancy}, 
               candidate: {
-                experience: item.json_logs.request_data.candidate.experience,
-                about_me: item.json_logs.request_data.candidate.about_me,
-                skills: item.json_logs.request_data.candidate.skills,
-                description_experience: item.json_logs.request_data.candidate.description_experience,
+                experience: item.json_logs.request_data?.candidate.experience,
+                about_me: item.json_logs.request_data?.candidate.about_me,
+                skills: item.json_logs.request_data?.candidate.skills,
+                description_experience: item.json_logs.request_data?.candidate.description_experience,
               },
               // ...item.json_logs.request_data,
               test: {
