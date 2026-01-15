@@ -14,6 +14,7 @@ export const transformQuestionToBackend = (question: VacancyTestQuestion) => {
         ...baseQuestion,
         type: 'text' as const,
         max_length: question.maxLength,
+        correct_answers: [question.expectation]
       };
     }
   
@@ -24,7 +25,7 @@ export const transformQuestionToBackend = (question: VacancyTestQuestion) => {
         correct_answers: question.correctAnswers,
       };
     }
-  
+
     // For single_choice, multiple_choice, boolean
     return {
       ...baseQuestion,
