@@ -15,7 +15,7 @@ import { ManagerVacanciesPage } from '@pages/manager/ManagerVacanciesPage';
 import { CreateVacancyPage } from '@pages/manager/create-vacancy';
 import { ManagerSettingsPage } from '@pages/manager/ManagerSettingsPage';
 // import { ManagerCandidateResumePage } from '@pages/manager/manager-candidate-resume/ManagerCandidateResumePage';
-import { GuestTestPage } from '@pages/guest/ui/GuestTestPage';
+import { GuestTestPage } from '@pages/guest-test/ui/GuestTestPage';
 import { CandidateLayout } from '@widgets/layouts/CandidateLayout';
 import { ManagerLayout } from '@widgets/layouts/ManagerLayout';
 import { AuthLayout } from '@widgets/layouts/AuthLayout';
