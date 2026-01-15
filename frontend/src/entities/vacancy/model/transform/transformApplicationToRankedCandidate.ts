@@ -4,7 +4,7 @@ import { RankedCandidate } from "@entities/vacancy";
 import { calculateTotalTestScore } from "@shared/lib";
 
 export const transformApplicationToRankedCandidate = (app: any): RankedCandidate => {
-  console.log(app)
+  console.log("app", app)
   const fullName =
     app.resume?.email ||
     app.resume?.phone ||

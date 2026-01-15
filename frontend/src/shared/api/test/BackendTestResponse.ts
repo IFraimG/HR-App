@@ -15,6 +15,7 @@ export interface BackendTestResponse {
       correct_answers?: string[];
       score: number;
       max_length?: number;
+      expectation?: string
     }>;
     time_limit_minutes?: number;
     is_active: boolean;
