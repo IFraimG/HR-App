@@ -114,11 +114,22 @@ export const TestsSectionVacancy = () => {
 
                 <Textarea
                   label="Формулировка вопроса"
+                  className="mb-4"
                   value={question.title}
                   onChange={(event) =>
                     handleQuestionFieldChange(question.id, { title: event.target.value })
                   }
                   error={errors[`selection.question.${question.id}.title`]}
+                />
+
+                <Textarea
+                  label="Ожидания от пользователя при заполнении ответа"
+                  value={question.expectation}
+                  maxLength={1000}
+                  onChange={(event) =>
+                    handleQuestionFieldChange(question.id, { expectation: event.target.value })
+                  }
+                  error={errors[`selection.question.${question.id}.expectation`]}
                 />
 
                 <div className="mt-4 grid gap-4 md:grid-cols-3">

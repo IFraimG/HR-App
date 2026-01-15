@@ -24,4 +24,5 @@ export interface VacancyTestQuestion {
     options?: string[];
     correctAnswers?: string[];
     maxLength?: number;
+    expectation?: string
 }

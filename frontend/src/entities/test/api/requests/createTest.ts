@@ -22,5 +22,6 @@ export const createTest = async (
   
     // API call
     const { data } = await apiClient.post<BackendTestResponse>('/tests', payload);
+    console.log(data)
     return data;
 }  
