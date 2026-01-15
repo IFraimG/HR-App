@@ -14,7 +14,7 @@ export const transformQuestionToBackend = (question: VacancyTestQuestion) => {
         ...baseQuestion,
         type: 'text' as const,
         max_length: question.maxLength,
-        correct_answers: [question.expectation]
+        correct_answers: question.expectation != null ? [question.expectation] : null
       };
     }
   

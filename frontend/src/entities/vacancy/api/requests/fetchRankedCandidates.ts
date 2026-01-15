@@ -22,10 +22,10 @@ export const fetchRankedCandidates = async (vacancyId: string): Promise<RankedCa
       // very very КОСТЫЛЬ!
       const arrData = []
       for (const item of response.data) {
-        console.log("item", item)
         if (item.test_id != null) {
           const testData = await fetchTestFull(item?.test_id)
           console.log("testData", testData)
+          console.log("item", item)
           arrData.push({...item, json_logs: {
             ...item.json_logs, 
             request_data: { 
@@ -41,14 +41,13 @@ export const fetchRankedCandidates = async (vacancyId: string): Promise<RankedCa
                 questions: [
                   ...testData.questions.map(questionItem => {
                     
-                    const answerUser = item.test_answers.find((itemAnswerUser: any) => questionItem.id == itemAnswerUser.question_id)
-                    console.log("auu", answerUser)
+                    const answerUser = item?.test_answers != null ? item?.test_answers.find((itemAnswerUser: any) => questionItem.id == itemAnswerUser.question_id).answer : ""
                     return { 
                       question: questionItem.title, 
                       expectation: questionItem?.expectation != null ? questionItem?.expectation : (
                         questionItem.correct_answers != null && questionItem.correct_answers.length > 0 ? questionItem.correct_answers[0] : ''
                       ),
-                      answer: answerUser.answer
+                      answer: answerUser
                     }
                   })
                 ]
@@ -57,9 +56,10 @@ export const fetchRankedCandidates = async (vacancyId: string): Promise<RankedCa
           } })
         }
       }
-
+      console.log("arrData", arrData)
       return arrData.map(transformApplicationToRankedCandidate);
     } catch (error: any) {
+      console.log(error)
       // If it's a 404 or empty result, return empty array instead of throwing
       if (error.response?.status === 404) {
         return [];
