@@ -30,6 +30,7 @@ export const ResumeModal = ({ isOpen, onClose, resumeId, candidateName, supportD
       setVacancyForSupportModal(true)
     }
 
+    console.log(supportData)
     return (
       <Modal 
         isOpen={isOpen} 
@@ -79,7 +80,26 @@ export const ResumeModal = ({ isOpen, onClose, resumeId, candidateName, supportD
                   </div>
                 </div>
               </div>
-  
+
+              {/* TestsResults */}
+              <div className="space-y-2">
+                <h3 className="text-lg font-semibold text-gray-900">Результаты тестирования</h3>
+                {supportData?.request_data.test.questions.map((item: {question: string, answer: string}, index: number) => {
+                    return (
+                      <div className="space-y-3" key={ index }>
+                        <p>
+                          <span className="text-sm font-semibold">Вопрос:</span> {item.question}
+                        </p>
+                        <p>
+                          <span className="text-sm font-semibold">Ответ:</span> {item.answer}
+                        </p>
+                        <hr />
+                      </div>
+                    )
+                  })
+                }
+              </div>
+
               {/* About */}
               {resume.about && (
                 <div className="space-y-2">
