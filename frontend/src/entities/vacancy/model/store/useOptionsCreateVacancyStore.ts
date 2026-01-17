@@ -100,13 +100,13 @@ export const useOptionsCreateVacancyStore: StateCreator<CreateVacancyStore, [], 
     },
     SECTION_CONFIG: [
         { key: 'mainInfo', title: 'Основная информация' },
-        {
-            key: 'contacts',
-            title: 'Контактные данные',
-            subtitle:
-            'Соискатель увидит данные менеджера только после того, как получит приглашение на следующий этап.',
-        },
-        { key: 'additional', title: 'Дополнительно' },
+        // {
+        //     key: 'contacts',
+        //     title: 'Контактные данные',
+        //     subtitle:
+        //     'Соискатель увидит данные менеджера только после того, как получит приглашение на следующий этап.',
+        // },
+        // { key: 'additional', title: 'Дополнительно' },
         { key: 'selection', title: 'Конструктор теста. Отбор участников' },
     ],
 })

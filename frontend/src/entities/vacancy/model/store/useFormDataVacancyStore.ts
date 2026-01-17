@@ -114,37 +114,43 @@ export const useFormDataVacancyStore: StateCreator<CreateVacancyStore, [], [], F
     },
     
     validateContacts: (formData: CreateVacancyPayload, prevErrors: SectionErrors) => {
-        const sectionErrors: SectionErrors = {};
-        const { managerName, email, phone } = formData.contacts;
-        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      // КОНТАКТЫ СКРЫТЫ НА НЕОПРЕДЕЛЕННОЕ ВРЕМЯ
+        return true
+
+        // const sectionErrors: SectionErrors = {};
+        // const { managerName, email, phone } = formData.contacts;
+        // const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     
-        if (!managerName || !managerName.trim()) {
-          sectionErrors['contacts.managerId'] = 'Введите имя менеджера';
-        }
+        // if (!managerName || !managerName.trim()) {
+        //   sectionErrors['contacts.managerId'] = 'Введите имя менеджера';
+        // }
     
-        if (!email.trim() || !emailRegex.test(email)) {
-          sectionErrors['contacts.email'] = 'Введите корректный email';
-        }
+        // if (!email.trim() || !emailRegex.test(email)) {
+        //   sectionErrors['contacts.email'] = 'Введите корректный email';
+        // }
     
-        if (!phone.trim()) {
-          sectionErrors['contacts.phone'] = 'Укажите телефон';
-        }
+        // if (!phone.trim()) {
+        //   sectionErrors['contacts.phone'] = 'Укажите телефон';
+        // }
     
-        get().updateErrors(prevErrors, 'contacts', sectionErrors)
-        return Object.keys(sectionErrors).length === 0;
+        // get().updateErrors(prevErrors, 'contacts', sectionErrors)
+        // return Object.keys(sectionErrors).length === 0;
     },
 
     validateAdditional: (formData: CreateVacancyPayload, prevErrors: SectionErrors) => {
-        const sectionErrors: SectionErrors = {};
+      // "ДОПОЛНИТЕЛЬНО" СКРЫТО НА НЕОПРЕДЕЛЕННОЕ ВРЕМЯ
+
+        return true
+        // const sectionErrors: SectionErrors = {};
     
-        formData.additional.languages.forEach((language) => {
-          if (!language.languageId) {
-            sectionErrors[`additional.languages.${language.id}`] = 'Выберите язык';
-          }
-        });
+        // formData.additional.languages.forEach((language) => {
+        //   if (!language.languageId) {
+        //     sectionErrors[`additional.languages.${language.id}`] = 'Выберите язык';
+        //   }
+        // });
     
-        get().updateErrors(prevErrors, 'additional', sectionErrors)
-        return Object.keys(sectionErrors).length === 0;
+        // get().updateErrors(prevErrors, 'additional', sectionErrors)
+        // return Object.keys(sectionErrors).length === 0;
     },
 
     validateSelection: (formData: CreateVacancyPayload, prevErrors: SectionErrors) => {
