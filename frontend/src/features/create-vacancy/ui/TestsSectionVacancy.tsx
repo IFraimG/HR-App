@@ -122,15 +122,17 @@ export const TestsSectionVacancy = () => {
                   error={errors[`selection.question.${question.id}.title`]}
                 />
 
-                <Textarea
-                  label="Ожидания от пользователя при заполнении ответа"
-                  value={question.expectation}
-                  maxLength={1000}
-                  onChange={(event) =>
-                    handleQuestionFieldChange(question.id, { expectation: event.target.value })
-                  }
-                  error={errors[`selection.question.${question.id}.expectation`]}
-                />
+                { question.type == 'text' ?
+                  <Textarea
+                    label="Ожидания от пользователя при заполнении ответа"
+                    value={question.expectation}
+                    maxLength={1000}
+                    onChange={(event) =>
+                      handleQuestionFieldChange(question.id, { expectation: event.target.value })
+                    }
+                    error={errors[`selection.question.${question.id}.expectation`]}
+                  />
+                : '' }
 
                 <div className="mt-4 grid gap-4 md:grid-cols-3">
                   <Input
@@ -145,7 +147,7 @@ export const TestsSectionVacancy = () => {
                     }
                     error={errors[`selection.question.${question.id}.score`]}
                   />
-                  {question.type === 'text' && (
+                  {/* {question.type === 'text' && (
                     <Input
                       type="number"
                       label="Максимум символов"
@@ -158,7 +160,7 @@ export const TestsSectionVacancy = () => {
                       }
                       error={errors[`selection.question.${question.id}.maxLength`]}
                     />
-                  )}
+                  )} */}
                 </div>
 
                 {(question.type === 'single_choice' ||

@@ -72,7 +72,7 @@ export const useFormDataVacancyStore: StateCreator<CreateVacancyStore, [], [], F
                 id: 'q2',
                 title: 'Опишите, как бы вы оптимизировали скорость загрузки страницы.',
                 type: 'text',
-                maxLength: 300,
+                // maxLength: 300,
                 score: 0,
             },
             ],
@@ -109,6 +109,7 @@ export const useFormDataVacancyStore: StateCreator<CreateVacancyStore, [], [], F
         if (!skills.length) {
           sectionErrors['mainInfo.skills'] = 'Добавьте ключевые навыки';
         }
+        
         get().updateErrors(prevErrors, 'mainInfo', sectionErrors)
         return Object.keys(sectionErrors).length === 0;
     },
@@ -169,9 +170,9 @@ export const useFormDataVacancyStore: StateCreator<CreateVacancyStore, [], [], F
             sectionErrors[`selection.question.${question.id}.score`] = 'Баллы не могут быть отрицательными';
           }
     
-          if (question.type === 'text' && !question.maxLength) {
-            sectionErrors[`selection.question.${question.id}.maxLength`] = 'Укажите ограничение символов';
-          }
+          // if (question.type === 'text' && !question.maxLength) {
+          //   sectionErrors[`selection.question.${question.id}.maxLength`] = 'Укажите ограничение символов';
+          // }
     
           if (question.type === 'single_choice' && (!question.options || question.options.filter((option) => option.trim()).length < 2)) {
             sectionErrors[`selection.question.${question.id}.options`] = 'Добавьте минимум два варианта ответа';
@@ -179,6 +180,11 @@ export const useFormDataVacancyStore: StateCreator<CreateVacancyStore, [], [], F
     
           if ((question.type === 'single_choice' || question.type === 'boolean') && (!question.correctAnswers || !question.correctAnswers.length)) {
             sectionErrors[`selection.question.${question.id}.correctAnswers`] = 'Выберите правильные ответы';
+          }
+
+          console.log(question)
+          if ((question.type === 'text' && (question.expectation == null || question.expectation.length == 0))) {
+            sectionErrors[`selection.question.${question.id}.expectation`] = 'Вы не указали ожиданий от пользовательского ответа';
           }
         })
     

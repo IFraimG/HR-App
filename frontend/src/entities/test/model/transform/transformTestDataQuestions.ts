@@ -41,7 +41,7 @@ export const transformTestDataQuestions = (testData?: Record<string, any>): Ques
           return {
             ...baseQuestion,
             type: 'text' as const,
-            max_length: q.max_length || q.maxLength,
+            max_length: q.max_length,
           };
         case 'number':
           return {
@@ -54,7 +54,7 @@ export const transformTestDataQuestions = (testData?: Record<string, any>): Ques
           return {
             ...baseQuestion,
             type: 'text' as const,
-            max_length: q.max_length || q.maxLength || 300,
+            max_length: q.max_length || 300,
           };
       }
     });
