@@ -5,6 +5,7 @@ import { CreateVacancyPayload,
   mapExperienceLevel 
 } from "@entities/vacancy";
 import { BackendVacancyCreate } from "@shared/api";
+import { symbolsConstraints } from "@shared/config/symbolsConstraints";
 
 // Преобразование данных из формата фронтенда в формат бэкенда
 export const transformCreatePayload = (payload: CreateVacancyPayload): BackendVacancyCreate => {
@@ -68,7 +69,7 @@ export const transformCreatePayload = (payload: CreateVacancyPayload): BackendVa
         score: q.score,
         options: q.options,
         correct_answers: q.correctAnswers,
-        max_length: q.maxLength,
+        max_length: symbolsConstraints.vacancyQuestionTitle,
       })),
     };
   

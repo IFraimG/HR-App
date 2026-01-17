@@ -10,6 +10,7 @@ import {
     BOOLEAN_CHOICES, } from '@entities/vacancy';
 import { CreateVacancyStore } from './useCreateVacancyStore';
 import { generateLocalId } from '@shared/lib';
+import { symbolsConstraints } from '@shared/config/symbolsConstraints';
 
 
 type CreateVacancyState = {
@@ -77,7 +78,7 @@ export const useOptionsCreateVacancyStore: StateCreator<CreateVacancyStore, [], 
         if (type === 'text') {
             return {
                 ...vacancyTestQuestion,
-                maxLength: 300,
+                maxLength: symbolsConstraints.vacancyQuestionTitle,
             };
         }
 

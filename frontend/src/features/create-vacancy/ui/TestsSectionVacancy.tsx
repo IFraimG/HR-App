@@ -112,28 +112,33 @@ export const TestsSectionVacancy = () => {
                     </Button>
                   </div>
                 </div>
-
-                <Textarea
-                  label="Формулировка вопроса"
-                  className="mb-4"
-                  value={question.title}
-                  maxLength={symbolsConstraints.vacancyQuestionTitle}
-                  onChange={(event) =>
-                    handleQuestionFieldChange(question.id, { title: event.target.value })
-                  }
-                  error={errors[`selection.question.${question.id}.title`]}
-                />
+                
+                <div className="mb-4">
+                  <Textarea
+                    label="Формулировка вопроса"
+                    value={question.title}
+                    maxLength={symbolsConstraints.vacancyQuestionTitle}
+                    onChange={(event) =>
+                      handleQuestionFieldChange(question.id, { title: event.target.value })
+                    }
+                    error={errors[`selection.question.${question.id}.title`]}
+                  />
+                  <p className="mt-2 text-xs text-gray-500 text-right">{question.title.length} / {symbolsConstraints.vacancyQuestionTitle} символов</p>
+                </div>
 
                 { question.type == 'text' ?
-                  <Textarea
-                    label="Ожидания от кандидата"
-                    value={question.expectation}
-                    maxLength={symbolsConstraints.vacancyExpectation}
-                    onChange={(event) =>
-                      handleQuestionFieldChange(question.id, { expectation: event.target.value })
-                    }
-                    error={errors[`selection.question.${question.id}.expectation`]}
-                  />
+                  <div>
+                    <Textarea
+                      label="Ожидания от кандидата"
+                      value={question.expectation}
+                      maxLength={symbolsConstraints.vacancyExpectation}
+                      onChange={(event) =>
+                        handleQuestionFieldChange(question.id, { expectation: event.target.value })
+                      }
+                      error={errors[`selection.question.${question.id}.expectation`]}
+                    />
+                    <p className="mt-2 text-xs text-gray-500 text-right">{question?.expectation == null ? 0 : question?.expectation?.length} / {symbolsConstraints.vacancyExpectation} символов</p>
+                  </div>
                 : '' }
 
                 <div className="mt-4 grid gap-4 md:grid-cols-3">

@@ -1,6 +1,7 @@
 import { COVER_LETTER_OPTIONS, createLanguageEntry, CreateVacancyPayload, SectionErrors, SectionKey } from "@entities/vacancy"
 import { CreateVacancyStore } from "./useCreateVacancyStore"
 import { StateCreator } from "zustand"
+import { symbolsConstraints } from "@shared/config/symbolsConstraints"
 
 type FormDataVacancyState = {
     errors: SectionErrors
@@ -72,7 +73,7 @@ export const useFormDataVacancyStore: StateCreator<CreateVacancyStore, [], [], F
                 id: 'q2',
                 title: 'Опишите, как бы вы оптимизировали скорость загрузки страницы.',
                 type: 'text',
-                // maxLength: 300,
+                maxLength: symbolsConstraints.vacancyQuestionTitle,
                 score: 0,
             },
             ],

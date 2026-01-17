@@ -8,5 +8,9 @@ export const symbolsConstraints = {
     candidateAnswer: 200,
     candidateAboutMe: 500,
     candidateSkills: 250,
-    candidateExperience: 650
+    candidateExperience: 650,
+
+    // ?
+    vacancyAnswer: 200,
+    candidateLetter: 300
 }

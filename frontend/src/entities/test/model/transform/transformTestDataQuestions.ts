@@ -1,3 +1,4 @@
+import { symbolsConstraints } from "@shared/config/symbolsConstraints";
 import { Question } from "@shared/lib";
 
 // Transform questions from vacancy test_data to frontend Question format
@@ -41,7 +42,7 @@ export const transformTestDataQuestions = (testData?: Record<string, any>): Ques
           return {
             ...baseQuestion,
             type: 'text' as const,
-            max_length: q.max_length,
+            max_length: symbolsConstraints.vacancyQuestionTitle,
           };
         case 'number':
           return {
@@ -54,7 +55,7 @@ export const transformTestDataQuestions = (testData?: Record<string, any>): Ques
           return {
             ...baseQuestion,
             type: 'text' as const,
-            max_length: q.max_length || 300,
+            max_length: symbolsConstraints.vacancyQuestionTitle,
           };
       }
     });

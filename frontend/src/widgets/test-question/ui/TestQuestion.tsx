@@ -36,15 +36,8 @@ export const TestQuestion = ({ question, value, onChange, error }: TestQuestionP
   };
 
   const handleTextChange = (text: string) => {
-    if (question.type === 'text' && question.max_length) {
-      if (text.length <= question.max_length) {
-        onChange(text);
-        setTextLength(text.length);
-      }
-    } else {
-      onChange(text);
-      setTextLength(text.length);
-    }
+    onChange(text);
+    setTextLength(text.length);
   };
 
   const handleNumberChange = (numValue: string) => {
@@ -78,8 +71,8 @@ export const TestQuestion = ({ question, value, onChange, error }: TestQuestionP
                     name={`question-${question.id}`}
                     value={option}
                     checked={isSelected}
-                    placeholder='(До 200 символов)'
-                    maxLength={200}
+                    placeholder={`(До ${symbolsConstraints.vacancyAnswer} символов)`}
+                    maxLength={symbolsConstraints.vacancyAnswer}
                     onChange={() => handleSingleChoiceChange(option)}
                     className="mr-3 h-4 w-4 text-blue-600 focus:ring-blue-500"
                   />
@@ -164,11 +157,9 @@ export const TestQuestion = ({ question, value, onChange, error }: TestQuestionP
               maxLength={symbolsConstraints.candidateAnswer}
               placeholder="Введите ваш ответ..."
             />
-            {question.max_length && (
-              <p className="text-xs text-gray-500 text-right">
-                {textLength} / {question.max_length} символов
-              </p>
-            )}
+            <p className="text-xs text-gray-500 text-right">
+              {textLength} / {symbolsConstraints.candidateAnswer} символов
+            </p>
           </div>
         );
 

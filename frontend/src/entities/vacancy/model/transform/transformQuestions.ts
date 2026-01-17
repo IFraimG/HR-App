@@ -1,4 +1,5 @@
 import { VacancyTestQuestion } from "@entities/vacancy"
+import { symbolsConstraints } from "@shared/config/symbolsConstraints";
 
 
 // Преобразование вопросов из test_data в формат фронтенда
@@ -14,7 +15,7 @@ export const transformQuestions = (testData?: Record<string, any>): VacancyTestQ
       score: q.score || 0,
       options: q.options || [],
       correctAnswers: q.correct_answers || q.correctAnswers || [],
-      maxLength: q.max_length || q.maxLength,
+      maxLength: symbolsConstraints.vacancyQuestionTitle,
     }));
   };
   

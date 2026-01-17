@@ -44,20 +44,23 @@ export const MainInfoSectionVacancy = () => {
 
     return (
         <div className="space-y-6">
-        <Input
-            label="Название вакансии"
-            placeholder="Например, Senior Frontend Engineer"
-            value={formData.mainInfo.title}
-            maxLength={symbolsConstraints.vacancyTitle}
-            onChange={(event) => {
-                const result = {
-                    ...formData,
-                    mainInfo: { ...formData.mainInfo, title: event.target.value },
-                }
-            setFormData(result)
-            } }
-            error={errors['mainInfo.title']}
-        />
+        <div>
+            <Input
+                label="Название вакансии"
+                placeholder="Например, Senior Frontend Engineer"
+                value={formData.mainInfo.title}
+                maxLength={symbolsConstraints.vacancyTitle}
+                onChange={(event) => {
+                    const result = {
+                        ...formData,
+                        mainInfo: { ...formData.mainInfo, title: event.target.value },
+                    }
+                setFormData(result)
+                } }
+                error={errors['mainInfo.title']}
+            />
+            <p className="mt-2 text-xs text-gray-500 text-right">{formData.mainInfo.title.length} / {symbolsConstraints.vacancyTitle} символов</p>
+        </div>
 
         {/* temporarily NOT USED */}
 
@@ -241,19 +244,22 @@ export const MainInfoSectionVacancy = () => {
             </div>
         </div> */}
 
-        <RichTextEditor
-            label="Расскажите про вакансию"
-            value={formData.mainInfo.description}
-            onChange={(next) => {
-                const result = {
-                    ...formData,
-                    mainInfo: { ...formData.mainInfo, description: next },
+        <div>
+            <RichTextEditor
+                label="Расскажите про вакансию"
+                value={formData.mainInfo.description}
+                onChange={(next) => {
+                    const result = {
+                        ...formData,
+                        mainInfo: { ...formData.mainInfo, description: next },
+                    }
+                setFormData(result)
                 }
-            setFormData(result)
-            }
-            }
-            error={errors['mainInfo.description']}
-        />
+                }
+                error={errors['mainInfo.description']}
+            />
+            <p className="mt-2 text-xs text-gray-500 text-right">{formData.mainInfo.description.length} / {symbolsConstraints.vacancyDescription} символов</p>
+        </div>
 
         <SkillsSelector
             selectedSkills={formData.mainInfo.skills.map((skill) => skill.name)}

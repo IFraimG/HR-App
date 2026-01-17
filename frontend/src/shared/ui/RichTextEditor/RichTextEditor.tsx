@@ -56,9 +56,7 @@ export const RichTextEditor = ({
       const newValue = event.currentTarget.innerHTML;
       lastExternalValueRef.current = newValue;
 
-      // изменить
-      if (newValue.length > symbolsConstraints.vacancyDescription) alert("Вы превысили допустимое количество символов при заполнении описания вакансии")
-      else onChange(newValue);
+      onChange(newValue);
     };
   
     const handleBlur = () => {
