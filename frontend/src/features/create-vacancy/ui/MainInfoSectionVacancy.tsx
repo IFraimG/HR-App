@@ -11,6 +11,7 @@ import { Input } from "@shared/ui/Input"
 import { SkillsSelector } from "@widgets/skills-selector"
 import { useMemo } from "react"
 import { RichTextEditor } from "@shared/ui/RichTextEditor"
+import { symbolsConstraints } from "@shared/config/symbolsConstraints"
 // import { Checkbox } from "@shared/ui/Checkbox"
 
 
@@ -47,7 +48,7 @@ export const MainInfoSectionVacancy = () => {
             label="Название вакансии"
             placeholder="Например, Senior Frontend Engineer"
             value={formData.mainInfo.title}
-            maxLength={150}
+            maxLength={symbolsConstraints.vacancyTitle}
             onChange={(event) => {
                 const result = {
                     ...formData,

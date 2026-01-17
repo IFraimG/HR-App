@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Answer, cn, Question } from '@shared/lib';
+import { symbolsConstraints } from '@shared/config/symbolsConstraints';
 
 interface TestQuestionProps {
   question: Question
@@ -160,6 +161,7 @@ export const TestQuestion = ({ question, value, onChange, error }: TestQuestionP
                 'w-full rounded-md border px-3 py-2 text-sm ring-offset-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50',
                 error ? 'border-red-500 focus-visible:ring-red-500' : 'border-gray-300'
               )}
+              maxLength={symbolsConstraints.candidateAnswer}
               placeholder="Введите ваш ответ..."
             />
             {question.max_length && (

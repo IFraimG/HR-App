@@ -4,6 +4,7 @@ import {
   VacancyTestQuestion, 
   useCreateVacancyStore 
 } from "@entities/vacancy";
+import { symbolsConstraints } from "@shared/config/symbolsConstraints";
 import { Button } from "@shared/ui/Button";
 import { Checkbox } from "@shared/ui/Checkbox";
 import { Input } from "@shared/ui/Input";
@@ -116,6 +117,7 @@ export const TestsSectionVacancy = () => {
                   label="Формулировка вопроса"
                   className="mb-4"
                   value={question.title}
+                  maxLength={symbolsConstraints.vacancyQuestionTitle}
                   onChange={(event) =>
                     handleQuestionFieldChange(question.id, { title: event.target.value })
                   }
@@ -126,7 +128,7 @@ export const TestsSectionVacancy = () => {
                   <Textarea
                     label="Ожидания от кандидата"
                     value={question.expectation}
-                    maxLength={1000}
+                    maxLength={symbolsConstraints.vacancyExpectation}
                     onChange={(event) =>
                       handleQuestionFieldChange(question.id, { expectation: event.target.value })
                     }
