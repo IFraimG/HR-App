@@ -6,6 +6,7 @@ import {
 import { Button } from '@shared/ui/Button';
 import { cn } from '@shared/lib';
 import { RenderVacanciesContent } from '@features/manager-vacancies-view';
+import { WorkAiDocsModal } from '@widgets/workai-modal';
 
 const STATUS_TABS: { label: string; value: ManagerVacancyStatus }[] = [
   { label: 'Активные', value: 'active' },
@@ -14,6 +15,7 @@ const STATUS_TABS: { label: string; value: ManagerVacancyStatus }[] = [
 
 export const ManagerVacanciesPage = () => {
   const [status, setStatus] = useState<ManagerVacancyStatus>('active');
+  const [isOpenModalAi, setOpenModalAi] = useState<boolean>(false)
 
   const handleSelectStatus = (nextStatus: ManagerVacancyStatus) => {
     if (nextStatus === status) {
@@ -22,11 +24,18 @@ export const ManagerVacanciesPage = () => {
     setStatus(nextStatus);
   };
 
+  const openModalWorkAiInfo = () => setOpenModalAi(true)
+
   return (
+    <>
+    <WorkAiDocsModal 
+      isOpen={isOpenModalAi} 
+      closeModal={() => setOpenModalAi(false) }  
+    />
     <div className="space-y-6">
       <div className="flex gap-5">
         <h1 className="text-3xl font-bold text-gray-900">Мои вакансии</h1>
-        <Button>Как работает ИИ?</Button>
+        <Button onClick={openModalWorkAiInfo}>Как работает ИИ?</Button>
       </div>
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="inline-flex rounded-full bg-gray-100 p-1">
@@ -52,6 +61,7 @@ export const ManagerVacanciesPage = () => {
 
       <RenderVacanciesContent status={ status } />
     </div>
+    </>
   );
 };
 
