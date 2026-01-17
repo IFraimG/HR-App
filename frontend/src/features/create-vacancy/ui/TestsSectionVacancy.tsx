@@ -124,7 +124,7 @@ export const TestsSectionVacancy = () => {
 
                 { question.type == 'text' ?
                   <Textarea
-                    label="Ожидания от пользователя при кандидата"
+                    label="Ожидания от кандидата"
                     value={question.expectation}
                     maxLength={1000}
                     onChange={(event) =>
