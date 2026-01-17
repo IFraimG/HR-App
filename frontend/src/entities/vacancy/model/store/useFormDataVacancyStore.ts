@@ -90,17 +90,17 @@ export const useFormDataVacancyStore: StateCreator<CreateVacancyStore, [], [], F
           sectionErrors['mainInfo.title'] = 'Введите название вакансии';
         }
     
-        if (!city) {
-          sectionErrors['mainInfo.city'] = 'Укажите город';
-        }
+        // if (!city) {
+        //   sectionErrors['mainInfo.city'] = 'Укажите город';
+        // }
     
-        if (salary.from && salary.to && salary.from > salary.to) {
-          sectionErrors['mainInfo.salary'] = 'Проверьте диапазон дохода';
-        }
+        // if (salary.from && salary.to && salary.from > salary.to) {
+        //   sectionErrors['mainInfo.salary'] = 'Проверьте диапазон дохода';
+        // }
     
-        if (!hideAddress && !address?.trim()) {
-          sectionErrors['mainInfo.address'] = 'Добавьте адрес или включите опцию скрытия';
-        }
+        // if (!hideAddress && !address?.trim()) {
+        //   sectionErrors['mainInfo.address'] = 'Добавьте адрес или включите опцию скрытия';
+        // }
     
         if (!description || !description.replace(/<[^>]+>/g, '').trim()) {
           sectionErrors['mainInfo.description'] = 'Расскажите о вакансии';
