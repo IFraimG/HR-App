@@ -69,12 +69,12 @@ export const TestsSectionVacancy = () => {
       <div className="space-y-4">
         <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
           <div>
-              <p className="text-sm font-medium text-gray-700">Тестовые вопросы</p>
+              <p className="text-lg font-medium text-gray-700">Тестовые вопросы</p>
               {errors['selection.questions'] && (
                 <p className="text-sm text-red-600">{errors['selection.questions']}</p>
               )}
             </div>
-            <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
+            {/* <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
               <Select
                 value={questionTypeToAdd}
                 onChange={(event) => setQuestionTypeToAdd(event.target.value as VacancyQuestionType)}
@@ -83,7 +83,7 @@ export const TestsSectionVacancy = () => {
               <Button type="button" onClick={handleAddQuestion}>
                 Добавить вопрос
               </Button>
-            </div>
+            </div> */}
           </div>
 
           <div className="space-y-4">
@@ -147,20 +147,6 @@ export const TestsSectionVacancy = () => {
                     }
                     error={errors[`selection.question.${question.id}.score`]}
                   />
-                  {/* {question.type === 'text' && (
-                    <Input
-                      type="number"
-                      label="Максимум символов"
-                      min={50}
-                      value={question.maxLength ?? 300}
-                      onChange={(event) =>
-                        handleQuestionFieldChange(question.id, {
-                          maxLength: Number(event.target.value),
-                        })
-                      }
-                      error={errors[`selection.question.${question.id}.maxLength`]}
-                    />
-                  )} */}
                 </div>
 
                 {(question.type === 'single_choice' ||
@@ -259,6 +245,18 @@ export const TestsSectionVacancy = () => {
               </div>
             ))}
           </div>
+        </div>
+        <div className="flex gap-5 flex-row justify-center w-1/2">
+          <p className="text-gray-600 text-nowrap">Укажите тип вопроса:</p>
+          <Select
+            className="max-w-64"
+            value={questionTypeToAdd}
+            onChange={(event) => setQuestionTypeToAdd(event.target.value as VacancyQuestionType)}
+            options={QUESTION_TYPES}
+          />
+          <Button type="button" className="text-nowrap" onClick={handleAddQuestion}>
+            Добавить вопрос
+          </Button>
         </div>
       </div>
   )
