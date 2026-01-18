@@ -42,6 +42,8 @@ export const transformTestDataQuestions = (testData?: Record<string, any>): Ques
           return {
             ...baseQuestion,
             type: 'text' as const,
+            expectation: q.expectation,
+            correct_answers: q.correct_answers,
             max_length: symbolsConstraints.vacancyQuestionTitle,
           };
         case 'number':

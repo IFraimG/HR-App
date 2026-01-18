@@ -12,7 +12,7 @@ export const transformVacancy = (backendVacancy: BackendVacancyResponse): Vacanc
     const salaryInfo = backendVacancy.salary_info
       ? getSalaryInfo(backendVacancy.salary_info)
       : undefined;
-  
+  console.log(backendVacancy)
     return {
       id: String(backendVacancy.id),
       title: backendVacancy.title,

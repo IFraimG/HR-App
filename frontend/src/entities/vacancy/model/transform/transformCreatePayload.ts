@@ -69,6 +69,7 @@ export const transformCreatePayload = (payload: CreateVacancyPayload): BackendVa
         score: q.score,
         options: q.options,
         correct_answers: q.correctAnswers,
+        expectation: q.expectation,
         max_length: symbolsConstraints.vacancyQuestionTitle,
       })),
     };

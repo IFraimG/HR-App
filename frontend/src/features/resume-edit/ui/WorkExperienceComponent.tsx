@@ -121,6 +121,7 @@ export const WorkExperienceComponent = () => {
                         }
                         rows={4}
                     />
+                    <p className="mt-2 text-xs text-gray-500 text-right">{exp.description.length} / {symbolsConstraints.candidateExperience} символов</p>
                     </CardContent>
                 </Card>
                 ))

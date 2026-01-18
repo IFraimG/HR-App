@@ -73,6 +73,7 @@ export const useFormDataVacancyStore: StateCreator<CreateVacancyStore, [], [], F
                 id: 'q2',
                 title: 'Опишите, как бы вы оптимизировали скорость загрузки страницы.',
                 type: 'text',
+                expectation: '',
                 maxLength: symbolsConstraints.vacancyQuestionTitle,
                 score: 0,
             },

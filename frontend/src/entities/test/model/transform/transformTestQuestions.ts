@@ -40,6 +40,8 @@ export const transformTestQuestions = (backendQuestions: BackendTestResponse['qu
           return {
             ...baseQuestion,
             type: 'text' as const,
+            correct_answers: q.correct_answers,
+            expectation: q.expectation,
             max_length: symbolsConstraints.vacancyQuestionTitle
           };
         case 'number':

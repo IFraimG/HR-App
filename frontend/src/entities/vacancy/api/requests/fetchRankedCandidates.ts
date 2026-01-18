@@ -37,16 +37,14 @@ export const fetchRankedCandidates = async (vacancyId: string): Promise<RankedCa
                 description_experience: item.json_logs.request_data?.candidate.description_experience,
               },
               // ...item.json_logs.request_data,
-              test: {
+              test: { 
                 questions: [
                   ...testData.questions.map(questionItem => {
                     
                     const answerUser = item?.test_answers != null ? item?.test_answers.find((itemAnswerUser: any) => questionItem.id == itemAnswerUser.question_id).answer : ""
                     return { 
                       question: questionItem.title, 
-                      expectation: questionItem?.expectation != null ? questionItem?.expectation : (
-                        questionItem.correct_answers != null && questionItem.correct_answers.length > 0 ? questionItem.correct_answers[0] : ''
-                      ),
+                      expectation: questionItem?.expectation != null ? questionItem?.expectation : "",
                       answer: answerUser
                     }
                   })

@@ -14,7 +14,8 @@ export const transformQuestions = (testData?: Record<string, any>): VacancyTestQ
       type: q.type || 'text',
       score: q.score || 0,
       options: q.options || [],
-      correctAnswers: q.correct_answers || q.correctAnswers || [],
+      correctAnswers: q.correct_answers || [],
+      expectation: q.expectation,
       maxLength: symbolsConstraints.vacancyQuestionTitle,
     }));
   };

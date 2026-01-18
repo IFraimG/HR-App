@@ -31,6 +31,7 @@ export interface SingleChoiceQuestion extends BaseQuestion {
   export interface TextQuestion extends BaseQuestion {
     type: 'text';
     max_length?: number;
+    expectation?: string,
     correct_answers?: never; // Text questions are not auto-gradable
   }
   
