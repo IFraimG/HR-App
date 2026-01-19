@@ -28,8 +28,8 @@ export const CreateVacancyPage = () => {
   const [expandedSection, setExpandedSection] = useState<SectionKey>('mainInfo');
   const [completedSections, setCompletedSections] = useState<Record<SectionKey, boolean>>({
     mainInfo: false,
-    contacts: false,
-    additional: false,
+    contacts: true,
+    additional: true,
     selection: false,
   });
   const errors = useCreateVacancyStore((state) => state.errors)

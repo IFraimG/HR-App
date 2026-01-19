@@ -1,5 +1,6 @@
 import { ResumeData } from "@entities/guest-test"
 import { CITIZENSHIP_OPTIONS } from "@features/resume-builder-step"
+import { symbolsConstraints } from "@shared/config/symbolsConstraints"
 import { Card, CardContent, CardHeader, CardTitle } from "@shared/ui/Card"
 import { Select } from "@shared/ui/Select"
 import { Textarea } from "@shared/ui/Textarea"
@@ -20,11 +21,13 @@ export const ResumeBuilderAbout = ({ formData, handleInputChange }: ResumeBuilde
             <Textarea
                 value={formData.about || ''}
                 onChange={(e) => handleInputChange('about', e.target.value)}
-                placeholder="Расскажите о себе... (до 500 символов)"
+                placeholder={`Расскажите о себе... (до ${symbolsConstraints.candidateAboutMe} символов)`}
                 rows={6}
-                maxLength={500}
+                maxLength={symbolsConstraints.candidateAboutMe}
                 className="resize-none"
             />
+            <p className="mt-2 text-xs text-gray-500 text-right">{formData.about?.length} / {symbolsConstraints.candidateAboutMe} символов</p>
+
             <Select
                 label="Гражданство"
                 value={formData.citizenship || ''}

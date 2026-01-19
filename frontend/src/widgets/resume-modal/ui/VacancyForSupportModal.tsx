@@ -5,7 +5,7 @@ import { copyTextToBuffer } from "@shared/lib";
 import { useAlert } from "@shared/ui/Alert";
 import { Card, CardContent } from "@shared/ui/Card";
 import { Modal } from "@shared/ui/Modal";
-import { useEffect } from "react";
+// import { useEffect } from "react";
 // import { SuccessAlert } from "@shared/ui/SuccessAlert";
 
 

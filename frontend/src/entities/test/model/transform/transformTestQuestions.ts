@@ -1,4 +1,5 @@
 import { BackendTestResponse } from "@shared/api";
+import { symbolsConstraints } from "@shared/config/symbolsConstraints";
 import { Question } from "@shared/lib";
 
 
@@ -39,7 +40,9 @@ export const transformTestQuestions = (backendQuestions: BackendTestResponse['qu
           return {
             ...baseQuestion,
             type: 'text' as const,
-            max_length: q.max_length,
+            correct_answers: q.correct_answers,
+            expectation: q.expectation,
+            max_length: symbolsConstraints.vacancyQuestionTitle
           };
         case 'number':
           return {

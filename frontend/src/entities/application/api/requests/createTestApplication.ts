@@ -14,8 +14,6 @@ export const createTestApplication = async (
       cover_letter: coverLetter,
       test_id: testId,
       vacancy_id: vacancyId
-    }, {
-      timeout: 3000,
     });
     return data;
 }

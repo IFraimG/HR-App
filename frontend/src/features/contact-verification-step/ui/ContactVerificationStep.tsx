@@ -112,8 +112,6 @@ export const ContactVerificationStep = ({ onComplete }: ContactVerificationStepP
       } else {
         // setStepError('contact', response.message || 'Ошибка проверки данных');
         setStepError('contact', "Кандидат с такими данными уже зарегистрирован. В случае ошибки обратитесь в поддержку.");
-        alert("Кандидат с такими данными уже зарегистрирован. В случае ошибки обратитесь в поддержку.")
-        navigate("/")
       }
     } catch (error) {
       console.error('Failed to verify contact:', error);

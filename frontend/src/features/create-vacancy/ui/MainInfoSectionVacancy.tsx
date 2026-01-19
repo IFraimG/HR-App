@@ -1,23 +1,24 @@
 import { 
     useVacancySkills, 
-    VacancyCompensationMode, 
-    VacancyExperienceLevel,
+    // VacancyCompensationMode, 
+    // VacancyExperienceLevel,
     VacancySkill, 
     useCreateVacancyStore 
 } from "@entities/vacancy"
-import { cn } from "@shared/lib"
+// import { cn } from "@shared/lib"
 import { Input } from "@shared/ui/Input"
-import { Select } from "@shared/ui/Select"
+// import { Select } from "@shared/ui/Select"
 import { SkillsSelector } from "@widgets/skills-selector"
 import { useMemo } from "react"
 import { RichTextEditor } from "@shared/ui/RichTextEditor"
-import { Checkbox } from "@shared/ui/Checkbox"
+import { symbolsConstraints } from "@shared/config/symbolsConstraints"
+// import { Checkbox } from "@shared/ui/Checkbox"
 
 
 export const MainInfoSectionVacancy = () => {
-  const EXPERIENCE_OPTIONS = useCreateVacancyStore((state) => state.EXPERIENCE_OPTIONS)
-  const CITY_OPTIONS = useCreateVacancyStore((state) => state.CITY_OPTIONS)
-  const CURRENCY_OPTIONS = useCreateVacancyStore((state) => state.CURRENCY_OPTIONS)
+//   const EXPERIENCE_OPTIONS = useCreateVacancyStore((state) => state.EXPERIENCE_OPTIONS)
+//   const CITY_OPTIONS = useCreateVacancyStore((state) => state.CITY_OPTIONS)
+//   const CURRENCY_OPTIONS = useCreateVacancyStore((state) => state.CURRENCY_OPTIONS)
   
   const formData = useCreateVacancyStore((state) => state.formData)
   const setFormData = useCreateVacancyStore((state) => state.setFormData)
@@ -43,22 +44,27 @@ export const MainInfoSectionVacancy = () => {
 
     return (
         <div className="space-y-6">
-        <Input
-            label="Название вакансии"
-            placeholder="Например, Senior Frontend Engineer"
-            value={formData.mainInfo.title}
-            maxLength={150}
-            onChange={(event) => {
-                const result = {
-                    ...formData,
-                    mainInfo: { ...formData.mainInfo, title: event.target.value },
-                }
-            setFormData(result)
-            } }
-            error={errors['mainInfo.title']}
-        />
+        <div>
+            <Input
+                label="Название вакансии"
+                placeholder="Например, Senior Frontend Engineer"
+                value={formData.mainInfo.title}
+                maxLength={symbolsConstraints.vacancyTitle}
+                onChange={(event) => {
+                    const result = {
+                        ...formData,
+                        mainInfo: { ...formData.mainInfo, title: event.target.value },
+                    }
+                setFormData(result)
+                } }
+                error={errors['mainInfo.title']}
+            />
+            <p className="mt-2 text-xs text-gray-500 text-right">{formData.mainInfo.title.length} / {symbolsConstraints.vacancyTitle} символов</p>
+        </div>
 
-        <div className="grid gap-4 md:grid-cols-2">
+        {/* temporarily NOT USED */}
+
+        {/* <div className="grid gap-4 md:grid-cols-2">
             <Select
             label="Город"
             value={formData.mainInfo.city}
@@ -110,9 +116,9 @@ export const MainInfoSectionVacancy = () => {
                 <p className="mt-1 text-sm text-red-600">{errors['mainInfo.salary']}</p>
             )}
             </div>
-        </div>
+        </div>  */}
 
-        <div className="grid gap-4 md:grid-cols-3">
+        {/* <div className="grid gap-4 md:grid-cols-3">
             <Input
             type="number"
             label="От"
@@ -168,9 +174,9 @@ export const MainInfoSectionVacancy = () => {
             } }
             options={CURRENCY_OPTIONS}
             />
-        </div>
+        </div> */}
 
-        <div className="space-y-3">
+        {/* <div className="space-y-3">
             <Input
             label="Адрес"
             placeholder="Улица, дом, офис"
@@ -203,9 +209,10 @@ export const MainInfoSectionVacancy = () => {
             }
             }
             />
-        </div>
+        </div> */}
 
-        <div>
+        {/* NOT USED */}
+        {/* <div>
             <p className="mb-3 text-sm font-medium text-gray-700">Опыт работы</p>
             <div className="grid gap-2 sm:grid-cols-2">
             {EXPERIENCE_OPTIONS.map((option) => (
@@ -235,21 +242,24 @@ export const MainInfoSectionVacancy = () => {
                 </label>
             ))}
             </div>
-        </div>
+        </div> */}
 
-        <RichTextEditor
-            label="Расскажите про вакансию"
-            value={formData.mainInfo.description}
-            onChange={(next) => {
-                const result = {
-                    ...formData,
-                    mainInfo: { ...formData.mainInfo, description: next },
+        <div>
+            <RichTextEditor
+                label="Расскажите про вакансию"
+                value={formData.mainInfo.description}
+                onChange={(next) => {
+                    const result = {
+                        ...formData,
+                        mainInfo: { ...formData.mainInfo, description: next },
+                    }
+                setFormData(result)
                 }
-            setFormData(result)
-            }
-            }
-            error={errors['mainInfo.description']}
-        />
+                }
+                error={errors['mainInfo.description']}
+            />
+            <p className="mt-2 text-xs text-gray-500 text-right">{formData.mainInfo.description.length} / {symbolsConstraints.vacancyDescription} символов</p>
+        </div>
 
         <SkillsSelector
             selectedSkills={formData.mainInfo.skills.map((skill) => skill.name)}

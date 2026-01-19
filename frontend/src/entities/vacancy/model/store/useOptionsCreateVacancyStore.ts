@@ -10,6 +10,7 @@ import {
     BOOLEAN_CHOICES, } from '@entities/vacancy';
 import { CreateVacancyStore } from './useCreateVacancyStore';
 import { generateLocalId } from '@shared/lib';
+import { symbolsConstraints } from '@shared/config/symbolsConstraints';
 
 
 type CreateVacancyState = {
@@ -77,7 +78,7 @@ export const useOptionsCreateVacancyStore: StateCreator<CreateVacancyStore, [], 
         if (type === 'text') {
             return {
                 ...vacancyTestQuestion,
-                maxLength: 300,
+                maxLength: symbolsConstraints.vacancyQuestionTitle,
             };
         }
 
@@ -100,13 +101,13 @@ export const useOptionsCreateVacancyStore: StateCreator<CreateVacancyStore, [], 
     },
     SECTION_CONFIG: [
         { key: 'mainInfo', title: 'Основная информация' },
-        {
-            key: 'contacts',
-            title: 'Контактные данные',
-            subtitle:
-            'Соискатель увидит данные менеджера только после того, как получит приглашение на следующий этап.',
-        },
-        { key: 'additional', title: 'Дополнительно' },
+        // {
+        //     key: 'contacts',
+        //     title: 'Контактные данные',
+        //     subtitle:
+        //     'Соискатель увидит данные менеджера только после того, как получит приглашение на следующий этап.',
+        // },
+        // { key: 'additional', title: 'Дополнительно' },
         { key: 'selection', title: 'Конструктор теста. Отбор участников' },
     ],
 })

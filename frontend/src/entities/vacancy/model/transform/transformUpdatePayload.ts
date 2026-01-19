@@ -5,6 +5,7 @@ import { CreateVacancyPayload,
   mapLanguageProficiency 
 } from "@entities/vacancy"
 import { BackendVacancyUpdate } from "@shared/api";
+import { symbolsConstraints } from "@shared/config/symbolsConstraints";
 
 // Преобразование данных для обновления вакансии (без изменения статуса)
 export const transformUpdatePayload = (payload: CreateVacancyPayload): BackendVacancyUpdate => {
@@ -66,7 +67,8 @@ export const transformUpdatePayload = (payload: CreateVacancyPayload): BackendVa
         score: q.score,
         options: q.options,
         correct_answers: q.correctAnswers,
-        max_length: q.maxLength,
+        expectation: q.expectation,
+        max_length: symbolsConstraints.vacancyQuestionTitle,
       })),
     };
   

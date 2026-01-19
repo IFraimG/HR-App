@@ -1,3 +1,4 @@
+import { symbolsConstraints } from "@shared/config/symbolsConstraints";
 import { cn } from "@shared/lib";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 
@@ -55,9 +56,7 @@ export const RichTextEditor = ({
       const newValue = event.currentTarget.innerHTML;
       lastExternalValueRef.current = newValue;
 
-      // изменить
-      if (newValue.length > 1000) alert("Вы превысили допустимое количество символов при заполнении описания вакансии")
-      else onChange(newValue);
+      onChange(newValue);
     };
   
     const handleBlur = () => {

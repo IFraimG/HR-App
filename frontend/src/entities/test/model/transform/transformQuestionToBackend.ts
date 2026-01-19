@@ -1,4 +1,5 @@
 import { VacancyTestQuestion } from "@entities/vacancy";
+import { symbolsConstraints } from "@shared/config/symbolsConstraints";
 
 // Transform VacancyTestQuestion to backend format
 export const transformQuestionToBackend = (question: VacancyTestQuestion) => {
@@ -13,8 +14,9 @@ export const transformQuestionToBackend = (question: VacancyTestQuestion) => {
       return {
         ...baseQuestion,
         type: 'text' as const,
-        max_length: question.maxLength,
-        correct_answers: question.expectation != null ? [question.expectation] : null
+        max_length: symbolsConstraints.vacancyQuestionTitle,
+        expectation: question.expectation,
+        correct_answers: []
       };
     }
   

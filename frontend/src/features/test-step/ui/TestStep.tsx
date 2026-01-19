@@ -9,6 +9,7 @@ import { Answer } from '@shared/lib';
 import { useVacancy } from '@entities/vacancy';
 import { useParams } from 'react-router-dom';
 import { createTestApplication } from '@entities/application';
+import { symbolsConstraints } from '@shared/config/symbolsConstraints';
 
 interface TestStepProps {
   onComplete: () => void;
@@ -283,12 +284,12 @@ export const TestStep = ({ onComplete, onBack }: TestStepProps) => {
             onChange={(e) => handleCoverLetterChange(e.target.value)}
             placeholder="Напишите сопроводительное письмо"
             rows={6}
-            maxLength={300}
+            maxLength={symbolsConstraints.candidateLetter}
             required
             className="w-full"
             error={errors.coverLetter}
           />
-          <p className="mt-2 text-xs text-gray-500">{coverLetter.length} / 300 символов</p>
+          <p className="mt-2 text-xs text-gray-500">{coverLetter.length} / {symbolsConstraints.candidateLetter} символов</p>
         </div>
 
         {/* Submit buttons */}

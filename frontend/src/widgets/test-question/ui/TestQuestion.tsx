@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Answer, cn, Question } from '@shared/lib';
+import { symbolsConstraints } from '@shared/config/symbolsConstraints';
 
 interface TestQuestionProps {
   question: Question
@@ -35,15 +36,8 @@ export const TestQuestion = ({ question, value, onChange, error }: TestQuestionP
   };
 
   const handleTextChange = (text: string) => {
-    if (question.type === 'text' && question.max_length) {
-      if (text.length <= question.max_length) {
-        onChange(text);
-        setTextLength(text.length);
-      }
-    } else {
-      onChange(text);
-      setTextLength(text.length);
-    }
+    onChange(text);
+    setTextLength(text.length);
   };
 
   const handleNumberChange = (numValue: string) => {
@@ -77,8 +71,8 @@ export const TestQuestion = ({ question, value, onChange, error }: TestQuestionP
                     name={`question-${question.id}`}
                     value={option}
                     checked={isSelected}
-                    placeholder='(До 200 символов)'
-                    maxLength={200}
+                    placeholder={`(До ${symbolsConstraints.vacancyAnswer} символов)`}
+                    maxLength={symbolsConstraints.vacancyAnswer}
                     onChange={() => handleSingleChoiceChange(option)}
                     className="mr-3 h-4 w-4 text-blue-600 focus:ring-blue-500"
                   />
@@ -160,13 +154,12 @@ export const TestQuestion = ({ question, value, onChange, error }: TestQuestionP
                 'w-full rounded-md border px-3 py-2 text-sm ring-offset-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50',
                 error ? 'border-red-500 focus-visible:ring-red-500' : 'border-gray-300'
               )}
+              maxLength={symbolsConstraints.candidateAnswer}
               placeholder="Введите ваш ответ..."
             />
-            {question.max_length && (
-              <p className="text-xs text-gray-500 text-right">
-                {textLength} / {question.max_length} символов
-              </p>
-            )}
+            <p className="text-xs text-gray-500 text-right">
+              {textLength} / {symbolsConstraints.candidateAnswer} символов
+            </p>
           </div>
         );
 

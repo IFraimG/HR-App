@@ -1,6 +1,7 @@
 import { COVER_LETTER_OPTIONS, createLanguageEntry, CreateVacancyPayload, SectionErrors, SectionKey } from "@entities/vacancy"
 import { CreateVacancyStore } from "./useCreateVacancyStore"
 import { StateCreator } from "zustand"
+import { symbolsConstraints } from "@shared/config/symbolsConstraints"
 
 type FormDataVacancyState = {
     errors: SectionErrors
@@ -72,7 +73,8 @@ export const useFormDataVacancyStore: StateCreator<CreateVacancyStore, [], [], F
                 id: 'q2',
                 title: 'Опишите, как бы вы оптимизировали скорость загрузки страницы.',
                 type: 'text',
-                maxLength: 300,
+                expectation: '',
+                maxLength: symbolsConstraints.vacancyQuestionTitle,
                 score: 0,
             },
             ],
@@ -90,17 +92,17 @@ export const useFormDataVacancyStore: StateCreator<CreateVacancyStore, [], [], F
           sectionErrors['mainInfo.title'] = 'Введите название вакансии';
         }
     
-        if (!city) {
-          sectionErrors['mainInfo.city'] = 'Укажите город';
-        }
+        // if (!city) {
+        //   sectionErrors['mainInfo.city'] = 'Укажите город';
+        // }
     
-        if (salary.from && salary.to && salary.from > salary.to) {
-          sectionErrors['mainInfo.salary'] = 'Проверьте диапазон дохода';
-        }
+        // if (salary.from && salary.to && salary.from > salary.to) {
+        //   sectionErrors['mainInfo.salary'] = 'Проверьте диапазон дохода';
+        // }
     
-        if (!hideAddress && !address?.trim()) {
-          sectionErrors['mainInfo.address'] = 'Добавьте адрес или включите опцию скрытия';
-        }
+        // if (!hideAddress && !address?.trim()) {
+        //   sectionErrors['mainInfo.address'] = 'Добавьте адрес или включите опцию скрытия';
+        // }
     
         if (!description || !description.replace(/<[^>]+>/g, '').trim()) {
           sectionErrors['mainInfo.description'] = 'Расскажите о вакансии';
@@ -109,42 +111,49 @@ export const useFormDataVacancyStore: StateCreator<CreateVacancyStore, [], [], F
         if (!skills.length) {
           sectionErrors['mainInfo.skills'] = 'Добавьте ключевые навыки';
         }
+        
         get().updateErrors(prevErrors, 'mainInfo', sectionErrors)
         return Object.keys(sectionErrors).length === 0;
     },
     
     validateContacts: (formData: CreateVacancyPayload, prevErrors: SectionErrors) => {
-        const sectionErrors: SectionErrors = {};
-        const { managerName, email, phone } = formData.contacts;
-        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      // КОНТАКТЫ СКРЫТЫ НА НЕОПРЕДЕЛЕННОЕ ВРЕМЯ
+        return true
+
+        // const sectionErrors: SectionErrors = {};
+        // const { managerName, email, phone } = formData.contacts;
+        // const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     
-        if (!managerName || !managerName.trim()) {
-          sectionErrors['contacts.managerId'] = 'Введите имя менеджера';
-        }
+        // if (!managerName || !managerName.trim()) {
+        //   sectionErrors['contacts.managerId'] = 'Введите имя менеджера';
+        // }
     
-        if (!email.trim() || !emailRegex.test(email)) {
-          sectionErrors['contacts.email'] = 'Введите корректный email';
-        }
+        // if (!email.trim() || !emailRegex.test(email)) {
+        //   sectionErrors['contacts.email'] = 'Введите корректный email';
+        // }
     
-        if (!phone.trim()) {
-          sectionErrors['contacts.phone'] = 'Укажите телефон';
-        }
+        // if (!phone.trim()) {
+        //   sectionErrors['contacts.phone'] = 'Укажите телефон';
+        // }
     
-        get().updateErrors(prevErrors, 'contacts', sectionErrors)
-        return Object.keys(sectionErrors).length === 0;
+        // get().updateErrors(prevErrors, 'contacts', sectionErrors)
+        // return Object.keys(sectionErrors).length === 0;
     },
 
     validateAdditional: (formData: CreateVacancyPayload, prevErrors: SectionErrors) => {
-        const sectionErrors: SectionErrors = {};
+      // "ДОПОЛНИТЕЛЬНО" СКРЫТО НА НЕОПРЕДЕЛЕННОЕ ВРЕМЯ
+
+        return true
+        // const sectionErrors: SectionErrors = {};
     
-        formData.additional.languages.forEach((language) => {
-          if (!language.languageId) {
-            sectionErrors[`additional.languages.${language.id}`] = 'Выберите язык';
-          }
-        });
+        // formData.additional.languages.forEach((language) => {
+        //   if (!language.languageId) {
+        //     sectionErrors[`additional.languages.${language.id}`] = 'Выберите язык';
+        //   }
+        // });
     
-        get().updateErrors(prevErrors, 'additional', sectionErrors)
-        return Object.keys(sectionErrors).length === 0;
+        // get().updateErrors(prevErrors, 'additional', sectionErrors)
+        // return Object.keys(sectionErrors).length === 0;
     },
 
     validateSelection: (formData: CreateVacancyPayload, prevErrors: SectionErrors) => {
@@ -163,9 +172,9 @@ export const useFormDataVacancyStore: StateCreator<CreateVacancyStore, [], [], F
             sectionErrors[`selection.question.${question.id}.score`] = 'Баллы не могут быть отрицательными';
           }
     
-          if (question.type === 'text' && !question.maxLength) {
-            sectionErrors[`selection.question.${question.id}.maxLength`] = 'Укажите ограничение символов';
-          }
+          // if (question.type === 'text' && !question.maxLength) {
+          //   sectionErrors[`selection.question.${question.id}.maxLength`] = 'Укажите ограничение символов';
+          // }
     
           if (question.type === 'single_choice' && (!question.options || question.options.filter((option) => option.trim()).length < 2)) {
             sectionErrors[`selection.question.${question.id}.options`] = 'Добавьте минимум два варианта ответа';
@@ -173,6 +182,11 @@ export const useFormDataVacancyStore: StateCreator<CreateVacancyStore, [], [], F
     
           if ((question.type === 'single_choice' || question.type === 'boolean') && (!question.correctAnswers || !question.correctAnswers.length)) {
             sectionErrors[`selection.question.${question.id}.correctAnswers`] = 'Выберите правильные ответы';
+          }
+
+          console.log(question)
+          if ((question.type === 'text' && (question.expectation == null || question.expectation.length == 0))) {
+            sectionErrors[`selection.question.${question.id}.expectation`] = 'Вы не указали ожиданий от пользовательского ответа';
           }
         })
     

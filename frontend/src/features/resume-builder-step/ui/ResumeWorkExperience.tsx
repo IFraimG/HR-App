@@ -1,5 +1,6 @@
 import { WorkExperience } from "@entities/resume";
 import { useResumeBuilderStore } from "@features/resume-builder-step";
+import { symbolsConstraints } from "@shared/config/symbolsConstraints";
 import { Button } from "@shared/ui/Button";
 import { Card, CardContent, CardHeader, CardTitle } from "@shared/ui/Card";
 import { Checkbox } from "@shared/ui/Checkbox";
@@ -133,11 +134,13 @@ export const ResumeWorkExperience = () => {
                     <Textarea
                         label="Описание обязанностей и достижений"
                         value={exp.description}
+                        maxLength={symbolsConstraints.candidateExperience}
                         onChange={(e) =>
                         handleExperienceChange(exp.id, 'description', e.target.value)
                         }
                         rows={4}
                     />
+                    <p className="mt-2 text-xs text-gray-500 text-right">{exp.description.length} / {symbolsConstraints.candidateExperience} символов</p>
                     </CardContent>
                 </Card>
                 ))

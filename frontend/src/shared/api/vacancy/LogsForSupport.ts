@@ -12,11 +12,11 @@ export interface DataFromLogsForSupport {
         skills: string
     },
     test: {
-        questions: {
+        questions: [{
             question: string
             expectation: string
             answer: string
-        }
+        }]
     }
 }
 
