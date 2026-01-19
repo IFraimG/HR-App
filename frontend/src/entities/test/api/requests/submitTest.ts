@@ -20,7 +20,8 @@ export const submitTest = async (
             answer: answer.answer.value,
           })
         })
-      }
+      },
+      { timeout: 3000 },
     );
     return data;
 }
