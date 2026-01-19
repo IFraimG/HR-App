@@ -125,17 +125,18 @@ export const SkillsSelector = ({
             </div>
             <div className="py-1">
               {filteredSkills.length === 0 ? (
-                // <div className="px-3 py-2 text-sm text-gray-500">Навыки не найдены</div>
-                <div 
-                className="w-full text-left px-3 py-2 text-sm text-gray-700 hover:bg-gray-100 transition-colors cursor-pointer"
-                onClick={(e) => {
-                  if (searchQuery.length > 0) {
-                    e.stopPropagation()
-                    pushNewSkill(searchQuery)
-                  }
-                }}>
-                  Добавить навык: <span className="text-blue-500">{searchQuery}</span>
-                </div>
+                <div className="px-3 py-2 text-sm text-gray-500">Навыки не найдены</div>
+                // <div 
+                // className="w-full text-left px-3 py-2 text-sm text-gray-700 hover:bg-gray-100 transition-colors cursor-pointer"
+                // onClick={(e) => {
+                //   if (searchQuery.length > 0) {
+                //     e.stopPropagation()
+                     // TEMPORARILY NOT USED
+                //     // pushNewSkill(searchQuery)
+                //   }
+                // }}>
+                //   {/* Добавить навык: <span className="text-blue-500">{searchQuery}</span> */}
+                // </div>
               ) : (
                 filteredSkills.map((skill) => (
                   <button
