@@ -20,7 +20,6 @@ export const SkillsSelector = ({
   const [searchQuery, setSearchQuery] = useState('');
   const dropdownRef = useRef<HTMLDivElement>(null);
 
-  // Close dropdown when clicking outside
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
       if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
@@ -30,7 +29,6 @@ export const SkillsSelector = ({
     };
 
     if (isOpen) {
-      // Use click event instead of mousedown to avoid conflicts with skill selection
       document.addEventListener('click', handleClickOutside);
     }
 
@@ -46,11 +44,6 @@ export const SkillsSelector = ({
   );
 
   const handleToggleSkill = (skill: string) => {
-    // if (selectedSkills.includes(skill)) {
-    //   onChange(selectedSkills.filter((s) => s !== skill));
-    // } else {
-    //   onChange([...selectedSkills, skill]);
-    // }
     const lenghtOfSymbols = selectedSkills.reduce(((acc, current) => acc + current.length), 0)
     if (lenghtOfSymbols + skill.length > symbolsConstraints.vacancySkills) alert("Вы превысили количество символов при добавлении навыков")
     else onChange([...selectedSkills, skill]);
@@ -103,7 +96,7 @@ export const SkillsSelector = ({
           )}
         >
           <span className="text-gray-400">
-            {/* {selectedSkills.length === 0 ? 'Выберите навыки...' : 'Добавить навыки'} */}
+            {selectedSkills.length === 0 ? 'Выберите навыки...' : 'Добавить навыки'}
           </span>
         </button>
 
@@ -125,18 +118,17 @@ export const SkillsSelector = ({
             </div>
             <div className="py-1">
               {filteredSkills.length === 0 ? (
-                <div className="px-3 py-2 text-sm text-gray-500">Навыки не найдены</div>
-                // <div 
-                // className="w-full text-left px-3 py-2 text-sm text-gray-700 hover:bg-gray-100 transition-colors cursor-pointer"
-                // onClick={(e) => {
-                //   if (searchQuery.length > 0) {
-                //     e.stopPropagation()
-                     // TEMPORARILY NOT USED
-                //     // pushNewSkill(searchQuery)
-                //   }
-                // }}>
-                //   {/* Добавить навык: <span className="text-blue-500">{searchQuery}</span> */}
-                // </div>
+                // <div className="px-3 py-2 text-sm text-gray-500">Навыки не найдены</div>
+                <div 
+                className="w-full text-left px-3 py-2 text-sm text-gray-700 hover:bg-gray-100 transition-colors cursor-pointer"
+                onClick={(e) => {
+                  if (searchQuery.length > 0) {
+                    e.stopPropagation()
+                    pushNewSkill(searchQuery)
+                  }
+                }}>
+                  Добавить навык: <span className="text-blue-500">{searchQuery}</span>
+                </div>
               ) : (
                 filteredSkills.map((skill) => (
                   <button
