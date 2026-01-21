@@ -8,9 +8,10 @@ import { RenderVacanciesTableHead } from "./RenderVacanciesTableHead";
 
 interface RenderVacanciesContentProps {
     status: ManagerVacancyStatus
+    openImportResumeModal: (vacancyId: string) => void
 }
 
-export const RenderVacanciesContent = ({ status }: RenderVacanciesContentProps) => {
+export const RenderVacanciesContent = ({ status, openImportResumeModal }: RenderVacanciesContentProps) => {
     const navigate = useNavigate();
     const { data, isLoading, isError, refetch } = useManagerVacancies(status);
     const archiveMutation = useArchiveManagerVacancy();
@@ -55,6 +56,11 @@ export const RenderVacanciesContent = ({ status }: RenderVacanciesContentProps) 
     
     const handleRestoreVacancy = (vacancyId: string) => {
         restoreMutation.mutate(vacancyId);
+    }
+
+    const openModal = (event: React.MouseEvent<HTMLButtonElement>, vacancyId: string) => {
+      event.stopPropagation()
+      openImportResumeModal(vacancyId)
     }
 
 
@@ -152,6 +158,8 @@ export const RenderVacanciesContent = ({ status }: RenderVacanciesContentProps) 
                         В архив
                       </button>
                     )}
+                  <Button className="text-sm text-nowrap" onClick={ (event) => openModal(event, vacancy.id) }>Загрузка резюме</Button>
+
                     {vacancy.status === 'archived' && (
                       <button
                         type="button"
@@ -169,7 +177,7 @@ export const RenderVacanciesContent = ({ status }: RenderVacanciesContentProps) 
                   </div>
                 </td>
                 <td className="px-6 py-4">
-                  <Button>Загрузка резюме</Button>
+                  {/* <Button className="text-nowrap" onClick={ (event) => openModal(event, vacancy.id) }>Загрузка резюме</Button> */}
                 </td>
                 <td className="px-6 py-4 text-sm text-gray-700">{vacancy.viewsCount}</td>
                 <td className="px-6 py-4 text-sm text-gray-700">{vacancy.responsesCount}</td>
