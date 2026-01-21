@@ -137,7 +137,7 @@ export const CandidateRow = ({
           <div className="text-sm font-medium text-gray-900">{candidate.fullName}</div>
         </td>
         <td className="px-4 py-2 text-xs text-gray-700" onClick={handleCellClick}>{formatExperience(candidate.experienceMonths)}</td>
-        <td className="px-4 py-2 text-xs font-medium text-gray-900" onClick={handleCellClick}>{candidate.overallScore}%</td>
+        {/* <td className="px-4 py-2 text-xs fo nt-medium text-gray-900" onClick={handleCellClick}>{candidate.overallScore}%</td> */}
         <td className="px-4 py-2 text-xs text-gray-700" onClick={handleCellClick}>{candidate.matchScore}%</td>
         <td className="px-4 py-2">
           {candidate.coverLetter ? (

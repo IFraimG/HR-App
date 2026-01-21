@@ -7,6 +7,7 @@ export const RenderVacanciesTableHead = () => {
               <th scope="col" className="px-6 py-4 text-left text-xs font-semibold uppercase text-gray-500">
                 Вакансия
               </th>
+              <th scope="col" className="px-6 py-4 text-left text-xs font-semibold uppercase text-gray-500"></th>
               <th scope="col" className="px-6 py-4 text-left text-xs font-semibold uppercase text-gray-500">
                 Просмотры
               </th>
