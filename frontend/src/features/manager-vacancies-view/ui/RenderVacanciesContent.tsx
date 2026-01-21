@@ -168,6 +168,9 @@ export const RenderVacanciesContent = ({ status }: RenderVacanciesContentProps) 
                     )}
                   </div>
                 </td>
+                <td className="px-6 py-4">
+                  <Button>Загрузка резюме</Button>
+                </td>
                 <td className="px-6 py-4 text-sm text-gray-700">{vacancy.viewsCount}</td>
                 <td className="px-6 py-4 text-sm text-gray-700">{vacancy.responsesCount}</td>
                 <td className="px-6 py-4 text-sm text-gray-700">Бессрочно</td>
