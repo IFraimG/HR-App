@@ -31,14 +31,11 @@ export const Dropzone = ({ upload, formats, isAlertInvalidFiles = true }: Dropzo
                     invalidFilesNames.push(file.name)
                 }
             })
-            console.log("Загруженные файлы:", validFiles)
-
-
+            console.log(validFiles)
             upload(validFiles)
             if (isAlertInvalidFiles) {
                 toast.showToast(`Вы некорректно указали следующие файлы: ${invalidFilesNames.join(", ")}`, "error")
             }
-            
         }
     }
 

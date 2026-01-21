@@ -2,6 +2,7 @@
 @tailwind components;
 @tailwind utilities;
 
+
 @layer base {
   body {
     @apply bg-gray-50 text-gray-900;
@@ -51,3 +52,21 @@
   }
 }
 
+progress {
+
+}
+progress::-webkit-progress-bar {
+  border-radius: 9px;
+  background-color: #e3e6ec;
+
+}
+progress::-webkit-progress-value {
+  border-radius: 9px;
+  background-color: #2563EB;
+
+}
+progress::-moz-progress-bar {
+  border-radius: 9px;
+
+
+}
