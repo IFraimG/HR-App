@@ -2,6 +2,7 @@ import { useState, useRef, useEffect } from 'react';
 import { Chip } from '@shared/ui/Chip';
 import { cn } from '@shared/lib';
 import { symbolsConstraints } from '@shared/config/symbolsConstraints';
+import { useToast } from '@shared/ui/Toast';
 
 interface SkillsSelectorProps {
   selectedSkills: string[];
@@ -19,6 +20,7 @@ export const SkillsSelector = ({
   const [isOpen, setIsOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const dropdownRef = useRef<HTMLDivElement>(null);
+  const toast = useToast()
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -45,7 +47,7 @@ export const SkillsSelector = ({
 
   const handleToggleSkill = (skill: string) => {
     const lenghtOfSymbols = selectedSkills.reduce(((acc, current) => acc + current.length), 0)
-    if (lenghtOfSymbols + skill.length > symbolsConstraints.vacancySkills) alert("Вы превысили количество символов при добавлении навыков")
+    if (lenghtOfSymbols + skill.length > symbolsConstraints.vacancySkills) toast.showToast("Вы превысили количество символов при добавлении навыков", "error")
     else onChange([...selectedSkills, skill]);
 
   };

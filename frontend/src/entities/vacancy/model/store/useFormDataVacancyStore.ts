@@ -3,7 +3,7 @@ import { CreateVacancyStore } from "./useCreateVacancyStore"
 import { StateCreator } from "zustand"
 import { defaultFormDataVacancy } from "./defaultFormDataVacancy"
 
-type FormDataVacancyState = {
+export type FormDataVacancyState = {
     errors: SectionErrors
     formData: CreateVacancyPayload
 }

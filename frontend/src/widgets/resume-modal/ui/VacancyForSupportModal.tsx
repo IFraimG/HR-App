@@ -1,5 +1,4 @@
 
-import { fetchTestFull } from "@entities/test";
 import { LogsForSupport } from "@shared/api";
 import { copyTextToBuffer } from "@shared/lib";
 import { useAlert } from "@shared/ui/Alert";

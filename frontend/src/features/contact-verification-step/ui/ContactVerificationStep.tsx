@@ -4,14 +4,12 @@ import { Input } from '@shared/ui/Input';
 import { Button } from '@shared/ui/Button';
 import { useGuestTestMainStore } from '@entities/guest-test'
 import { appliedApplication } from '@entities/application/api/requests/appliedApplication';
-import { useNavigate } from 'react-router-dom';
 
 interface ContactVerificationStepProps {
   onComplete: () => void
 }
 
 export const ContactVerificationStep = ({ onComplete }: ContactVerificationStepProps) => {
-  const navigate = useNavigate()
   const vacancyId = useGuestTestMainStore((state) => state.vacancyId)
   const steps = useGuestTestMainStore((state) => state.steps)
   const updateContactData = useGuestTestMainStore((state) => state.updateContactData)

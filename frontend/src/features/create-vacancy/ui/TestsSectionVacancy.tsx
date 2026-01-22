@@ -10,10 +10,13 @@ import { Checkbox } from "@shared/ui/Checkbox";
 import { Input } from "@shared/ui/Input";
 import { Select } from "@shared/ui/Select";
 import { Textarea } from "@shared/ui/Textarea";
+import { useToast } from "@shared/ui/Toast";
 import { useState } from "react";
 
 
 export const TestsSectionVacancy = () => {
+  const toast = useToast()
+
   const QUESTION_TYPES = useCreateVacancyStore((state) => state.QUESTION_TYPES)
   const handleQuestionTypeChangeStore = useCreateVacancyStore((state) => state.handleQuestionTypeChange)
   const removeQuestionStore = useCreateVacancyStore((state) => state.removeQuestion)
@@ -26,43 +29,42 @@ export const TestsSectionVacancy = () => {
   const handleToggleCorrectAnswerStore = useCreateVacancyStore((state) => state.handleToggleCorrectAnswer)
   
   const formData = useCreateVacancyStore((state) => state.formData)
-  const setFormData = useCreateVacancyStore((state) => state.setFormData)
 
   const errors = useCreateVacancyStore((state) => state.errors)
 
   const [questionTypeToAdd, setQuestionTypeToAdd] = useState<VacancyQuestionType>('single_choice');
 
   const handleQuestionTypeChange = (questionId: string, type: VacancyQuestionType) => {
-    setFormData(handleQuestionTypeChangeStore(formData, questionId, type));
+    handleQuestionTypeChangeStore(questionId, type)
   }
 
   const handleRemoveQuestion = (questionId: string) => {
-    setFormData(removeQuestionStore(formData, questionId))
+    removeQuestionStore(questionId)
   }
 
   const handleOptionChange = (questionId: string, optionIndex: number, value: string) => {
-    setFormData(handleOptionChangeStore(formData, questionId, optionIndex, value))
+    handleOptionChangeStore(questionId, optionIndex, value)
   }
 
   const handleAddQuestion = () => {
-    if (formData.selection.questions.length >= 3) alert("Вы добавили максимальное количество тестов")
-    else setFormData(handleQuestionAddStore(formData, questionTypeToAdd))
+    if (formData.selection.questions.length >= 3) toast.showToast("Вы добавили максимальное количество тестов", "error")
+    else handleQuestionAddStore(questionTypeToAdd)
   }
 
   const handleQuestionFieldChange = (questionId: string, patch: Partial<VacancyTestQuestion>) => {
-    setFormData(handleQuestionFieldChangeStore(formData, questionId, patch))
+    handleQuestionFieldChangeStore(questionId, patch)
   }
 
   const handleAddOption = (questionId: string) => {
-    setFormData(handleAddOptionStore(formData, questionId));
+    handleAddOptionStore(questionId)
   }
 
   const handleRemoveOption = (questionId: string, optionIndex: number) => {
-    setFormData(handleRemoveOptionStore(formData, questionId, optionIndex))
+    handleRemoveOptionStore(questionId, optionIndex)
   }
    
   const handleToggleCorrectAnswer = (questionId: string, _answer: string, optionIndex?: number) => {
-    setFormData(handleToggleCorrectAnswerStore(formData, questionId, _answer, optionIndex))
+    handleToggleCorrectAnswerStore(questionId, _answer, optionIndex)
   }
 
   return (

@@ -145,6 +145,7 @@ export const RenderVacanciesContent = ({ status, openImportResumeModal }: Render
                       Ссылка на тест
                     </button>
                     {vacancy.status === 'active' && (
+                      <>
                       <button
                         type="button"
                         className="transition hover:underline focus-visible:underline"
@@ -157,8 +158,9 @@ export const RenderVacanciesContent = ({ status, openImportResumeModal }: Render
                       >
                         В архив
                       </button>
+                      <Button className="text-sm text-nowrap" onClick={ (event) => openModal(event, vacancy.id) }>Загрузка резюме</Button>
+                      </>
                     )}
-                  <Button className="text-sm text-nowrap" onClick={ (event) => openModal(event, vacancy.id) }>Загрузка резюме</Button>
 
                     {vacancy.status === 'archived' && (
                       <button
