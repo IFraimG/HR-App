@@ -10,7 +10,7 @@ export const FilesLoaderQueue = ({ files, onStopFileLoading }: FilesLoaderQueueP
     console.log(files)
 
     return (
-        <div className="w-full relative mt-5 mb-20">
+        <div className="w-full mt-5 mb-12">
             <h2 className="text-lg font-bold">Очередь загрузки</h2>
             { files != null ? files.map((file: File, index: number) => {
                 return (
@@ -21,8 +21,9 @@ export const FilesLoaderQueue = ({ files, onStopFileLoading }: FilesLoaderQueueP
                 )
             })
             : ''}
+            {/* float..cringe... */}
             <Button 
-                className="w-32 text-lg absolute right-0 bottom--10"
+                className="w-32 text-lg float-right"
                 onClick={ () => onStopFileLoading() }
             >Готово</Button>
         </div>

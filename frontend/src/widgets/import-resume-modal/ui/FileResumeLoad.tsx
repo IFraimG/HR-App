@@ -16,7 +16,7 @@ export const FileResumeLoad = ({ file }: FileResumeLoadProps) => {
     const [status, setStatus] = useState<StatusType>(StatusType.success)
 
     return (
-        <Card className="bg-gray-100 py-4 my-4">
+        <Card className="bg-gray-100 pt-2 my-4">
             <CardContent className="flex justify-between items-center">
                 <div className="max-w-52">
                     <h2 className="text-md">{ formatShortTitle(file.name) }</h2>

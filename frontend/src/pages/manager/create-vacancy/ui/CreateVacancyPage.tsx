@@ -16,11 +16,13 @@ import { useCreateTest } from '@entities/test';
 import { useManagerProfileSettings } from '@features/settings';
 import { RenderSectionContent } from '@features/create-vacancy';
 import { CreateVacancyError } from '@widgets/errors';
+import { useToast } from '@shared/ui/Toast';
 
 export const CreateVacancyPage = () => {
   const SECTION_CONFIG = useCreateVacancyStore((state) => state.SECTION_CONFIG)
   
   const navigate = useNavigate();
+  const toast = useToast()
   const params = useParams<{ id?: string }>();
   const vacancyId = params.id;
   const isEditMode = Boolean(vacancyId);
@@ -39,6 +41,7 @@ export const CreateVacancyPage = () => {
   const validateContactsInStore = useCreateVacancyStore((state) => state.validateContacts)
   const validateAdditionalInStore = useCreateVacancyStore((state) => state.validateAdditional)
   const validateSelectionInStore = useCreateVacancyStore((state) => state.validateSelection)
+  const clearFormDataInStore = useCreateVacancyStore((state) => state.clearFormData)
   
   const managersQuery = useVacancyManagers();
   const createVacancyMutation = useCreateVacancy();
@@ -216,35 +219,33 @@ export const CreateVacancyPage = () => {
             });
           } catch (testError: any) {
             const testErrorMessage = testError?.response?.data?.detail || testError?.message || 'Неизвестная ошибка';
-            alert(`Вакансия обновлена, но не удалось сохранить тест: ${testErrorMessage}`);
+            toast.showToast(`Вакансия обновлена, но не удалось сохранить тест: ${testErrorMessage}`, "info", 5000)
             navigate('/manager/vacancies');
             return;
           }
         }
-        
-        alert('Изменения сохранены');
+
+        toast.showToast('Изменения сохранены', "success", 5000)
       } else {
         const { id } = await createVacancyMutation.mutateAsync(payload);
         
         if (questionsWithRealValues.length > 0) {
-          console.log("payload", questionsWithRealValues)
-  
             await createTestMutation.mutateAsync({
                 vacancyId: Number(id),
                 questions: questionsWithRealValues,
                 title: `Тест для вакансии: ${formData.mainInfo.title}`,
             })
           }
-        alert('Вакансия успешно создана');
+        toast.showToast("Вакансия успешно создана", "success", 5000)
       }
+      
+      clearFormDataInStore()
       navigate('/manager/vacancies');
     } catch (error: any) {
       const errorMessage = error?.response?.data?.detail || error?.message || 'Неизвестная ошибка';
-      alert(
-        isEditMode
-          ? `Не удалось обновить вакансию: ${errorMessage}`
-          : `Не удалось создать вакансию: ${errorMessage}`
-      );
+      toast.showToast(isEditMode
+        ? `Не удалось обновить вакансию: ${errorMessage}`
+        : `Не удалось создать вакансию: ${errorMessage}`, "error", 5000)
     }
   };
 
