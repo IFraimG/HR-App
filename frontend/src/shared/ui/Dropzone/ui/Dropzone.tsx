@@ -33,7 +33,7 @@ export const Dropzone = ({ upload, formats, isAlertInvalidFiles = true }: Dropzo
             })
             console.log(validFiles)
             upload(validFiles)
-            if (isAlertInvalidFiles) {
+            if (isAlertInvalidFiles && invalidFilesNames.length > 0) {
                 toast.showToast(`Вы некорректно указали следующие файлы: ${invalidFilesNames.join(", ")}`, "error")
             }
         }
@@ -78,9 +78,10 @@ export const Dropzone = ({ upload, formats, isAlertInvalidFiles = true }: Dropzo
                 ${isDragOver ? "border-indigo-500 bg-indigo-50" : "border-black/25"}
             `}
         >
+            <label htmlFor="file-upload">
             <div 
                 className={`
-                    mt-2 flex justify-center rounded-lg border border-dashed px-6 py-10
+                    mt-2 flex justify-center rounded-lg border border-dashed px-6 py-10 cursor-pointer
                     ${isDragOver ? "border-blue-400" : "border-black/25"}`}
             >
                 <div className="text-center">
@@ -106,6 +107,7 @@ export const Dropzone = ({ upload, formats, isAlertInvalidFiles = true }: Dropzo
                     : '' }  
                 </div>
             </div>
+            </label>
         </div>
     )
 }

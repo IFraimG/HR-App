@@ -30,12 +30,13 @@ export const useFormDataVacancyStore: StateCreator<CreateVacancyStore, [], [], F
             }
         })
         set((state) => ({
-            ...state, errors: { ...nextErrors, ...sectionErrors }
+            errors: { ...nextErrors, ...sectionErrors }
         }))
     },
     formData: defaultFormDataVacancy,
+
     setFormData: (newFormData: CreateVacancyPayload) => set((state) => ({
-        ...state, formData: {...state.formData, ...newFormData} 
+      formData: { ...state.formData, ...newFormData } 
     })),
 
     validateMainInfo: (formData: CreateVacancyPayload, prevErrors: SectionErrors) => {

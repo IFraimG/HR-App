@@ -3,6 +3,7 @@ import { CreateVacancyStore } from "./useCreateVacancyStore";
 import { 
   createLanguageEntry, VacancyLanguageRequirement, VacancyQuestionType, VacancySkill, VacancyTestQuestion 
 } from "@entities/vacancy"
+import { ManagerProfileSettings } from "@features/settings";
 
 
 type HandleFormDataVacancyAction = {
@@ -18,6 +19,8 @@ type HandleFormDataVacancyAction = {
     handleAddOption: (questionId: string) => void
     handleRemoveOption: (questionId: string, optionIndex: number) => void
     handleToggleCorrectAnswer: (questionId: string, _answer: string, optionIndex?: number) => void
+    loadContacts: (firstManager: any) => void
+    loadProfileSettings: (profileSettings: ManagerProfileSettings | undefined) => void
 }
 
 export type HandleFormDataVacancy = HandleFormDataVacancyAction
@@ -194,6 +197,26 @@ export const useHandleFormDataVacancyStore: StateCreator<CreateVacancyStore, [],
 
       set((state) => {
         state.formData.selection.questions = questionsResult
+      })
+    },
+
+    loadContacts: (firstManager: any) => {
+      set((state) => {
+        state.formData.contacts = {
+          managerId: firstManager.id,
+          managerName: firstManager.name,
+          email: firstManager.email,
+          phone: firstManager.phone,
+        }
+      })
+    },
+
+    loadProfileSettings: (profileSettings: ManagerProfileSettings | undefined) => {
+      const fullName = `${profileSettings?.firstName} ${profileSettings?.lastName}`.trim();
+      set((state) => {
+        state.formData.contacts.managerName = state.formData.contacts.managerName || fullName
+        state.formData.contacts.email =  state.formData.contacts.email || profileSettings?.email || ""
+        state.formData.contacts.phone =  state.formData.contacts.phone || profileSettings?.phone || ""
       })
     }
 }))

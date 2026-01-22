@@ -1,5 +1,6 @@
 import { formatShortTitle } from "@shared/lib"
 import { Card, CardContent } from "@shared/ui/Card"
+import { ProgressBar } from "@shared/ui/ProgressBar"
 import { useState } from "react"
 
 enum StatusType {
@@ -18,21 +19,14 @@ export const FileResumeLoad = ({ file }: FileResumeLoadProps) => {
     return (
         <Card className="bg-gray-100 pt-2 my-4">
             <CardContent className="flex justify-between items-center">
-                <div className="max-w-52">
+                <div className="w-72">
                     <h2 className="text-md">{ formatShortTitle(file.name) }</h2>
                     { status == StatusType.loading ? <p className="mt-2 text-sm text-gray-400">Загрузка... { progress }%</p> : '' }
                     { status == StatusType.success ? <p className="text-sm text-green-600 text-nowrap">Резюме загружены - найдете их в разделе "Кандидаты"</p> : '' }
                     { status == StatusType.error ? <p className="text-sm text-red-600 text-nowrap">При загрузке возникла ошибка</p> : '' }
                 </div>
                 { status == StatusType.loading ?
-                    <progress 
-                        id="loadFile" 
-                        max="100" 
-                        value={progress}
-                        className="w-96 ml-10"
-                    >
-                        { progress + '%'}
-                    </progress>
+                    <ProgressBar className="ml-10" />
                 : '' }
                 
                 <div className="w-6 h-6">
