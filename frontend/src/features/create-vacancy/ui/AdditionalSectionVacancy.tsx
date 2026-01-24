@@ -28,15 +28,15 @@ export const AdditionalSectionVacancy = () => {
   const errors = useCreateVacancyStore((state) => state.errors)
 
   const handleLanguageChange = (languageId: string, patch: Partial<Omit<VacancyLanguageRequirement, 'id'>>) => {
-    setFormData(handleLangStore(formData, languageId, patch));
+    handleLangStore(languageId, patch)
   }
 
   const handleAddLanguage = () => {
-    setFormData(handleAddLangStore(formData))
+    handleAddLangStore()
   }
 
   const handleRemoveLanguage = (languageId: string) => {
-    setFormData(handleRemoveLangStore(formData, languageId))
+    handleRemoveLangStore(languageId)
   }
 
 

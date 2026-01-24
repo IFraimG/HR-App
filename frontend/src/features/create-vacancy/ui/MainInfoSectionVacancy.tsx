@@ -39,7 +39,7 @@ export const MainInfoSectionVacancy = () => {
         name: skill,
     }));
   
-    setFormData(handleSkillsChangeStore(formData, nextSkills));
+    handleSkillsChangeStore(nextSkills)
   }
 
     return (

@@ -1,4 +1,3 @@
-import { symbolsConstraints } from "@shared/config/symbolsConstraints";
 import { cn } from "@shared/lib";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 

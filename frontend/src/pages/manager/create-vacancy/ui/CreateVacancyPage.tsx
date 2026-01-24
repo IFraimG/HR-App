@@ -8,6 +8,7 @@ import {
   useUpdateManagerVacancy,
   useCreateVacancyStore,
   SectionKey,
+  transformQuestionWithRealValues,
 } from '@entities/vacancy';
 import { Card, CardContent, CardHeader, CardTitle } from '@shared/ui/Card';
 import { Button } from '@shared/ui/Button';
@@ -16,11 +17,13 @@ import { useCreateTest } from '@entities/test';
 import { useManagerProfileSettings } from '@features/settings';
 import { RenderSectionContent } from '@features/create-vacancy';
 import { CreateVacancyError } from '@widgets/errors';
+import { useToast } from '@shared/ui/Toast';
 
 export const CreateVacancyPage = () => {
   const SECTION_CONFIG = useCreateVacancyStore((state) => state.SECTION_CONFIG)
   
   const navigate = useNavigate();
+  const toast = useToast()
   const params = useParams<{ id?: string }>();
   const vacancyId = params.id;
   const isEditMode = Boolean(vacancyId);
@@ -35,11 +38,21 @@ export const CreateVacancyPage = () => {
   const errors = useCreateVacancyStore((state) => state.errors)
   const formData = useCreateVacancyStore((state) => state.formData)
   const setFormData = useCreateVacancyStore((state) => state.setFormData)
+
+  const clearFormDataInStore = useCreateVacancyStore((state) => state.clearFormData)
+  const loadContactsInStore = useCreateVacancyStore((state) => state.loadContacts)
+  const loadProfileSettingsInStore = useCreateVacancyStore((state) => state.loadProfileSettings)
+  
   const validateMainInfoInStore = useCreateVacancyStore((state) => state.validateMainInfo)
   const validateContactsInStore = useCreateVacancyStore((state) => state.validateContacts)
   const validateAdditionalInStore = useCreateVacancyStore((state) => state.validateAdditional)
   const validateSelectionInStore = useCreateVacancyStore((state) => state.validateSelection)
-  
+
+  const validateMainInfo = () => validateMainInfoInStore(formData, errors)
+  const validateContacts = () => validateContactsInStore(formData, errors)
+  const validateAdditional = () => validateAdditionalInStore(formData, errors)
+  const validateSelection = () => validateSelectionInStore(formData, errors)
+
   const managersQuery = useVacancyManagers();
   const createVacancyMutation = useCreateVacancy();
   const vacancyFormQuery = useManagerVacancyForm(vacancyId);
@@ -47,47 +60,32 @@ export const CreateVacancyPage = () => {
   const createTestMutation = useCreateTest();
   const { data: profileSettings } = useManagerProfileSettings();
 
-  const loadFormDataToStore = (): CreateVacancyPayload => {
+  const loadFormDataToStore = (): void => {
     if (formData.contacts.managerId) {
-      return formData;
+      return setFormData(formData)
     }
     const [firstManager]: any = managersQuery.data;
     if (!firstManager) {
-      return formData;
+      return setFormData(formData)
     }
-    return {
-      ...formData,
-      contacts: {
-        managerId: firstManager.id,
-        managerName: firstManager.name,
-        email: firstManager.email,
-        phone: firstManager.phone,
-      },
-    };
+  
+    return loadContactsInStore(firstManager)
   }
 
   // CreateVacancyPayload
-  const loadProfileSettingsFDtoStore = (): any => {
+  const loadProfileSettingsFDtoStore = (): void => {
     if (formData.contacts.email && formData.contacts.phone && formData.contacts.managerName) {
-      return formData;
+      return
     }
-    const fullName = `${profileSettings?.firstName} ${profileSettings?.lastName}`.trim();
-    return {
-      ...formData,
-      contacts: {
-        ...formData.contacts,
-        managerName: formData.contacts.managerName || fullName,
-        email: formData.contacts.email || profileSettings?.email,
-        phone: formData.contacts.phone || profileSettings?.phone,
-      },
-    };
+
+    return loadProfileSettingsInStore(profileSettings)
   }
 
   useEffect(() => {
     if (!managersQuery.data?.length) {
       return;
     }
-    setFormData(loadFormDataToStore());
+    loadFormDataToStore()
   }, [managersQuery.data]);
 
   useEffect(() => {
@@ -107,15 +105,10 @@ export const CreateVacancyPage = () => {
     if (isEditMode || !profileSettings) {
       return;
     }
-    setFormData(loadProfileSettingsFDtoStore());
+    loadProfileSettingsFDtoStore()
   }, [profileSettings, isEditMode]);
 
   
-  const validateMainInfo = () => validateMainInfoInStore(formData, errors)
-  const validateContacts = () => validateContactsInStore(formData, errors)
-  const validateAdditional = () => validateAdditionalInStore(formData, errors)
-  const validateSelection = () => validateSelectionInStore(formData, errors)
-
   const handleContinue = (sectionKey: SectionKey) => {
     const validators: Record<SectionKey, () => boolean> = {
       mainInfo: validateMainInfo,
@@ -172,22 +165,8 @@ export const CreateVacancyPage = () => {
     }
 
     // Преобразуем маркеры обратно в реальные значения
-    const questionsWithRealValues = formData.selection.questions.map((question) => {
-      if (!question.correctAnswers || question.correctAnswers.length === 0) {
-        return question;
-      }
-      
-      const realAnswers = question.correctAnswers.map((answer) => {
-        const match = answer.match(/^__idx(\d+)__(.*)$/);
-        if (match && match[2] !== undefined) {
-          // Извлекаем реальное значение из маркера
-          return match[2];
-        }
-        return answer;
-      }).filter((answer): answer is string => answer !== undefined);
-      
-      return { ...question, correctAnswers: realAnswers };
-    });
+
+    const questionsWithRealValues = formData.selection.questions.map(transformQuestionWithRealValues);
 
     const payload: CreateVacancyPayload = {
       ...formData,
@@ -216,35 +195,33 @@ export const CreateVacancyPage = () => {
             });
           } catch (testError: any) {
             const testErrorMessage = testError?.response?.data?.detail || testError?.message || 'Неизвестная ошибка';
-            alert(`Вакансия обновлена, но не удалось сохранить тест: ${testErrorMessage}`);
+            toast.showToast(`Вакансия обновлена, но не удалось сохранить тест: ${testErrorMessage}`, "info", 5000)
             navigate('/manager/vacancies');
             return;
           }
         }
-        
-        alert('Изменения сохранены');
+
+        toast.showToast('Изменения сохранены', "success", 5000)
       } else {
         const { id } = await createVacancyMutation.mutateAsync(payload);
         
         if (questionsWithRealValues.length > 0) {
-          console.log("payload", questionsWithRealValues)
-  
             await createTestMutation.mutateAsync({
                 vacancyId: Number(id),
                 questions: questionsWithRealValues,
                 title: `Тест для вакансии: ${formData.mainInfo.title}`,
             })
           }
-        alert('Вакансия успешно создана');
+        toast.showToast("Вакансия успешно создана", "success", 5000)
       }
+      
+      clearFormDataInStore()
       navigate('/manager/vacancies');
     } catch (error: any) {
       const errorMessage = error?.response?.data?.detail || error?.message || 'Неизвестная ошибка';
-      alert(
-        isEditMode
-          ? `Не удалось обновить вакансию: ${errorMessage}`
-          : `Не удалось создать вакансию: ${errorMessage}`
-      );
+      toast.showToast(isEditMode
+        ? `Не удалось обновить вакансию: ${errorMessage}`
+        : `Не удалось создать вакансию: ${errorMessage}`, "error", 5000)
     }
   };
 
@@ -264,7 +241,7 @@ export const CreateVacancyPage = () => {
         : 'Не удалось загрузить вакансию.';
     
     return (
-      <CreateVacancyError errorMessage={errorMessage } refetch={ () => vacancyFormQuery.refetch() } />
+      <CreateVacancyError errorMessage={ errorMessage } refetch={ () => vacancyFormQuery.refetch() } />
     )
   }
 

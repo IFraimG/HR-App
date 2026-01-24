@@ -1,4 +1,4 @@
-import { fetchTestFull, useTestFull } from "@entities/test";
+import { fetchTestFull } from "@entities/test";
 import { RankedCandidate, transformApplicationToRankedCandidate } from "@entities/vacancy";
 import { BackendApplicationResponse } from "@shared/api";
 import { apiClient } from "@shared/config/api";
