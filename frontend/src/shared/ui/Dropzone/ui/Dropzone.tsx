@@ -6,8 +6,9 @@ interface DropzoneProps {
     upload: (files: File[]) => void
     isAlertInvalidFiles?: boolean
     formats?: string[]
+    maxSize?: number
 }
-export const Dropzone = ({ upload, formats, isAlertInvalidFiles = true }: DropzoneProps) => {
+export const Dropzone = ({ upload, formats, maxSize, isAlertInvalidFiles = true, }: DropzoneProps) => {
     const [isDragOver, setIsDragOver] = useState(false)
     const toast = useToast()
 
@@ -22,18 +23,28 @@ export const Dropzone = ({ upload, formats, isAlertInvalidFiles = true }: Dropzo
         } else {
             const validFiles: File[] = []
             const invalidFilesNames: string[] = []
+            const invalidFilesSizes: string[] = []
+
             filesArray.forEach((file: File) => {
                 const isValid = checkOnValidExt(file, formats)
-                if (isValid) {
-                    validFiles.push(file)
-                } else {
+                if (!isValid) {
                     invalidFilesNames.push(file.name)
+                }
+                else if (maxSize != null && file.size > maxSize) {
+                    invalidFilesSizes.push(file.name)
+                } else {
+                    validFiles.push(file)
                 }
             })
             console.log(validFiles)
             upload(validFiles)
-            if (isAlertInvalidFiles && invalidFilesNames.length > 0) {
-                toast.showToast(`Вы некорректно указали следующие файлы: ${invalidFilesNames.join(", ")}`, "error")
+            if (isAlertInvalidFiles) {
+                if (invalidFilesNames.length > 0) {
+                    toast.showToast(`Вы некорректно указали следующие файлы: ${invalidFilesNames.join(", ")}`, "error")
+                }
+                else if (invalidFilesSizes.length > 0) {
+                    toast.showToast(`Эти файлы превышают максимальный размер: ${invalidFilesNames.join(", ")}`, "error")
+                }
             }
         }
     }
