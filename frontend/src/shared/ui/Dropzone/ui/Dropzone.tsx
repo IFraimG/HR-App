@@ -1,4 +1,4 @@
-import { MIME_TYPES } from "@shared/lib/files"
+import { checkOnValidExt } from "@shared/lib/files"
 import { useToast } from "@shared/ui/Toast"
 import { ChangeEvent, useState } from "react"
 
@@ -23,9 +23,8 @@ export const Dropzone = ({ upload, formats, isAlertInvalidFiles = true }: Dropzo
             const validFiles: File[] = []
             const invalidFilesNames: string[] = []
             filesArray.forEach((file: File) => {
-                const ext = file.name.split(".").pop()
-                const isValidMimeType: boolean = MIME_TYPES.all().includes(file.type)
-                if (isValidMimeType && ext != null && formats.includes(ext.toLocaleLowerCase())) {
+                const isValid = checkOnValidExt(file, formats)
+                if (isValid) {
                     validFiles.push(file)
                 } else {
                     invalidFilesNames.push(file.name)

@@ -8,7 +8,7 @@ import { RenderVacanciesTableHead } from "./RenderVacanciesTableHead";
 
 interface RenderVacanciesContentProps {
     status: ManagerVacancyStatus
-    openImportResumeModal: (vacancyId: string) => void
+    openImportResumeModal: () => void
 }
 
 export const RenderVacanciesContent = ({ status, openImportResumeModal }: RenderVacanciesContentProps) => {
@@ -60,7 +60,8 @@ export const RenderVacanciesContent = ({ status, openImportResumeModal }: Render
 
     const openModal = (event: React.MouseEvent<HTMLButtonElement>, vacancyId: string) => {
       event.stopPropagation()
-      openImportResumeModal(vacancyId)
+      navigate({ search: `?file_vacancy_id=${vacancyId}` })
+      openImportResumeModal()
     }
 
 

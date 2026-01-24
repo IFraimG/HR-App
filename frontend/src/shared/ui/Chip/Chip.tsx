@@ -2,7 +2,7 @@ import { HTMLAttributes, forwardRef } from 'react';
 import { cn } from '@shared/lib';
 
 export interface ChipProps extends HTMLAttributes<HTMLSpanElement> {
-  variant?: 'default' | 'primary' | 'secondary';
+  variant?: 'default' | 'primary' | 'secondary' | 'danger';
   size?: 'sm' | 'md';
 }
 
@@ -14,6 +14,7 @@ export const Chip = forwardRef<HTMLSpanElement, ChipProps>(
       default: 'bg-gray-100 text-gray-800',
       primary: 'bg-blue-100 text-blue-800',
       secondary: 'bg-purple-100 text-purple-800',
+      danger: 'bg-red-200 text-red-600',
     };
 
     const sizes = {

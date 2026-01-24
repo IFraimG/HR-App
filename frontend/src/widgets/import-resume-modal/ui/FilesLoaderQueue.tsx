@@ -1,22 +1,22 @@
 
 import { Button } from "@shared/ui/Button"
 import { FileResumeLoad } from "./FileResumeLoad"
+import { FileUpload } from "@features/import-resume"
 
 interface FilesLoaderQueueProps {
-    files: File[] | null
+    files: FileUpload[]
     onStopFileLoading: () => void
 }
 export const FilesLoaderQueue = ({ files, onStopFileLoading }: FilesLoaderQueueProps) => {
-    console.log(files)
 
     return (
         <div className="w-full mt-5 mb-12">
             <h2 className="text-lg font-bold">Очередь загрузки</h2>
-            { files != null ? files.map((file: File, index: number) => {
+            { files != null && files.length > 0 ? files.map((fileItem: FileUpload, index: number) => {
                 return (
                     <FileResumeLoad 
-                        key={file.name + index}
-                        file={file} 
+                        key={fileItem.file.name + index}
+                        fileItem={fileItem} 
                     />
                 )
             })

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import {
   type ManagerVacancyStatus,
 } from '@entities/vacancy';
@@ -15,10 +15,11 @@ const STATUS_TABS: { label: string; value: ManagerVacancyStatus }[] = [
 ];
 
 export const ManagerVacanciesPage = () => {
+  const [_, setSearchParams] = useSearchParams()
   const [status, setStatus] = useState<ManagerVacancyStatus>('active');
   const [isOpenModalAi, setOpenModalAi] = useState<boolean>(false)
 
-  const [importResumeModal, setImportResumeModal] = useState<string | null>(null)
+  const [importResumeModal, setImportResumeModal] = useState<boolean>(false)
 
   const handleSelectStatus = (nextStatus: ManagerVacancyStatus) => {
     if (nextStatus === status) {
@@ -27,11 +28,19 @@ export const ManagerVacanciesPage = () => {
     setStatus(nextStatus);
   };
 
+  const closeImportResumeModal = () => {
+    setSearchParams({ search: "" })
+    setImportResumeModal(false)
+  }
+
   const openModalWorkAiInfo = () => setOpenModalAi(true)
 
   return (
     <>
-    <ImportResumeModal isOpen={ importResumeModal != null } onClose={ () => setImportResumeModal(null) } />
+    <ImportResumeModal
+      isOpen={ importResumeModal } 
+      onClose={closeImportResumeModal} 
+    />
     <WorkAiDocsModal 
       isOpen={isOpenModalAi} 
       closeModal={() => setOpenModalAi(false) }  
@@ -63,7 +72,7 @@ export const ManagerVacanciesPage = () => {
         </Link>
       </div>
 
-      <RenderVacanciesContent status={ status } openImportResumeModal={setImportResumeModal} />
+      <RenderVacanciesContent status={ status } openImportResumeModal={() => setImportResumeModal(true)} />
     </div>
     </>
   );
