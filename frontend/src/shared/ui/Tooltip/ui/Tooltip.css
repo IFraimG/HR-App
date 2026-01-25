@@ -1,0 +1,26 @@
+
+.tooltip-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  font-size: 14px;
+  line-height: 20px;
+  background-color: #2c3a43;
+  color: white;
+  border-radius: 16px;
+  padding: 20px;
+  margin: 0;
+}
+
+.tooltip-container::before {
+  content: "";
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 16px solid transparent;
+  border-right: 16px solid transparent;
+  border-bottom: 18px solid #2c3a43;
+}

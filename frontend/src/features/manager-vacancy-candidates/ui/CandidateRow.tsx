@@ -41,7 +41,7 @@ export const CandidateRow = ({
     rejectMutation,
     archiveMutation,
   }: CandidateRowProps) => {
-  
+  console.log(candidate)
     const handleRowClick = (e: React.MouseEvent<HTMLTableRowElement>) => {
       const target = e.target as HTMLElement;
       const currentTarget = e.currentTarget as HTMLElement;
