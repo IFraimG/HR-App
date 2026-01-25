@@ -45,6 +45,7 @@ export const ImportResumeModal = ({ isOpen, onClose }: ImportResumeModalProps) =
                         const resultItemIndex = newFullFilesList.findIndex((fileRes: any) => fileRes.id == item.id)
                         if (resultItemIndex != -1 && newFullFilesList[resultItemIndex] != null) {
                             newFullFilesList[resultItemIndex].status = FileUploadStatusType.error
+                            newFullFilesList[resultItemIndex].error = err.message
                         }
                         return { ...newFullFilesList[resultItemIndex] }
                     }
