@@ -34,7 +34,7 @@ export const RankedCandidateHeader = ({ openFilter, setOpenFilter }: RankedCandi
                     scope="col"
                     className="px-4 py-2 text-left text-xs font-semibold uppercase tracking-wider text-gray-500"
                 >
-                ФИО
+                Email
                 </th>
                 <th
                     scope="col"

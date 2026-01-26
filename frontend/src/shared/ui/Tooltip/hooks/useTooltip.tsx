@@ -15,20 +15,16 @@ export const useTooltip = ({ ref, tooltipRef }: UseTooltipProps) => {
         }
 
         if (isVisible) {
-            const { left, width, top } = ref.current.getBoundingClientRect()
-
-            const tooltipWidth = tooltipRef?.current?.getBoundingClientRect().width || 0
-
-            const middle = left + width / 2 - tooltipWidth / 2
-
-            console.log(tooltipRef, middle, ref.current.getBoundingClientRect())
+            const { left, width, bottom } = ref.current.getBoundingClientRect()
+            const tooltipWidth = tooltipRef?.current?.getBoundingClientRect().width || 0;
+            const middle = left + width / 2 - tooltipWidth / 2;
             const verticalOffset = 12
 
             setPosition({
-                top: top + window.scrollY - verticalOffset,
-                left: left + window.scrollX + width / 2 - tooltipWidth / 2,
-                width
-            })
+                top: bottom + verticalOffset,
+                left: middle,
+                width,
+              });      
         }
 
         if (!isVisible) {
