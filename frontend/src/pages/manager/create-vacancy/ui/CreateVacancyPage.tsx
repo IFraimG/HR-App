@@ -33,7 +33,7 @@ export const CreateVacancyPage = () => {
     mainInfo: false,
     contacts: true,
     additional: true,
-    selection: false,
+    selection: true,
   });
   const errors = useCreateVacancyStore((state) => state.errors)
   const formData = useCreateVacancyStore((state) => state.formData)

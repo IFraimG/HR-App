@@ -78,10 +78,10 @@ const router = createBrowserRouter([
     element: <Navigate to="/candidate/vacancies" replace />,
   },
   // Guest test flow (no authentication required)
-  {
-    path: '/guest-test/:vacancyId',
-    element: <GuestTestPage />,
-  },
+  // {
+  //   path: '/guest-test/:vacancyId',
+  //   element: <GuestTestPage />,
+  // },
   // Candidate routes
   {
     path: '/candidate',
@@ -99,14 +99,14 @@ const router = createBrowserRouter([
         path: 'vacancies/:id',
         element: <VacancyDetailsPage />,
       },
-      {
-        path: 'test/:vacancyId',
-        element: <CandidateTestPage />,
-      },
-      {
-        path: 'tests/:vacancyId',
-        element: <CandidateTestPage />,
-      },
+      // {
+      //   path: 'test/:vacancyId',
+      //   element: <CandidateTestPage />,
+      // },
+      // {
+      //   path: 'tests/:vacancyId',
+      //   element: <CandidateTestPage />,
+      // },
       {
         path: 'resumes',
         element: <MyResumesPage />,

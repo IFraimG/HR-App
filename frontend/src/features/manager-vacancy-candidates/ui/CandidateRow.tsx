@@ -144,7 +144,7 @@ export const CandidateRow = ({
         <td className="px-4 py-2 text-xs text-gray-700" onClick={handleCellClick}>
           <Chip className="text-nowrap" variant="danger">В очереди</Chip>
         </td>
-        <td className="px-4 py-2">
+        {/* <td className="px-4 py-2">
           {candidate.coverLetter ? (
             <Button
               variant="outline"
@@ -161,7 +161,7 @@ export const CandidateRow = ({
           ) : (
             <span className="text-xs text-gray-400">—</span>
           )}
-        </td>
+        </td> */}
         <td className="px-4 py-2">
           {candidate.reason ? (
             <Button

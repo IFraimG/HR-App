@@ -114,38 +114,38 @@ export const useFormDataVacancyStore: StateCreator<CreateVacancyStore, [], [], F
     validateSelection: (formData: CreateVacancyPayload, prevErrors: SectionErrors) => {
         const sectionErrors: SectionErrors = {};
     
-        if (!formData.selection.questions.length) {
-          sectionErrors['selection.questions'] = 'Добавьте минимум один вопрос';
-        }
+        // if (!formData.selection.questions.length) {
+        //   sectionErrors['selection.questions'] = 'Добавьте минимум один вопрос';
+        // }
     
         formData.selection.questions.forEach((question) => {
-          if (!question.title.trim()) {
-            sectionErrors[`selection.question.${question.id}.title`] = 'Заполните вопрос';
-          }
+          // if (!question.title.trim()) {
+          //   sectionErrors[`selection.question.${question.id}.title`] = 'Заполните вопрос';
+          // }
     
-          if (question.score < 0) {
-            sectionErrors[`selection.question.${question.id}.score`] = 'Баллы не могут быть отрицательными';
-          }
+          // if (question.score < 0) {
+          //   sectionErrors[`selection.question.${question.id}.score`] = 'Баллы не могут быть отрицательными';
+          // }
     
           // if (question.type === 'text' && !question.maxLength) {
           //   sectionErrors[`selection.question.${question.id}.maxLength`] = 'Укажите ограничение символов';
           // }
     
-          if (question.type === 'single_choice' && (!question.options || question.options.filter((option) => option.trim()).length < 2)) {
-            sectionErrors[`selection.question.${question.id}.options`] = 'Добавьте минимум два варианта ответа';
-          }
+          // if (question.type === 'single_choice' && (!question.options || question.options.filter((option) => option.trim()).length < 2)) {
+          //   sectionErrors[`selection.question.${question.id}.options`] = 'Добавьте минимум два варианта ответа';
+          // }
     
-          if ((question.type === 'single_choice' || question.type === 'boolean') && (!question.correctAnswers || !question.correctAnswers.length)) {
-            sectionErrors[`selection.question.${question.id}.correctAnswers`] = 'Выберите правильные ответы';
-          }
+          // if ((question.type === 'single_choice' || question.type === 'boolean') && (!question.correctAnswers || !question.correctAnswers.length)) {
+          //   sectionErrors[`selection.question.${question.id}.correctAnswers`] = 'Выберите правильные ответы';
+          // }
 
-          console.log(question)
-          if ((question.type === 'text' && (question.expectation == null || question.expectation.length == 0))) {
-            sectionErrors[`selection.question.${question.id}.expectation`] = 'Вы не указали ожиданий от пользовательского ответа';
-          }
+          // console.log(question)
+          // if ((question.type === 'text' && (question.expectation == null || question.expectation.length == 0))) {
+          //   sectionErrors[`selection.question.${question.id}.expectation`] = 'Вы не указали ожиданий от пользовательского ответа';
+          // }
         })
     
-        get().updateErrors(prevErrors, 'selection', sectionErrors)
+        // get().updateErrors(prevErrors, 'selection', sectionErrors)
         return Object.keys(sectionErrors).length === 0;
     },
 

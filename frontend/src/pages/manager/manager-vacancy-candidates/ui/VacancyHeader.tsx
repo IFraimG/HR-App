@@ -3,7 +3,7 @@ import { formatDateInTwoDigitDay } from "@shared/lib"
 import { cn } from "@shared/lib"
 import { Button } from "@shared/ui/Button"
 import { Card, CardContent } from "@shared/ui/Card"
-import { useToast } from "@shared/ui/Toast"
+// import { useToast } from "@shared/ui/Toast"
 
 interface VacancyHeaderProps {
     vacancy: ManagerVacancy | undefined
@@ -14,7 +14,7 @@ interface VacancyHeaderProps {
 export const VacancyHeader = ({ vacancy, vacancyId }: VacancyHeaderProps) => {
     const archiveVacancyMutation = useArchiveManagerVacancy();
     const closeVacancyMutation = useCloseManagerVacancy()
-    const { showToast } = useToast();
+    // const { showToast } = useToast();
 
     const handleArchiveVacancy = () => {
         if (vacancyId) {
@@ -28,24 +28,24 @@ export const VacancyHeader = ({ vacancy, vacancyId }: VacancyHeaderProps) => {
         }
     }
 
-    const handleCopyTestLink = async () => {
-        if (!vacancyId) return;
+    // const handleCopyTestLink = async () => {
+    //     if (!vacancyId) return;
         
-        // Генерируем гостевую ссылку
-        const guestTestLink = `${window.location.origin}/guest-test/${vacancyId}`;
+    //     // Генерируем гостевую ссылку
+    //     const guestTestLink = `${window.location.origin}/guest-test/${vacancyId}`;
         
-        if (!navigator?.clipboard) {
-          alert(`Ссылка на тест:\n${guestTestLink}`);
-          return;
-        }
+    //     if (!navigator?.clipboard) {
+    //       alert(`Ссылка на тест:\n${guestTestLink}`);
+    //       return;
+    //     }
         
-        try {
-          await navigator.clipboard.writeText(guestTestLink);
-          showToast('Ссылка на тест скопирована в буфер обмена', 'success');
-        } catch (error) {
-          showToast('Не удалось скопировать ссылку', 'error');
-        }
-    }
+    //     try {
+    //       await navigator.clipboard.writeText(guestTestLink);
+    //       showToast('Ссылка на тест скопирована в буфер обмена', 'success');
+    //     } catch (error) {
+    //       showToast('Не удалось скопировать ссылку', 'error');
+    //     }
+    // }
 
     const expirationText = 'Бессрочно';
     return (
@@ -94,9 +94,9 @@ export const VacancyHeader = ({ vacancy, vacancyId }: VacancyHeaderProps) => {
                     </Button>
                     </>
                 )}
-                <Button variant="outline" size="sm" onClick={handleCopyTestLink}>
+                {/* <Button variant="outline" size="sm" onClick={handleCopyTestLink}>
                     Ссылка на тест
-                </Button>
+                </Button> */}
                 </div>
             </div>
             </CardContent>

@@ -36,8 +36,8 @@ export const ResumeModal = ({ isOpen, onClose, resumeId, candidateName, supportD
         isOpen={isOpen} 
         onClose={onClose} 
         title={`Резюме: ${candidateName}`}
-        actionButtonText="Данные для поддержки"
-        actionButtonHandle={openVacancyForSupportModal}
+        // actionButtonText="Данные для поддержки"
+        // actionButtonHandle={openVacancyForSupportModal}
       >
         <div className="px-6 py-4">
           {isLoading && (
@@ -82,7 +82,7 @@ export const ResumeModal = ({ isOpen, onClose, resumeId, candidateName, supportD
               </div>
 
               {/* TestsResults */}
-              <div className="space-y-2">
+              {/* <div className="space-y-2">
                 <h3 className="text-lg font-semibold text-gray-900">Результаты тестирования</h3>
                 {supportData?.request_data.test.questions.map((item: {question: string, answer: string}, index: number) => {
                     return (
@@ -98,7 +98,7 @@ export const ResumeModal = ({ isOpen, onClose, resumeId, candidateName, supportD
                     )
                   })
                 }
-              </div>
+              </div> */}
 
               {/* About */}
               {resume.about && (

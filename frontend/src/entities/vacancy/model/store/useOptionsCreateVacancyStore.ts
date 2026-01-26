@@ -108,6 +108,6 @@ export const useOptionsCreateVacancyStore: StateCreator<CreateVacancyStore, [], 
         //     'Соискатель увидит данные менеджера только после того, как получит приглашение на следующий этап.',
         // },
         // { key: 'additional', title: 'Дополнительно' },
-        { key: 'selection', title: 'Конструктор теста. Отбор участников' },
+        // { key: 'selection', title: 'Конструктор теста. Отбор участников' },
     ],
 })

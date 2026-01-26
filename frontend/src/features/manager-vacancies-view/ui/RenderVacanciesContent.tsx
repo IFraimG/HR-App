@@ -16,7 +16,7 @@ export const RenderVacanciesContent = ({ status, openImportResumeModal }: Render
     const { data, isLoading, isError, refetch } = useManagerVacancies(status);
     const archiveMutation = useArchiveManagerVacancy();
     const restoreMutation = useRestoreManagerVacancy();
-    const { showToast } = useToast();
+    // const { showToast } = useToast();
 
     const vacancies = useMemo(() => data ?? [], [data]);
 
@@ -40,15 +40,15 @@ export const RenderVacanciesContent = ({ status, openImportResumeModal }: Render
         handleOpenCandidates(vacancyId);
     };
 
-    const handleCopyTestLink = async (vacancy: ManagerVacancy) => {
-        // Генерируем гостевую ссылку
-        const guestTestLink = `${window.location.origin}/guest-test/${vacancy.id}`;
+    // const handleCopyTestLink = async (vacancy: ManagerVacancy) => {
+    //     // Генерируем гостевую ссылку
+    //     const guestTestLink = `${window.location.origin}/guest-test/${vacancy.id}`;
         
-        const isSuccess = await copyTextToBuffer(guestTestLink)
+    //     const isSuccess = await copyTextToBuffer(guestTestLink)
         
-        if (!isSuccess) return
-        showToast('Ссылка на тест скопирована в буфер обмена', 'success');
-      };
+    //     if (!isSuccess) return
+    //     showToast('Ссылка на тест скопирована в буфер обмена', 'success');
+    //   };
 
     const handleArchiveVacancy = (vacancyId: string) => {
         archiveMutation.mutate(vacancyId);
@@ -134,7 +134,7 @@ export const RenderVacanciesContent = ({ status, openImportResumeModal }: Render
                     >
                       Кандидаты
                     </button>
-                    <button
+                    {/* <button
                       type="button"
                       className="transition hover:underline focus-visible:underline"
                       onClick={(event) => {
@@ -144,7 +144,7 @@ export const RenderVacanciesContent = ({ status, openImportResumeModal }: Render
                       onKeyDown={(event) => event.stopPropagation()}
                     >
                       Ссылка на тест
-                    </button>
+                    </button> */}
                     {vacancy.status === 'active' && (
                       <>
                       <button
