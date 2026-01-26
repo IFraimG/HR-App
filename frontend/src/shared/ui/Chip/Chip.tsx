@@ -15,6 +15,7 @@ export const Chip = forwardRef<HTMLSpanElement, ChipProps>(
       primary: 'bg-blue-100 text-blue-800',
       secondary: 'bg-purple-100 text-purple-800',
       danger: 'bg-red-200 text-red-600',
+      warning: 'bg-yellow-200 text-yellow-600',
     };
 
     const sizes = {

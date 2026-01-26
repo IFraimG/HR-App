@@ -142,7 +142,7 @@ export const CandidateRow = ({
         {/* <td className="px-4 py-2 text-xs fo nt-medium text-gray-900" onClick={handleCellClick}>{candidate.overallScore}%</td> */}
         <td className="px-4 py-2 text-xs text-gray-700" onClick={handleCellClick}>{candidate.matchScore}%</td>
         <td className="px-4 py-2 text-xs text-gray-700" onClick={handleCellClick}>
-          <Chip className="text-nowrap" variant="danger">В очереди</Chip>
+          <Chip className="text-nowrap" variant="warning">В очереди</Chip>
         </td>
         {/* <td className="px-4 py-2">
           {candidate.coverLetter ? (
