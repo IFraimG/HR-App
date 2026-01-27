@@ -142,9 +142,9 @@ export const CandidateRow = ({
         <td className="px-4 py-2 text-xs fo nt-medium text-gray-900" onClick={handleCellClick}>{candidate.overallScore}%</td>
         {/* <td className="px-4 py-2 text-xs text-gray-700" onClick={handleCellClick}>{candidate.matchScore}%</td> */}
         <td className="px-4 py-2 text-xs text-gray-700" onClick={handleCellClick}>
-          { candidate.overallScore == null || candidate.overallScore == 0 ? 
+          { candidate.overallScore == null || candidate.reason == null || candidate.reason?.length == 0 ? 
           <Chip className="text-nowrap" variant="warning">В очереди</Chip>
-          : <Chip className="text-nowrap" variant="primary">Готово</Chip>
+          : <Chip className="text-nowrap" variant="success">Готово</Chip>
         }
         </td>
         {/* <td className="px-4 py-2">
