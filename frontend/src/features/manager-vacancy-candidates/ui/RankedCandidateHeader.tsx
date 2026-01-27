@@ -96,12 +96,12 @@ export const RankedCandidateHeader = ({ openFilter, setOpenFilter }: RankedCandi
                     </button>
                 </div>
                 </th>
-                <th
+                {/* <th
                     scope="col"
                 className="px-4 py-2 text-left text-xs font-semibold uppercase tracking-wider text-gray-500"
                 >
                     Cтатус
-                </th>
+                </th> */}
                 {/* <th
                     scope="col"
                 className="px-4 py-2 text-left text-xs font-semibold uppercase tracking-wider text-gray-500"
