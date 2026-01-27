@@ -22,37 +22,37 @@ export const fetchRankedCandidates = async (vacancyId: string): Promise<RankedCa
       // very very КОСТЫЛЬ!
       const arrData = []
       for (const item of response.data) {
-        if (item.test_id != null) {
-          const testData = await fetchTestFull(item?.test_id)
-          console.log("testData", testData)
-          console.log("item", item)
+        // if (item.test_id != null) {
+          // const testData = await fetchTestFull(item?.test_id)
+          // console.log("testData", testData)
+          // console.log("item", item)
           arrData.push({...item, json_logs: {
             ...item.json_logs, 
             request_data: { 
               vacancy: {...item.json_logs.request_data?.vacancy}, 
-              candidate: {
-                experience: item.json_logs.request_data?.candidate.experience,
-                about_me: item.json_logs.request_data?.candidate.about_me,
-                skills: item.json_logs.request_data?.candidate.skills,
-                description_experience: item.json_logs.request_data?.candidate.description_experience,
-              },
+              // candidate: {
+              //   experience: item.json_logs.request_data?.candidate.experience,
+              //   about_me: item.json_logs.request_data?.candidate.about_me,
+              //   skills: item.json_logs.request_data?.candidate.skills,
+              //   description_experience: item.json_logs.request_data?.candidate.description_experience,
+              // },
               // ...item.json_logs.request_data,
-              test: { 
-                questions: [
-                  ...testData.questions.map(questionItem => {
+              // test: { 
+              //   questions: [
+              //     ...testData.questions.map(questionItem => {
                     
-                    const answerUser = item?.test_answers != null ? item?.test_answers.find((itemAnswerUser: any) => questionItem.id == itemAnswerUser.question_id).answer : ""
-                    return { 
-                      question: questionItem.title, 
-                      expectation: questionItem?.expectation != null ? questionItem?.expectation : "",
-                      answer: answerUser
-                    }
-                  })
-                ]
-              }
+              //       const answerUser = item?.test_answers != null ? item?.test_answers.find((itemAnswerUser: any) => questionItem.id == itemAnswerUser.question_id).answer : ""
+              //       return { 
+              //         question: questionItem.title, 
+              //         expectation: questionItem?.expectation != null ? questionItem?.expectation : "",
+              //         answer: answerUser
+              //       }
+              //     })
+              //   ]
+              // }
             } 
           } })
-        }
+        // }
       }
       console.log("arrData", arrData)
       return arrData.map(transformApplicationToRankedCandidate);
