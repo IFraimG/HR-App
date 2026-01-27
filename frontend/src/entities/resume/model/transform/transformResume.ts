@@ -110,6 +110,7 @@ export const transformResume = (backendResume: BackendResumeResponse): Resume =>
       skills,
       languages,
       experiences,
+      work_demo_experience: backendResume.work_experience
     };
   };
   

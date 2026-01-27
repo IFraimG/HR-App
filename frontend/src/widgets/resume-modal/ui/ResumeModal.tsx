@@ -18,7 +18,7 @@ interface ResumeModalProps {
 export const ResumeModal = ({ isOpen, onClose, resumeId, candidateName, supportData }: ResumeModalProps) => {
     const { data: resume, isLoading, error } = useResume(resumeId || '');
     const { data: languages } = useVacancyLanguages();
-
+console.log(resume)
     const [vacancyForSupportModal, setVacancyForSupportModal] = useState<boolean>(false);
 
     const getLanguageName = (languageId: string) => {
@@ -191,6 +191,20 @@ export const ResumeModal = ({ isOpen, onClose, resumeId, candidateName, supportD
               )}
   
               {/* Work Experience */}
+              {/* temporarily */}
+              <div className="space-y-2">
+                  <h3 className="text-lg font-semibold text-gray-900">Опыт работы</h3>
+                  <div className="space-y-4">
+                    { (resume.work_demo_experience != null && resume.work_demo_experience.length > 0) ?
+                      resume.work_demo_experience.map((exp) => {
+
+                        return (<p key={exp}>{exp}</p>)
+                      }
+                    )
+                    : ''}
+                  </div>
+              </div>
+{/* 
               {resume.experiences && resume.experiences.length > 0 && (
                 <div className="space-y-2">
                   <h3 className="text-lg font-semibold text-gray-900">Опыт работы</h3>
@@ -216,7 +230,7 @@ export const ResumeModal = ({ isOpen, onClose, resumeId, candidateName, supportD
                     ))}
                   </div>
                 </div>
-              )}
+              )} */}
             </div>
             </>
           )}
