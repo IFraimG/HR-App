@@ -129,12 +129,18 @@ export const ResumeModal = ({ isOpen, onClose, resumeId, candidateName, supportD
                   <h3 className="text-lg font-semibold text-gray-900">Навыки</h3>
                   <div className="flex flex-wrap gap-2">
                     {resume.skills.map((skill) => (
+                      // <span
+                      //   key={skill}
+                      //   className="px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-sm"
+                      // >
+                      //   {skill}
+                      // </span>
                       <span
-                        key={skill}
-                        className="px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-sm"
-                      >
-                        {skill}
-                      </span>
+                      key={skill}
+                      className="py-1 rounded-full text-sm"
+                    >
+                      {skill}
+                    </span>
                     ))}
                   </div>
                 </div>
