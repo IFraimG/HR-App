@@ -19,6 +19,7 @@ export const fetchRankedCandidates = async (vacancyId: string): Promise<RankedCa
         return [];
       }
 
+      console.log("response data", response.data)
       // very very КОСТЫЛЬ!
       const arrData = []
       for (const item of response.data) {
@@ -36,7 +37,7 @@ export const fetchRankedCandidates = async (vacancyId: string): Promise<RankedCa
               //   skills: item.json_logs.request_data?.candidate.skills,
               //   description_experience: item.json_logs.request_data?.candidate.description_experience,
               // },
-              // ...item.json_logs.request_data,
+              ...item.json_logs.request_data,
               // test: { 
               //   questions: [
               //     ...testData.questions.map(questionItem => {

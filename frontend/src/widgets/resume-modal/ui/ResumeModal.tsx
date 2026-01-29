@@ -18,7 +18,7 @@ interface ResumeModalProps {
 export const ResumeModal = ({ isOpen, onClose, resumeId, candidateName, supportData }: ResumeModalProps) => {
     const { data: resume, isLoading, error } = useResume(resumeId || '');
     const { data: languages } = useVacancyLanguages();
-console.log(resume)
+console.log("resume", resume)
     const [vacancyForSupportModal, setVacancyForSupportModal] = useState<boolean>(false);
 
     const getLanguageName = (languageId: string) => {
@@ -36,8 +36,8 @@ console.log(resume)
         isOpen={isOpen} 
         onClose={onClose} 
         title={`Резюме: ${candidateName}`}
-        // actionButtonText="Данные для поддержки"
-        // actionButtonHandle={openVacancyForSupportModal}
+        actionButtonText="Данные для поддержки"
+        actionButtonHandle={openVacancyForSupportModal}
       >
         <div className="px-6 py-4">
           {isLoading && (
