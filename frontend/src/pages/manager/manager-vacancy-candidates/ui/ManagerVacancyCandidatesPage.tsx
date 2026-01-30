@@ -48,12 +48,13 @@ export const ManagerVacancyCandidatesPage = () => {
     candidateName: '',
     supportData: null
   });
-
   const [filters, setFilters] = useState<Record<string, any>>({});
   const [openFilter, setOpenFilter] = useState<FilterSettingsInterface | null>(null);
   const [favoriteCandidates, setFavoriteCandidates] = useState<Set<string>>(new Set());
 
   const { data: allVacancies } = useManagerVacancies('active');
+console.log(allVacancies)
+
   const archivedVacancies = useManagerVacancies('archived');
   const vacancy =
     allVacancies?.find((v) => v.id === vacancyId) ||

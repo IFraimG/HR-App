@@ -12,6 +12,7 @@ import { SkillsSelector } from "@widgets/skills-selector"
 import { useMemo } from "react"
 import { RichTextEditor } from "@shared/ui/RichTextEditor"
 import { symbolsConstraints } from "@shared/config/symbolsConstraints"
+import { Textarea } from "@shared/ui/Textarea"
 // import { Checkbox } from "@shared/ui/Checkbox"
 
 
@@ -245,7 +246,7 @@ export const MainInfoSectionVacancy = () => {
         </div> */}
 
         <div>
-            <RichTextEditor
+            <Textarea
                 label="Расскажите про вакансию"
                 value={formData.mainInfo.description}
                 onChange={(next) => {
@@ -253,7 +254,7 @@ export const MainInfoSectionVacancy = () => {
                         ...formData,
                         mainInfo: { ...formData.mainInfo, description: next },
                     }
-                setFormData(result)
+                    setFormData(result)
                 }
                 }
                 error={errors['mainInfo.description']}
