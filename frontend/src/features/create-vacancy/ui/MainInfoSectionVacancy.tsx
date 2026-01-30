@@ -9,7 +9,7 @@ import {
 import { Input } from "@shared/ui/Input"
 // import { Select } from "@shared/ui/Select"
 import { SkillsSelector } from "@widgets/skills-selector"
-import { useMemo } from "react"
+import { useEffect, useMemo } from "react"
 import { RichTextEditor } from "@shared/ui/RichTextEditor"
 import { symbolsConstraints } from "@shared/config/symbolsConstraints"
 import { Textarea } from "@shared/ui/Textarea"
@@ -42,6 +42,10 @@ export const MainInfoSectionVacancy = () => {
   
     handleSkillsChangeStore(nextSkills)
   }
+
+  useEffect(() => {
+    console.log(formData.mainInfo.description)
+  }, [formData.mainInfo.description])
 
     return (
         <div className="space-y-6">
@@ -249,10 +253,9 @@ export const MainInfoSectionVacancy = () => {
             <Textarea
                 label="Расскажите про вакансию"
                 value={formData.mainInfo.description}
-                onChange={(next) => {
+                onChange={(event) => {
                     const result = {
-                        ...formData,
-                        mainInfo: { ...formData.mainInfo, description: next },
+                        mainInfo: { ...formData.mainInfo, description: event.target.value },
                     }
                     setFormData(result)
                 }
