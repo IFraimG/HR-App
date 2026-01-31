@@ -251,6 +251,7 @@ export const MainInfoSectionVacancy = () => {
 
         <div>
             <Textarea
+                className="resize-none h-64"
                 label="Расскажите про вакансию"
                 value={formData.mainInfo.description}
                 onChange={(event) => {
@@ -260,6 +261,7 @@ export const MainInfoSectionVacancy = () => {
                     setFormData(result)
                 }
                 }
+                maxLength={symbolsConstraints.vacancyDescription}
                 error={errors['mainInfo.description']}
             />
             <p className="mt-2 text-xs text-gray-500 text-right">{formData.mainInfo.description.length} / {symbolsConstraints.vacancyDescription} символов</p>
