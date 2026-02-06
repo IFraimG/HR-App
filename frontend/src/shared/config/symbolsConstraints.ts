@@ -8,7 +8,7 @@ export const symbolsConstraints = {
     vacancyDescription: 2000,
 
     // навыки в вакансии при создании
-    vacancySkills: 250,
+    vacancySkills: 150,
 
     // вопрос в вакансии при ее создании
     vacancyQuestionTitle: 100,
