@@ -5,7 +5,7 @@ export const symbolsConstraints = {
     vacancyTitle: 100,
 
     // описание вакансии при ее создании 
-    vacancyDescription: 1100,
+    vacancyDescription: 2000,
 
     // навыки в вакансии при создании
     vacancySkills: 250,
@@ -23,10 +23,10 @@ export const symbolsConstraints = {
     candidateAboutMe: 500,
 
     // навыки кандидата при тестировании
-    candidateSkills: 250,
+    candidateSkills: 700,
 
     // опыт кандидата к каждой работе
-    candidateExperience: 650,
+    candidateExperience: 2900,
 
     // ?
     vacancyAnswer: 200,
